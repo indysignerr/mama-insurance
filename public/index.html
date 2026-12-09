@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mama Aiuto Casa</title>
+<meta name="claude:search" content="Prototipo di un sito gratuito per Mama Insurance in italiano e inglese. Chi ha un problema in casa lo risolve con schede a tutto schermo in stile storie: sicurezza, fai da te con disegni e video, chi paga, messaggio già scritto, prove con foto, punteggio della casa. Bianco e arancione Mama, DM Sans, grande m del marchio, pulsante Calcola il tuo prezzo in 1 minuto.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a smart friend who knows houses. Plain Italian or English, one idea per sentence, never pushy.
+   IDEA: Instagram Stories for a broken home: full screen cards, segmented bars, tap or swipe to move.
+   PICTURE: each card leads with one big drawing, number or verdict; the orange m backdrop frames the card.
+   COLOUR and TYPE: Mama orange #D73E17, white, ink #212121, greys; DM Sans, two line titles with orange second line.
+   LAYOUT: landing page; the tool opens as a phone sized story deck centred on orange, full screen on phones. */
+:root{color-scheme:light;--o:#D73E17;--ink:#212121;--k:#000;--g:#BFBFBF;--l:#E6E6E6;--n:#8A8A8A}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:#fff;color:var(--k);font:17px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+body.lock{overflow:hidden}
+h1,h2,h3{color:var(--ink);font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+h1 span,h2 span{display:block;color:var(--o)}
+a{color:var(--k)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 28px;border-radius:999px;border:0;background:var(--o);color:#fff;font:700 16px "DM Sans",sans-serif;text-decoration:none;cursor:pointer;text-align:center}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--g)}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,label:focus-within{outline:3px solid var(--o);outline-offset:3px}
+.lg{display:inline-flex;border:1.5px solid var(--g);border-radius:999px;overflow:hidden;flex:none}
+.lg button{background:#fff;border:0;font:700 13px "DM Sans",sans-serif;padding:0 12px;min-height:36px;min-width:44px;cursor:pointer;color:var(--ink)}
+.lg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.note{font-size:13px;color:var(--n);margin-top:10px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--l)}
+header .wrap{display:flex;align-items:center;gap:18px;min-height:72px}
+header img{height:30px;width:auto;display:block}
+header nav{display:flex;gap:22px;margin-left:auto;align-items:center}
+header nav a{text-decoration:none;font-weight:500;font-size:15px}
+header nav .btn{min-height:42px;padding:8px 20px;font-size:15px}
+@media(max-width:900px){header nav a:not(.btn){display:none}}
+@media(max-width:520px){header img{height:24px}header nav .btn{display:none}}
+</style>
+<header><div class="wrap">
+  <a href="#top" aria-label="Mama"><img src="data:image/png;base64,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" alt="mama"></a>
+  <nav><a href="#cosa" data-t="n1">Cosa ottieni</a><a href="#piano" data-t="n2">Gratis e con la polizza</a><a href="#chipaga" data-t="n3">Chi paga cosa</a>
+  <a class="btn" data-cta="header" href="#" data-t="n4">Calcola il tuo prezzo</a></nav>
+  <div class="lg" role="group" aria-label="Lingua / Language"><button data-l="it" aria-pressed="true">IT</button><button data-l="en" aria-pressed="false">EN</button></div>
+</div></header>
+
+<style>
+.hero{position:relative;padding:clamp(28px,5vw,64px) 0 clamp(40px,6vw,80px);overflow:hidden}
+.hero>svg{position:absolute;right:-16vw;top:-30px;width:min(1000px,92vw);fill:var(--o);opacity:.05;pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hero h1{font-size:clamp(36px,5vw,56px)}
+.lead{font-size:19px;color:var(--ink);margin:18px 0 0;max-width:30em}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px;font-size:15px;color:var(--ink);max-width:30em}
+.facts b{display:block;font-size:22px;color:var(--o)}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.entry h2{font-size:22px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:520px){.grid{grid-template-columns:minmax(0,1fr)}}
+.pick{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid var(--l);border-radius:18px;padding:14px 18px;font:inherit;color:var(--ink);cursor:pointer;min-height:56px;transition:border-color .15s,transform .15s}
+.pick:hover{border-color:var(--o)}
+.pick:active{transform:scale(.98)}
+.pick b{display:block;font-size:18px;line-height:1.25}
+.pick small{color:var(--n);font-size:14px}
+.scorebtn{margin-top:14px;display:flex;align-items:center;gap:18px;background:var(--o);border:0}
+.scorebtn b{color:#fff}.scorebtn small{color:#fff;opacity:.9}
+.scorebtn .big{font-size:34px;font-weight:700;line-height:1;white-space:nowrap;color:#fff}
+/* photo entry */
+.photobtn{position:relative;display:flex;align-items:center;gap:16px;width:100%;padding:16px 20px;border-radius:18px;background:var(--ink);color:#fff;cursor:pointer;min-height:72px;transition:transform .15s,box-shadow .15s}
+.photobtn:hover{box-shadow:0 8px 24px rgba(33,33,33,.18)}
+.photobtn:active{transform:scale(.98)}
+.photobtn .cam{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:var(--o)}
+.photobtn .cam svg{width:26px;height:26px}
+.photobtn b{display:block;font-size:19px;line-height:1.2}
+.photobtn small{display:block;font-size:14px;opacity:.85;margin-top:2px}
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip:rect(0 0 0 0)}
+.gal{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:500;color:var(--n);text-decoration:underline;cursor:pointer;position:relative}
+.orl{display:flex;align-items:center;gap:12px;margin:6px 0 12px;font-size:14px;font-weight:500;color:var(--n)}
+.orl::before,.orl::after{content:"";flex:1;height:1px;background:var(--l)}
+</style>
+<section class="hero" id="top">
+  <svg viewBox="-10 -30 1640 1300" aria-hidden="true"><use href="#mpath"/></svg>
+  <div class="wrap">
+    <div>
+      <h1 data-t="h1">Un problema in casa?<span>Risolto in 3 minuti</span></h1>
+      <p class="lead" data-t="lead">Ti diciamo cosa fare adesso, cosa sistemi da solo e chi deve pagare. Poi scriviamo noi il messaggio per il proprietario, il vicino o l'amministratore.</p>
+      <div class="facts" data-t="facts"><div><b>0 €</b>sempre, senza account</div><div><b>3 minuti</b>dal problema alla soluzione</div><div><b>1 verdetto</b>chiaro su chi paga</div></div>
+    </div>
+    <div class="entry">
+      <h2 data-t="eh">Cosa succede in casa?</h2>
+      <label class="photobtn"><span class="cam" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><span data-t="ph_b"><b>Fotografa il problema</b><small>Lo riconosciamo dalla foto e ti guidiamo passo per passo</small></span><input class="vh" type="file" id="snap" accept="image/*" capture="environment"></label>
+      <label class="gal"><span data-t="ph_g">oppure carica una foto dalla galleria</span><input class="vh" type="file" id="snap2" accept="image/*"></label>
+      <p class="orl" data-t="ph_or">oppure scegli tu</p>
+      <div class="grid" id="picks"></div>
+      <button class="pick scorebtn" data-score="1"><span class="big">?/100</span><span data-t="sb"><b>Quanto è al sicuro la tua casa?</b><small>Cinque domande, un punteggio e le tre cose da fare prima dell'inverno</small></span></button>
+    </div>
+  </div>
+</section>
+
+<style>
+.band{padding:clamp(44px,6vw,92px) 0;border-top:1px solid var(--l)}
+.band h2{font-size:clamp(32px,4vw,46px);margin-bottom:30px}
+.feat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
+.feat b{display:block;color:var(--o);font-size:21px;line-height:1.2;margin-bottom:8px}
+.feat p{margin:0;font-size:16px}
+@media(max-width:900px){.feat{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.feat{grid-template-columns:minmax(0,1fr)}}
+.tiers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media(max-width:760px){.tiers{grid-template-columns:minmax(0,1fr)}}
+.tier{border:1.5px solid var(--l);border-radius:24px;padding:26px 28px}
+.tier.on{border:2px solid var(--o)}
+.tier h3{font-size:24px;margin-bottom:6px}.tier.on h3{color:var(--o)}
+.tp{margin:0 0 14px;color:var(--ink)}.tp b{color:var(--o);font-size:20px}
+.tier ul{margin:0 0 20px;padding-left:20px}.tier li{margin:7px 0}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;padding:14px 12px 14px 0;border-bottom:1px solid var(--l);vertical-align:top}
+th{color:var(--ink);font-size:15px}
+@media(max-width:600px){table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--l)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:500;color:var(--n)}}
+</style>
+<section class="band" id="cosa"><div class="wrap">
+  <h2 data-t="c_h">Più di una guida<span>quello che nessuno ti dice</span></h2>
+  <div class="feat" data-t="c_f">
+    <div><b>Chi paga, detto chiaro</b><p>Inquilino, proprietario, condominio o vicino. Ci dici la tua situazione e ti diamo una sola risposta, con il motivo.</p></div>
+    <div><b>Il messaggio è già scritto</b><p>Al proprietario, al vicino di sopra, all'amministratore. Lo copi, lo mandi su WhatsApp o per email.</p></div>
+    <div><b>Le prove, con data e ora</b><p>Foto e note in un rapporto ordinato. Ti serve se il danno lo deve pagare qualcun altro.</p></div>
+    <div><b>Il punteggio della tua casa</b><p>Cinque domande per scoprire i rischi che non vedi, prima che diventino un problema.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="piano"><div class="wrap">
+  <h2 data-t="p_h">Cosa è gratis<span>e cosa arriva con la polizza</span></h2>
+  <div class="tiers" data-t="p_t">
+    <div class="tier"><h3>Gratis, per tutti</h3><p class="tp"><b>0 €</b> senza account e senza comprare niente</p><ul><li>Guida ai problemi di casa, passo per passo</li><li>Chi paga, con il messaggio già scritto</li><li>Rapporto con foto, data e ora</li><li>Punteggio della casa</li><li>Promemoria prima dell'inverno, se ci dai il consenso</li></ul></div>
+    <div class="tier on"><h3>Con una polizza Mama</h3><p class="tp">Polizza a pagamento, Casa <b>da 9,90 €</b> al mese</p><p>Tutto quello gratis, più:</p><ul><li>Calendario di casa personale, con promemoria tutto l'anno</li><li>Il rapporto diventa la denuncia di sinistro in un tocco</li><li>Il tecnico lo mandiamo noi: idraulico, elettricista, fabbro</li><li>La copertura dei danni, la prossima volta</li></ul><a class="btn" data-cta="piano" href="#">Calcola il tuo prezzo in 1 minuto</a></div>
+  </div>
+  <p class="note" data-t="p_n">Le funzioni in più non si comprano a parte: sono incluse nella polizza. Sono una proposta del progetto Mama Tools.</p>
+</div></section>
+
+<section class="band" id="chipaga"><div class="wrap">
+  <h2 data-t="w_h">Chi paga cosa<span>la regola generale</span></h2>
+  <table class="stack" data-t="w_t"><thead><tr><th>Intervento</th><th>Esempi</th><th>Di solito paga</th></tr></thead><tbody>
+    <tr><td data-l="Intervento"><b>Piccola manutenzione</b></td><td data-l="Esempi">Sifone intasato, guarnizione, filtro della lavatrice, muffa da condensa, controllo annuale della caldaia</td><td data-l="Paga">Chi abita la casa, anche in affitto</td></tr>
+    <tr><td data-l="Intervento"><b>Riparazioni straordinarie</b></td><td data-l="Esempi">Tubo rotto nel muro, caldaia da sostituire, muffa da muri difettosi</td><td data-l="Paga">Il proprietario</td></tr>
+    <tr><td data-l="Intervento"><b>Parti comuni</b></td><td data-l="Esempi">Tetto, facciata, colonne di scarico</td><td data-l="Paga">Il condominio</td></tr>
+    <tr><td data-l="Intervento"><b>Danni a un vicino</b></td><td data-l="Esempi">La tua perdita bagna il soffitto di sotto</td><td data-l="Paga">Chi causa il danno, o la sua assicurazione</td></tr>
+  </tbody></table>
+  <p class="note" data-t="w_n">Codice civile, articoli 1576 e 1609. Il contratto d'affitto o il regolamento di condominio possono dire altro. Non è una consulenza legale.</p>
+</div></section>
+
+<style>
+.close{position:relative;overflow:hidden;background:var(--o);color:#fff;border:0}
+.close>svg{position:absolute;left:-12vw;bottom:-35%;width:min(900px,85vw);fill:#FF957C;opacity:.24;pointer-events:none}
+.close .wrap{position:relative}
+.close h2{color:#fff;max-width:16em}.close h2 span{color:#fff;font-weight:500}
+.close p{max-width:34em;font-size:18px;margin:0 0 26px}
+.close .btn{background:#fff;color:var(--o)}
+.close img{height:34px;width:auto;margin-bottom:32px;display:block}
+footer{padding:40px 0 48px;font-size:14px;color:var(--ink)}
+footer .wrap{display:flex;gap:24px 48px;flex-wrap:wrap}
+footer p{margin:0 0 6px}
+.linkb{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
+#panel{display:none;margin-top:28px;border-top:1px solid var(--l);padding-top:20px}
+#panel.show{display:block}
+.bars2 div{display:grid;grid-template-columns:12em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14px;margin:6px 0}
+.bars2 span{height:12px;border-radius:6px;background:var(--l)}
+.bars2 i{display:block;height:100%;border-radius:6px;background:var(--o)}
+.bars2 em{font-style:normal;text-align:right;font-weight:700}
+</style>
+<section class="band close" id="gratis"><svg viewBox="-10 -30 1640 1300" aria-hidden="true"><use href="#mpath"/></svg>
+<div class="wrap">
+  <img src="data:image/png;base64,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" alt="mama">
+  <h2 data-t="g_h">Perché è gratis?<span>Te lo diciamo chiaro</span></h2>
+  <p data-t="g_p">Mama è un'assicurazione per la casa. Questo strumento resta gratis anche se non compri niente. Una cosa onesta: nessuna polizza copre un danno già successo. Per questo conviene pensarci prima.</p>
+  <a class="btn" data-cta="footer" href="#" data-t="cta">Calcola il tuo prezzo in 1 minuto</a>
+</div></section>
+<footer><div class="wrap">
+  <div><img src="data:image/png;base64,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" alt="mama" style="height:26px;width:auto"><p style="margin-top:10px"><b>Insurance,</b> made simple</p><p>mamainsurance.it</p></div>
+  <div style="max-width:38em"><p data-t="f_p">Prototipo realizzato per il caso BDD4 con Mama Insurance. Le indicazioni sono generali: per gas, elettricità e lavori strutturali chiama sempre un professionista. Emergenze: 112.</p><p><button class="linkb" data-a="priv" data-t="f_priv">Informativa privacy</button> · <a href="#squadra" data-t="f_fun">Dati del funnel</a></p></div>
+</div>
+<div class="wrap"><div id="panel"><h3 style="font-size:20px">Funnel</h3><p class="note" data-t="f_pn">Contati su questo dispositivo. I link al preventivo portano utm_source=mama_tools e utm_medium=aiuto_casa.</p><div class="bars2" id="bars"></div><button class="linkb" id="reset" style="color:var(--n);font-size:14px;min-height:44px">Reset</button></div></div>
+</footer>
+
+<style>
+/* story deck */
+#app{position:fixed;inset:0;z-index:50;background:var(--o);display:none;place-items:center;overflow:clip}
+#app.open{display:grid}
+#app>svg{position:absolute;left:-18vw;bottom:-25vh;width:min(1100px,130vw);fill:#FF957C;opacity:.24;pointer-events:none}
+.story{position:relative;width:min(460px,100vw);height:min(100dvh,880px);background:#fff;border-radius:28px;overflow:clip;display:flex;flex-direction:column}
+@media(max-width:520px),(max-height:700px){.story{border-radius:0;height:100dvh;width:100vw}}
+.segs{display:flex;gap:4px;padding:12px 14px 0}
+.segs i{flex:1;height:4px;border-radius:2px;background:var(--l)}
+.segs i.on{background:var(--o)}
+.stop{display:flex;align-items:center;gap:10px;padding:10px 14px 8px}
+.stop img{height:22px;width:auto}
+.stop .lg{margin-left:auto}
+.xb{background:none;border:0;min-width:44px;min-height:44px;font:700 24px/1 "DM Sans",sans-serif;color:var(--ink);cursor:pointer}
+.card{flex:1;display:flex;flex-direction:column;min-height:0;animation:in .25s ease-out}
+@keyframes in{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.card.bk{animation-name:inb}@keyframes inb{from{opacity:0;transform:translateX(-18px)}}
+.vis{flex:none;height:clamp(150px,30dvh,250px);position:relative;display:grid;place-items:center;background:#F6F6F6;overflow:hidden;cursor:pointer;user-select:none}
+.vis>svg{width:100%;height:100%;display:block}
+.vis.o{background:var(--o);color:#fff}.vis.w{background:#fff}
+.vis .tz{position:absolute;top:0;bottom:0;width:34%;left:0}.vis .tz.r{left:auto;right:0;width:66%}
+.vis .hint{position:absolute;right:12px;bottom:10px;font-size:12px;font-weight:700;background:rgba(255,255,255,.92);color:var(--ink);border-radius:999px;padding:5px 11px;pointer-events:none}
+.vis.o .hint{background:rgba(255,255,255,.2);color:#fff}
+.bigt{font-size:clamp(56px,16vw,96px);font-weight:700;line-height:.95;color:var(--o);text-align:center;padding:0 20px}
+.vis.o .bigt{color:#fff}
+.vv{padding:0 26px;width:100%}
+.vv small{display:block;font-size:15px;font-weight:500;opacity:.9}
+.vv strong{display:block;font-size:clamp(30px,8vw,42px);line-height:1.05;margin-top:6px;text-wrap:balance}
+.bd{flex:1;overflow-y:auto;padding:18px 22px 8px;overscroll-behavior:contain}
+.bd.or{background:var(--o);color:#fff}
+.lbl{font-size:14px;font-weight:500;color:var(--n);margin:0 0 8px}
+.bd h2{font-size:clamp(24px,6vw,30px);margin-bottom:12px}
+.bd h2.st{font-size:clamp(21px,5.4vw,25px);line-height:1.25;font-weight:700}
+.bd p{margin:0 0 12px}
+.bd ul,.bd ol{margin:0 0 12px;padding-left:22px}.bd li{margin:6px 0}
+.opts{display:grid;gap:10px;margin:6px 0 10px}
+.mopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mcard{padding:8px 8px 12px}.mcard svg{display:block;width:100%;height:auto;border-radius:12px;margin-bottom:8px}.mcard b{font-size:14px;line-height:1.3}
+.ac{flex:none;display:grid;gap:10px;padding:10px 22px calc(16px + env(safe-area-inset-bottom))}
+.ac .btn{width:100%}
+.ac .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vid{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--o)}
+.fld{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+input[type=text],input[type=email],textarea{width:100%;min-height:48px;border:1.5px solid var(--g);border-radius:14px;padding:11px 14px;font:16px/1.45 "DM Sans",sans-serif;color:var(--k);background:#fff}
+textarea{min-height:170px;resize:vertical}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.three .btn{min-height:46px;padding:8px;font-size:14px}
+details{margin:8px 0;font-size:15px}summary{cursor:pointer;font-weight:700;min-height:36px}
+details pre{white-space:pre-wrap;font:15px/1.5 "DM Sans",sans-serif;background:#F6F6F6;border-radius:12px;padding:12px;margin:6px 0 0}
+.up{display:flex;justify-content:center;align-items:center;min-height:56px;border:2px dashed var(--g);border-radius:18px;font-weight:700;color:var(--ink);cursor:pointer;margin:4px 0 12px}
+.up input{position:absolute;opacity:0;width:1px;height:1px}
+.ph{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:10px;width:100%;height:100%;align-content:center}
+.ph figure{margin:0;position:relative}.ph img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block}
+.ph figcaption{position:absolute;left:4px;bottom:4px;font-size:11px;background:rgba(0,0,0,.6);color:#fff;border-radius:6px;padding:1px 5px}
+.sum{margin:0 0 14px;padding:0!important;list-style:none}
+.sum li{padding:11px 0;border-bottom:1px solid var(--l);display:flex;gap:14px;justify-content:space-between;margin:0!important}
+.sum b{color:var(--ink);text-align:right}
+.cov h3{font-size:16px;margin:12px 0 4px}
+.price{font-size:15px;color:var(--ink)}.price b{font-size:22px;color:var(--o)}
+.box{border-top:1px solid var(--l);margin-top:18px;padding-top:16px}
+.box h3{font-size:19px;margin-bottom:6px}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin-top:10px;color:var(--ink);cursor:pointer}
+.consent input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--o)}
+.or h3,.or h2{color:#fff}.or .btn{background:#fff;color:var(--o)}.or .note{color:#fff;opacity:.9}
+.meter{height:12px;border-radius:6px;background:var(--l);margin:6px 0 16px}.meter i{display:block;height:100%;border-radius:6px;background:var(--o)}
+.cal{list-style:none;margin:0!important;padding:0!important}
+.cal li{display:grid;grid-template-columns:7em minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid var(--l);margin:0!important}
+.cal b{color:var(--o)}
+.ok{color:var(--o);font-weight:700}
+.linkc{background:none;border:0;font:500 15px "DM Sans",sans-serif;color:var(--n);text-decoration:underline;cursor:pointer;min-height:44px}
+/* photo recognition */
+.shot{position:absolute;inset:0;background:#212121}
+.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.shot.on img{opacity:.75}
+.shot.on::after{content:"";position:absolute;left:0;right:0;top:-30%;height:30%;background:linear-gradient(180deg,rgba(215,62,23,0),rgba(215,62,23,.55) 85%,#FF957C);animation:scan 1.6s ease-in-out infinite}
+@keyframes scan{to{top:100%}}
+.tag{display:inline-block;font-size:12px;font-weight:700;line-height:1.3;background:var(--o);color:#fff;border-radius:999px;padding:4px 11px;margin:0 0 8px}
+.pick.sug{border:2px solid var(--o)}
+.mcard .tag{margin:0 0 6px}
+.warn{border-left:4px solid var(--o);padding:8px 0 8px 12px;font-weight:500;color:var(--ink)}
+.dots::after{content:"";animation:dots 1.2s steps(4) infinite}
+@keyframes dots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+/* privacy sheet */
+#pv{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.45);display:none;place-items:end center}
+#pv.open{display:grid}
+#pv .sh{background:#fff;width:min(640px,100vw);max-height:88dvh;overflow-y:auto;border-radius:24px 24px 0 0;padding:24px 24px 32px}
+#pv h2{font-size:26px;margin-bottom:10px}#pv h3{font-size:17px;margin:16px 0 4px}#pv p{margin:0 0 8px;font-size:16px}
+</style>
+<div id="app" role="dialog" aria-modal="true" aria-label="Mama">
+  <svg viewBox="-10 -30 1640 1300" aria-hidden="true"><use href="#mpath"/></svg>
+  <div class="story" id="story">
+    <div class="segs" id="segs"></div>
+    <div class="stop"><img src="data:image/png;base64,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" alt="mama"><div class="lg" role="group" aria-label="Lingua / Language"><button data-l="it" aria-pressed="true">IT</button><button data-l="en" aria-pressed="false">EN</button></div><button class="xb" id="x" aria-label="Chiudi">×</button></div>
+    <div id="scr" style="flex:1;display:flex;min-height:0"></div>
+  </div>
+</div>
+<div id="pv" role="dialog" aria-modal="true"><div class="sh" id="pvb"></div></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="mpath" d="M1351.84 1263.53C1282.51 1226.67 1213.17 1189.81 1143.84 1152.7C1207.66 1029.72 1270.67 905.514 1315.5 775.399C1349.37 677.375 1381.870 575.638 1382.37 471.991C1382.81 395.502 1362.66 310.167 1299.6 257.501C1228.29 198.007 1135.66 206.165 1043.640 277.092C852.863 423.804 813.985 665.665 715.297 861.028C696.069 899.245 674.131 976.125 620.723 979.337C537.203 984.091 482.806 932.512 481.955 856.295C481.055 806.485 518.71 612.977 518.069 562.913C517.272 518.833 509.223 464.917 476.891 430.626C438.155 389.973 368.358 399.960 328.622 434.563C297.658 461.532 280.525 499.711 268.371 537.799C239.588 627.509 234.471 721.523 237.457 814.393C237.795 833.072 255.715 1041.77 253.366 1042.31L14.3624 1087C0.26013 1089.75 -5.72456 874.362 6.92587 689.528C16.0082 553.838 58.6867 406.327 160.076 302.594C238.047 222.704 342.959 183.431 463.881 188.959C599.492 195.218 672.484 275.109 711.219 373.808C807.212 159.809 945.824 41.9469 1142.52 5.74137C1299.77 -23.2709 1465.88 60.6608 1545.26 190.013C1629.52 327.497 1622.91 498.269 1590.35 654.815C1546.23 867.626 1459.23 1071.49 1351.58 1263.78L1351.83 1263.78L1351.84 1263.53Z"/></defs></svg>
+
+<script>
+{
+const mkILL=lang=>{
+ let sd=7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+ const blob=(cx,cy,r,n,j)=>{let d='';for(let i=0;i<n;i++){const a=i/n*6.283,rr=r*(1+(rnd()-.5)*j);d+=(i?'L':'M')+(cx+Math.cos(a)*rr).toFixed(1)+' '+(cy+Math.sin(a)*rr*.8).toFixed(1)}return d+'Z'};
+ const V=(b,bg='#F6F6F6')=>'<svg viewBox="0 0 200 140" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect width="200" height="140" fill="'+bg+'"/>'+b+'</svg>';
+ const wall='<rect width="200" height="140" fill="#EFEAE3"/>';
+ let dots='';for(let i=0;i<170;i++){const a=rnd()*1.6+1.5,d=Math.pow(rnd(),1.6)*70;const x=124+Math.cos(a)*d*1.3,y=30+Math.abs(Math.sin(a))*d*.9+rnd()*6;dots+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(rnd()*2.2+.5).toFixed(1)+'" fill="#262626" opacity="'+(.35+rnd()*.6).toFixed(2)+'"/>'}
+ for(let i=0;i<60;i++){const x=126+rnd()*40,y=32+Math.pow(rnd(),1.5)*70;dots+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(rnd()*1.6+.4).toFixed(1)+'" fill="#262626" opacity="'+(.3+rnd()*.5).toFixed(2)+'"/>'}
+ const cond=V(wall+'<path d="M0 0H200V20L124 30L0 18Z" fill="#E2DCD3"/><path d="M124 30V140" stroke="#D3CCC1" stroke-width="2"/><path d="M0 18L124 30L200 20" stroke="#D3CCC1" stroke-width="2" fill="none"/>'+dots+'<rect x="8" y="78" width="70" height="62" fill="#C9B79C"/><rect x="8" y="78" width="70" height="5" fill="#B8A588"/>');
+ const infi=V(wall+'<path d="M0 0H200V16H0Z" fill="#E2DCD3"/><path d="'+blob(100,52,52,22,.35)+'" fill="#D9BD82" opacity=".55"/><path d="'+blob(100,52,44,20,.3)+'" fill="none" stroke="#A9823F" stroke-width="2.5" opacity=".7"/><path d="'+blob(98,50,34,18,.3)+'" fill="#E9D8AE"/><path d="'+blob(100,50,20,14,.35)+'" fill="#EFE3C4"/><path d="M84 92q2 14 0 22M116 90q2 10 0 16" stroke="#C7A766" stroke-width="3" stroke-linecap="round" opacity=".7"/>');
+ let salt='';for(let i=0;i<14;i++){salt+='<path d="'+blob(20+rnd()*160,92+rnd()*20,6+rnd()*12,12,.6)+'" fill="#fff" opacity="'+(.7+rnd()*.3).toFixed(2)+'"/>'}
+ for(let i=0;i<5;i++){const x=30+rnd()*140,y=70+rnd()*30;salt+='<ellipse cx="'+x.toFixed(0)+'" cy="'+y.toFixed(0)+'" rx="9" ry="6" fill="#F7F3EC"/><ellipse cx="'+(x+2).toFixed(0)+'" cy="'+(y+3).toFixed(0)+'" rx="8" ry="3" fill="#D8D0C3" opacity=".7"/>'}
+ const sal=V(wall+'<rect y="60" width="200" height="66" fill="#E3DCD1"/>'+salt+'<rect y="122" width="200" height="18" fill="#BFB5A6"/>');
+ const none=V('<rect x="16" y="14" width="168" height="112" rx="14" fill="none" stroke="#BFBFBF" stroke-width="3" stroke-dasharray="9 8"/><text x="100" y="92" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="64" font-weight="700" fill="#D73E17">?</text>','#fff');
+ const K='stroke="#212121" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"',O='#D73E17';
+ const arr=d=>'<path d="'+d+'" fill="none" stroke="'+O+'" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>';
+ const drop=(x,y,s=1,c='#7FB2D9')=>'<path d="M'+x+' '+y+'q'+(-6*s)+' '+(10*s)+' 0 '+(14*s)+'q'+(6*s)+' '+(-4*s)+' 0 '+(-14*s)+'Z" fill="'+c+'"/>';
+ const mac=(x=0)=>'<g transform="translate('+x+' 0)"><rect x="50" y="10" width="100" height="120" rx="8" fill="#fff" '+K+'/><path d="M50 34H150" '+K+'/><rect x="60" y="17" width="30" height="10" rx="2" fill="#E6E6E6"/><circle cx="130" cy="22" r="7" fill="#fff" '+K+'/><circle cx="100" cy="78" r="30" fill="#fff" '+K+'/><circle cx="100" cy="78" r="21" fill="#EDEDED" '+K+'/><rect x="58" y="112" width="26" height="12" rx="2" fill="#fff" '+K+'/></g>';
+ const machine=V(mac()+'<path d="M20 131H180" '+K+'/><path d="M82 86q8-6 16 0t16 0" stroke="#7FB2D9" stroke-width="3" fill="none"/>');
+ const plug=V(mac(-24)+'<path d="M126 40C150 40 150 96 148 100" fill="none" '+K+'/><rect x="141" y="100" width="14" height="18" rx="3" fill="'+O+'"/><path d="M145 118v6M151 118v6" '+K+'/><rect x="172" y="88" width="20" height="40" rx="4" fill="#fff" '+K+'/><circle cx="179" cy="108" r="2" fill="#212121"/><circle cx="185" cy="108" r="2" fill="#212121"/>'+arr('M178 70L160 90M160 78V90H172'));
+ const basin=V(mac()+'<path d="M20 130H180" '+K+'/><rect x="34" y="124" width="132" height="9" rx="2" fill="#BFBFBF" opacity=".7"/><path d="M48 112H98L93 128H53Z" fill="#FBE1D9" stroke="'+O+'" stroke-width="3" stroke-linejoin="round"/>');
+ const hatch=V('<rect x="10" y="-20" width="180" height="150" rx="10" fill="#fff" '+K+'/><circle cx="150" cy="-6" r="56" fill="#EDEDED" '+K+'/><rect x="24" y="62" width="88" height="56" rx="6" fill="#EDEDED" '+K+'/><path d="M24 118L18 132H118L112 118" fill="#fff" '+K+'/><circle cx="68" cy="90" r="17" fill="#fff" stroke="'+O+'" stroke-width="3.5"/><path d="M58 90H78" stroke="'+O+'" stroke-width="3.5" stroke-linecap="round"/>'+arr('M100 70A32 32 0 1 1 96 112')+arr('M96 112L104 112M96 112L98 104'));
+ let lint='';for(let i=0;i<6;i++)lint+='<path d="'+blob(78+rnd()*40,56+rnd()*22,4+rnd()*3,8,.7)+'" fill="#9A9A9A"/>';
+ const filter=V('<rect x="44" y="46" width="118" height="44" rx="22" fill="#fff" '+K+'/><path d="M70 50V86M86 48V88M102 48V88M118 48V88M134 48V88M150 52V84" stroke="#BFBFBF" stroke-width="2"/><rect x="22" y="38" width="28" height="60" rx="8" fill="'+O+'" '+K+'/><path d="M30 68H42" stroke="#fff" stroke-width="3" stroke-linecap="round"/>'+lint+'<circle cx="132" cy="70" r="10" fill="#D8D8D8" '+K+'/>'+drop(100,98,1,'#BFBFBF')+drop(120,100,.8,'#BFBFBF'));
+ const hose=V('<rect x="24" y="16" width="86" height="114" rx="6" fill="#fff" '+K+'/><path d="M24 40H110" '+K+'/><path d="M110 108H138L148 96L158 108H176V34" fill="none" stroke="#212121" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M110 108H138L148 96L158 108H176V34" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/><circle cx="148" cy="100" r="15" fill="none" stroke="'+O+'" stroke-width="3.5"/><path d="M168 34H186" '+K+'/><path d="M16 130H192" '+K+'/>');
+ const W=lang==='en'?['Cotton','Synthetics','Drain','Wool','Quick']:['Cotone','Sintetici','Scarico','Lana','Rapidi'];
+ const lab=(x,y,t,on)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="13" font-weight="'+(on?700:500)+'" fill="'+(on?O:'#212121')+'">'+t+'</text>';
+ const dial=V('<circle cx="100" cy="78" r="38" fill="#fff" '+K+'/><circle cx="100" cy="78" r="28" fill="#EDEDED"/><path d="M100 78L126 56" stroke="'+O+'" stroke-width="5" stroke-linecap="round"/><circle cx="100" cy="78" r="5" fill="'+O+'"/>'+lab(100,30,W[0])+lab(36,82,W[1])+lab(152,38,W[2],1)+lab(168,92,W[3])+lab(100,134,W[4]));
+ const boilerBody='<rect x="60" y="8" width="80" height="100" rx="8" fill="#fff" '+K+'/><rect x="72" y="22" width="56" height="18" rx="3" fill="#EDEDED" '+K+'/><circle cx="118" cy="31" r="4" fill="'+O+'"/><path d="M76 108V128M92 108V128M108 108V128M124 108V128" '+K+'/>';
+ const boiler=V(boilerBody+'<circle cx="84" cy="70" r="12" fill="#fff" '+K+'/><path d="M84 70L78 76" stroke="'+O+'" stroke-width="3" stroke-linecap="round"/><path d="M30 40q6-10 0-20M170 40q6-10 0-20" stroke="#BFBFBF" stroke-width="3" fill="none" stroke-linecap="round"/>');
+ const gauge=V('<circle cx="100" cy="74" r="50" fill="#fff" '+K+'/><path d="M62 96A44 44 0 1 1 138 96" fill="none" stroke="#E6E6E6" stroke-width="10"/><path d="M62 96A44 44 0 0 1 64 52" fill="none" stroke="'+O+'" stroke-width="10"/>'+lab(66,112,'0')+lab(100,40,'2')+lab(134,112,'4')+'<path d="M100 74L72 88" stroke="#212121" stroke-width="4" stroke-linecap="round"/><circle cx="100" cy="74" r="6" fill="#212121"/><text x="100" y="134" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="12" font-weight="500" fill="#8A8A8A">bar</text>');
+ const sink=V('<rect x="20" y="58" width="160" height="12" rx="4" fill="#fff" '+K+'/><path d="M50 70H150L140 96H60Z" fill="#fff" '+K+'/><path d="M100 28V40Q100 46 110 46H118" fill="none" stroke="#212121" stroke-width="5" stroke-linecap="round"/><path d="M60 64q40 8 80 0" stroke="#7FB2D9" stroke-width="5" fill="none" opacity=".8"/><path d="M95 96V108Q95 122 110 122Q124 122 124 108V104" fill="none" stroke="#212121" stroke-width="7"/><path d="M95 96V108Q95 122 110 122Q124 122 124 108V104" fill="none" stroke="#fff" stroke-width="3"/><circle cx="112" cy="118" r="7" fill="none" stroke="'+O+'" stroke-width="3"/>');
+ const pipe=V(wall+'<path d="M0 60H120Q140 60 140 80V140" fill="none" stroke="#9A9A9A" stroke-width="16"/><path d="M0 60H120Q140 60 140 80V140" fill="none" stroke="#C9C9C9" stroke-width="10"/><circle cx="118" cy="60" r="11" fill="none" stroke="'+O+'" stroke-width="3.5"/>'+drop(116,76)+drop(124,96,.8)+drop(110,112,.7)+'<ellipse cx="116" cy="132" rx="30" ry="5" fill="#7FB2D9" opacity=".5"/>');
+ const ceil=V(wall+'<path d="M0 0H200V30H0Z" fill="#E2DCD3"/><path d="'+blob(100,16,40,18,.3)+'" fill="#D9BD82" opacity=".6"/><path d="'+blob(100,16,24,14,.3)+'" fill="#E9D8AE"/>'+drop(100,40)+drop(100,66,.8)+'<path d="M76 104H124L118 134H82Z" fill="#fff" '+K+'/><path d="M80 112H120" stroke="#7FB2D9" stroke-width="4"/>');
+ const camera=V('<rect x="42" y="38" width="116" height="78" rx="12" fill="#fff" '+K+'/><path d="M78 38L86 26H114L122 38" fill="#fff" '+K+'/><circle cx="100" cy="77" r="24" fill="#EDEDED" '+K+'/><circle cx="100" cy="77" r="11" fill="'+O+'"/><circle cx="140" cy="52" r="4" fill="#212121"/>');
+ const check=V('<circle cx="100" cy="70" r="48" fill="'+O+'"/><path d="M78 70L94 86L124 56" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>','#fff');
+ return {cond,infi,sal,none,machine,plug,basin,hatch,filter,hose,dial,boiler,gauge,sink,pipe,ceil,camera,check};
+};
+
+const P={
+muffa:{img:'infi',pics:['cond','infi','sal','none'],paths:['diy','pro','pro','pro'],diyImg:'cond',
+ it:{name:'Muffa sui muri',sub:'Macchie nere, odore di chiuso',kw:'come togliere la muffa',
+  danger:['Respiri male o hai sintomi quando stai in casa','La muffa copre più di un metro quadro di parete'],
+  act:['Arieggia e, se puoi, dormi in un\'altra stanza','Non grattare la muffa a secco: alzi le spore','Parlane con il tuo medico se hai sintomi'],
+  ask:'Quale somiglia di più alla tua?',opts:['Puntini neri negli angoli, dietro i mobili o sul soffitto del bagno','Una macchia gialla o marrone che si allarga, con un alone','Macchie bianche e polverose in basso, la vernice si gonfia','La mia è diversa da queste'],
+  proX:[0,0,'Sembra umidità che sale dal pavimento o dal terreno. Pulire non basta: serve un esperto che controlli i muri.','Se non somiglia a nessuna di queste, meglio farla vedere a un esperto prima di pulirla.'],
+  diyT:'È quasi sempre condensa. La sistemi da te.',
+  diy:['Metti guanti e una mascherina.','Pulisci con candeggina diluita, una parte su quattro di acqua, o con aceto bianco. Mai candeggina insieme ad ammoniaca o anticalcare.','Asciuga bene la parete.','Apri le finestre dieci minuti, due o tre volte al giorno, anche d\'inverno.','Stacca i mobili dal muro di qualche centimetro.'],
+  proT:'Potrebbe essere un\'infiltrazione. Pulire non basta: bisogna trovare da dove arriva l\'acqua.',who:'Idraulico o impresa edile',map:'ricerca perdite acqua',cost:'da 80 a 250 €',costN:'per trovare la perdita, riparazione esclusa',
+  v:{diy:{a:['Tu','Pulire e arieggiare è piccola manutenzione: tocca a chi abita la casa.',''],c:['Tu','È manutenzione ordinaria di casa tua.',''],i:['Tu','È manutenzione ordinaria di casa tua.','']},
+     pro:{a:['Il proprietario','Un\'infiltrazione o un muro difettoso sono riparazioni straordinarie. Il tuo compito è avvisarlo per iscritto, subito.','prop'],c:['Il condominio, se l\'acqua arriva da tetto o facciata','Se invece arriva da un tubo di casa tua, paghi tu. Lo stabilisce il sopralluogo: chiedilo all\'amministratore.','amm'],i:['Tu','In una casa indipendente muri e tubi sono tuoi.','']}},
+  yes:['Danni da acqua se la causa è un tubo che perde','Idraulico urgente con Assistenza Casa'],no:['La muffa da condensa: è manutenzione, nessuna polizza la copre','Danni presenti prima della polizza']},
+ en:{name:'Mould on the walls',sub:'Black spots, musty smell',kw:'how to remove mould',
+  danger:['You have trouble breathing or feel unwell at home','The mould covers more than a square metre of wall'],
+  act:['Air the room and, if you can, sleep in another room','Don\'t scrape mould when it\'s dry: it spreads spores','Talk to your doctor if you have symptoms'],
+  ask:'Which one looks most like yours?',opts:['Black dots in corners, behind furniture or on the bathroom ceiling','A yellow or brown stain that spreads, with a ring','White powdery patches low on the wall, paint bubbling','Mine looks different'],
+  proX:[0,0,'It looks like damp rising from the floor or the ground. Cleaning isn\'t enough: an expert needs to check the walls.','If it doesn\'t look like any of these, have an expert see it before you clean it.'],
+  diyT:'It\'s almost always condensation. You can fix it yourself.',
+  diy:['Put on gloves and a mask.','Clean with bleach diluted in four parts water, or with white vinegar. Never mix bleach with ammonia or limescale remover.','Dry the wall well.','Open the windows for ten minutes, two or three times a day, even in winter.','Move furniture a few centimetres away from the wall.'],
+  proT:'It could be a leak. Cleaning isn\'t enough: you need to find where the water comes from.',who:'Plumber or builder',map:'leak detection',cost:'€80 to €250',costN:'to find the leak, repair not included',
+  v:{diy:{a:['You','Cleaning and airing is minor upkeep: it\'s on whoever lives in the home.',''],c:['You','It\'s routine upkeep of your home.',''],i:['You','It\'s routine upkeep of your home.','']},
+     pro:{a:['Your landlord','A leak or a faulty wall is a major repair. Your job is to tell them in writing, right away.','prop'],c:['The building, if water comes from the roof or facade','If it comes from a pipe in your flat, you pay. An inspection decides: ask the building manager.','amm'],i:['You','In a detached house the walls and pipes are yours.','']}},
+  yes:['Water damage when the cause is a leaking pipe','Emergency plumber with Home Assistance'],no:['Condensation mould: it\'s upkeep, no policy covers it','Damage that existed before the policy']}},
+lavatrice:{img:'machine',paths:['diy','pro','pro'],vis:['plug','basin','hatch','filter','hose','dial'],
+ it:{name:'Lavatrice che non scarica',sub:'Acqua ferma nel cestello',kw:'lavatrice non scarica',
+  danger:['C\'è acqua sul pavimento vicino a prese o ciabatte','Senti odore di bruciato'],
+  act:['Stacca la corrente dal quadro elettrico, non toccare la spina con le mani bagnate','Asciuga il pavimento prima di toccare la lavatrice'],
+  ask:'Cosa succede?',opts:['Fa rumore ma l\'acqua resta lì','È spenta o mostra un codice di errore che torna','Perde acqua da sotto'],
+  diyT:'Nove volte su dieci è il filtro. Dieci minuti.',
+  diy:['Stacca la spina.','Metti a terra un asciugamano e una bacinella bassa.','Apri lo sportellino in basso sul davanti e svita piano il filtro: esce acqua.','Togli pelucchi, monete, forcine. Sciacqua il filtro e rimontalo stretto.','Controlla che il tubo di scarico dietro non sia piegato.','Riattacca e avvia il programma solo scarico.'],
+  vid:['come staccare lavatrice in sicurezza','svuotare acqua lavatrice dal filtro bacinella','come aprire filtro pompa lavatrice','pulire filtro pompa lavatrice','tubo scarico lavatrice piegato','programma solo scarico lavatrice'],
+  proT:'Serve un tecnico di elettrodomestici. Se la lavatrice ha più di dieci anni, chiedi se conviene ripararla.',who:'Tecnico elettrodomestici',map:'riparazione lavatrici',cost:'da 60 a 150 €',costN:'uscita e manodopera, pezzi esclusi',
+  roles:[['La lavatrice è mia','m'],['Sono in affitto, la lavatrice era già in casa','f']],
+  v:{diy:{m:['Tu','Pulire il filtro è manutenzione ordinaria.',''],f:['Tu','Pulire il filtro è piccola manutenzione: tocca a chi la usa.','']},
+     pro:{m:['Tu','La lavatrice è tua: la riparazione è a tuo carico.',''],f:['Il proprietario','Se si è rotta per età o usura, ripararla o cambiarla tocca a lui. Avvisalo prima di chiamare il tecnico.','prop']}},
+  yes:['Assistenza per gli elettrodomestici con Assistenza Casa','Danni al vicino se la lavatrice allaga, con la Responsabilità Civile'],no:['Usura normale e pulizia del filtro','Una lavatrice già guasta prima della polizza']},
+ en:{name:'Washing machine won\'t drain',sub:'Water sitting in the drum',kw:'washing machine not draining',
+  danger:['There\'s water on the floor near sockets or extension leads','You smell burning'],
+  act:['Switch off the power at the fuse box, don\'t touch the plug with wet hands','Dry the floor before touching the machine'],
+  ask:'What\'s happening?',opts:['It makes noise but the water stays','It\'s dead or shows an error code that keeps coming back','It leaks water underneath'],
+  diyT:'Nine times out of ten it\'s the filter. Ten minutes.',
+  diy:['Unplug the machine.','Put a towel and a shallow tray on the floor.','Open the small flap at the bottom front and slowly unscrew the filter: water will come out.','Remove fluff, coins, hairpins. Rinse the filter and screw it back tightly.','Check the drain hose at the back isn\'t bent.','Plug it back in and run the drain only programme.'],
+  vid:['how to unplug washing machine safely','drain water from washing machine filter','how to open washing machine pump filter','clean washing machine pump filter','washing machine drain hose kinked','washing machine drain only cycle'],
+  proT:'You need an appliance technician. If the machine is over ten years old, ask whether a repair is worth it.',who:'Appliance technician',map:'washing machine repair',cost:'€60 to €150',costN:'call out and labour, parts not included',
+  roles:[['The machine is mine','m'],['I rent, it came with the flat','f']],
+  v:{diy:{m:['You','Cleaning the filter is routine upkeep.',''],f:['You','Cleaning the filter is minor upkeep: it\'s on whoever uses it.','']},
+     pro:{m:['You','The machine is yours, so is the repair.',''],f:['Your landlord','If it broke from age or wear, repairing or replacing it is on them. Tell them before calling a technician.','prop']}},
+  yes:['Appliance assistance with Home Assistance','Damage to your neighbour if the machine floods, with Liability cover'],no:['Normal wear and cleaning the filter','A machine already broken before the policy']}},
+caldaia:{img:'boiler',paths:['diy','reset','pro'],diagImg:'gauge',
+ it:{name:'Caldaia in blocco',sub:'Niente acqua calda o riscaldamento',kw:'caldaia in blocco',
+  danger:['Senti odore di gas','La caldaia fa scoppi, fumo o fiamme gialle'],
+  act:['Non accendere né spegnere luci o interruttori','Apri porte e finestre','Chiudi la valvola del gas al contatore','Esci di casa e chiama il pronto intervento gas: il numero verde è sulla bolletta'],
+  ask:'Guarda il manometro, il piccolo orologio sotto la caldaia.',opts:['La lancetta è sotto 1','È tra 1 e 2, ma la spia rossa è accesa','Non lo trovo o non capisco'],
+  diyT:'Manca pressione. Si ricarica in due minuti.',
+  diy:['Spegni la caldaia.','Trova il rubinetto di carico sotto la caldaia: una manopola o una levetta.','Aprilo piano e guarda il manometro.','Chiudilo quando la lancetta arriva tra 1 e 1,5.','Riaccendi e premi reset una volta.'],
+  resetT:'Prova un reset. Uno solo.',reset:['Tieni premuto il tasto reset per tre secondi.','Se riparte, controlla che arrivi l\'acqua calda.','Se si blocca di nuovo, non insistere: scrivi il codice di errore.','Non aprire mai il pannello della caldaia.'],
+  proT:'Serve un tecnico abilitato. Solo lui può mettere le mani dentro la caldaia.',who:'Tecnico caldaie',map:'assistenza caldaie',cost:'da 80 a 180 €',costN:'uscita e diagnosi, pezzi esclusi',
+  v:{diy:{a:['Tu','Ricaricare la pressione è piccola manutenzione, come il controllo annuale.',''],c:['Tu','La caldaia autonoma è tua.',''],i:['Tu','La caldaia è tua.','']},
+     pro:{a:['Il proprietario','Un guasto che richiede il tecnico è una riparazione straordinaria. Restano a te solo il controllo annuale e la pressione.','prop'],c:['Tu','La caldaia autonoma è tua. Con il riscaldamento centralizzato, invece, paga il condominio.',''],i:['Tu','La caldaia è tua.','']}},
+  yes:['Tecnico gas in casa con Assistenza Casa','Danni da incendio e da acqua alla casa'],no:['Controllo annuale e manutenzione ordinaria','Una caldaia già guasta prima della polizza']},
+ en:{name:'Boiler locked out',sub:'No hot water or heating',kw:'boiler lockout',
+  danger:['You smell gas','The boiler bangs, smokes or has yellow flames'],
+  act:['Don\'t switch any lights or switches on or off','Open doors and windows','Close the gas valve at the meter','Leave the house and call the gas emergency line: the free number is on your bill'],
+  ask:'Look at the pressure gauge, the small dial under the boiler.',opts:['The needle is below 1','It\'s between 1 and 2, but the red light is on','I can\'t find it or don\'t get it'],
+  diyT:'Pressure is low. Topping up takes two minutes.',
+  diy:['Switch the boiler off.','Find the filling valve under the boiler: a knob or a small lever.','Open it slowly and watch the gauge.','Close it when the needle reaches 1 to 1.5.','Switch it back on and press reset once.'],
+  resetT:'Try a reset. Just one.',reset:['Hold the reset button for three seconds.','If it restarts, check the hot water comes through.','If it locks again, stop: write down the error code.','Never open the boiler panel.'],
+  proT:'You need a certified technician. Only they may work inside the boiler.',who:'Boiler technician',map:'boiler repair',cost:'€80 to €180',costN:'call out and diagnosis, parts not included',
+  v:{diy:{a:['You','Topping up the pressure is minor upkeep, like the yearly check.',''],c:['You','Your own boiler is yours.',''],i:['You','The boiler is yours.','']},
+     pro:{a:['Your landlord','A fault that needs a technician is a major repair. Only the yearly check and the pressure are on you.','prop'],c:['You','Your own boiler is yours. With central heating, the building pays instead.',''],i:['You','The boiler is yours.','']}},
+  yes:['Gas technician at home with Home Assistance','Fire and water damage to the home'],no:['Yearly check and routine upkeep','A boiler already broken before the policy']}},
+lavandino:{img:'sink',paths:['diy','pro'],
+ it:{name:'Lavandino intasato',sub:'L\'acqua scende piano o non scende',kw:'lavandino intasato',
+  danger:['Si intasano insieme più scarichi, anche il WC','L\'acqua sporca risale da altri scarichi'],
+  act:['Non usare acqua in casa per ora','Avvisa l\'amministratore: può essere la colonna di scarico comune'],
+  ask:'Come scende l\'acqua?',opts:['Piano, o si ferma in un solo lavandino','Non scende per niente, anche dopo la ventosa'],
+  diyT:'Di solito è il sifone. Si sistema con un secchio.',
+  diy:['Versa acqua molto calda, a più riprese.','Usa la ventosa: tappa il foro del troppopieno con uno straccio bagnato e spingi forte dieci volte.','Metti un secchio sotto e svita a mano il sifone, il tubo a U.','Pulisci, sciacqua e rimonta stringendo a mano.','Niente soda caustica dopo altri prodotti: possono reagire.'],
+  proT:'L\'ostruzione è più in fondo nel tubo. Serve un idraulico con la sonda.',who:'Idraulico',map:'idraulico spurgo',cost:'da 70 a 150 €',costN:'disostruzione standard',
+  v:{diy:{a:['Tu','Liberare uno scarico è piccola manutenzione.',''],c:['Tu','È manutenzione ordinaria.',''],i:['Tu','È manutenzione ordinaria.','']},
+     pro:{a:['Tu','Liberare gli scarichi tocca a chi abita la casa, anche quando serve l\'idraulico. Se il tubo è rotto o vecchio, paga il proprietario.',''],c:['Tu','Lo scarico di casa tua è tuo. Se è intasata la colonna comune, paga il condominio.',''],i:['Tu','Gli scarichi sono tuoi.','']}},
+  yes:['Idraulico urgente con Assistenza Casa','Danni da acqua se un tubo si rompe e allaga'],no:['Ostruzioni causate da oggetti buttati nello scarico','Manutenzione ordinaria']},
+ en:{name:'Blocked sink',sub:'Water drains slowly or not at all',kw:'blocked sink',
+  danger:['Several drains block at once, the toilet too','Dirty water comes back up other drains'],
+  act:['Don\'t use water in the home for now','Tell the building manager: it may be the shared drain stack'],
+  ask:'How does the water drain?',opts:['Slowly, or it stops in just one sink','Not at all, even after the plunger'],
+  diyT:'It\'s usually the trap. A bucket sorts it.',
+  diy:['Pour very hot water, a few times.','Use a plunger: block the overflow hole with a wet cloth and push hard ten times.','Put a bucket underneath and unscrew the trap, the U shaped pipe, by hand.','Clean, rinse and screw it back hand tight.','No caustic soda after other products: they can react.'],
+  proT:'The blockage is deeper in the pipe. You need a plumber with a drain snake.',who:'Plumber',map:'drain unblocking',cost:'€70 to €150',costN:'standard unblocking',
+  v:{diy:{a:['You','Clearing a drain is minor upkeep.',''],c:['You','It\'s routine upkeep.',''],i:['You','It\'s routine upkeep.','']},
+     pro:{a:['You','Clearing drains is on whoever lives there, even with a plumber. If the pipe is broken or old, the landlord pays.',''],c:['You','Your flat\'s drain is yours. If the shared stack is blocked, the building pays.',''],i:['You','The drains are yours.','']}},
+  yes:['Emergency plumber with Home Assistance','Water damage if a pipe breaks and floods'],no:['Blockages caused by things thrown down the drain','Routine upkeep']}},
+perdita:{img:'pipe',paths:['diy','pro','pro'],
+ it:{name:'Perdita d\'acqua',sub:'Gocce, chiazze, bolletta alta',kw:'perdita acqua',
+  danger:['L\'acqua esce e non si ferma','C\'è acqua vicino a prese, luci o quadro elettrico'],
+  act:['Chiudi il rubinetto generale dell\'acqua, di solito vicino al contatore','Stacca la corrente dal quadro se l\'acqua tocca impianti elettrici','Metti secchi e asciugamani','Fai foto: servono dopo'],
+  ask:'Da dove arriva?',opts:['Da un rubinetto, un flessibile o sotto il lavandino','Non la vedo, ma il contatore gira con tutto chiuso','Esce da un muro o dal pavimento'],
+  diyT:'Se la vedi, spesso basta stringere o cambiare un pezzo.',
+  diy:['Chiudi il rubinetto sotto il lavandino.','Stringi a mano il dado del flessibile, poi un quarto di giro con la chiave.','Se il flessibile è gonfio o arrugginito, cambialo: costa pochi euro.','Se gocciola il rubinetto, va cambiata la guarnizione o la cartuccia.'],
+  proT:'Perdita nascosta. Serve un idraulico con strumenti per trovarla senza rompere tutto.',who:'Idraulico',map:'idraulico ricerca perdite',cost:'da 100 a 300 €',costN:'ricerca della perdita, riparazione esclusa',
+  v:{diy:{a:['Tu','Rubinetti, guarnizioni e flessibili sono piccola manutenzione.',''],c:['Tu','È manutenzione ordinaria.',''],i:['Tu','È manutenzione ordinaria.','']},
+     pro:{a:['Il proprietario','I tubi nei muri e nel pavimento sono suoi. Avvisalo per iscritto prima che arrivi l\'idraulico.','prop'],c:['Tu, se il tubo è dopo il tuo contatore','Se il guasto è su una colonna comune, paga il condominio. Avvisa l\'amministratore.','amm'],i:['Tu','Gli impianti sono tuoi.','']}},
+  yes:['Danni da acqua alla casa','Idraulico urgente con Assistenza Casa','Danni al vicino di sotto, con la Responsabilità Civile'],no:['Gocciolamento di un rubinetto','Perdite presenti prima della polizza']},
+ en:{name:'Water leak',sub:'Drips, puddles, a high bill',kw:'water leak',
+  danger:['Water is coming out and won\'t stop','There\'s water near sockets, lights or the fuse box'],
+  act:['Close the main water valve, usually near the meter','Switch off the power at the fuse box if water reaches electrics','Put down buckets and towels','Take photos: you\'ll need them later'],
+  ask:'Where is it coming from?',opts:['A tap, a flexible hose or under the sink','I can\'t see it, but the meter turns with everything off','It comes out of a wall or the floor'],
+  diyT:'If you can see it, tightening or swapping a part often does it.',
+  diy:['Close the valve under the sink.','Hand tighten the hose nut, then a quarter turn with a spanner.','If the hose is swollen or rusty, replace it: it costs a few euros.','If the tap drips, the washer or cartridge needs replacing.'],
+  proT:'A hidden leak. You need a plumber with tools to find it without breaking everything.',who:'Plumber',map:'leak detection plumber',cost:'€100 to €300',costN:'finding the leak, repair not included',
+  v:{diy:{a:['You','Taps, washers and hoses are minor upkeep.',''],c:['You','It\'s routine upkeep.',''],i:['You','It\'s routine upkeep.','']},
+     pro:{a:['Your landlord','Pipes inside walls and floors are theirs. Tell them in writing before the plumber arrives.','prop'],c:['You, if the pipe is after your meter','If the fault is on a shared stack, the building pays. Tell the building manager.','amm'],i:['You','The plumbing is yours.','']}},
+  yes:['Water damage to the home','Emergency plumber with Home Assistance','Damage to the neighbour below, with Liability cover'],no:['A dripping tap','Leaks that existed before the policy']}},
+soffitto:{img:'ceil',paths:['diy','pro'],
+ it:{name:'Macchia sul soffitto',sub:'Alone, gocce, intonaco gonfio',kw:'infiltrazioni acqua soffitto',
+  danger:['Il soffitto è gonfio o gocciola','La macchia è vicino a una lampada'],
+  act:['Stacca la corrente di quella stanza dal quadro','Metti un secchio e sposta mobili e oggetti','Stai lontano dal punto gonfio','Fai foto e video della macchia'],
+  ask:'Cosa c\'è sopra di te?',opts:['Un altro appartamento','Il tetto o un terrazzo'],
+  diyT:'Prima di tutto, sali dal vicino.',
+  diy:['Suona al vicino di sopra e chiedigli di controllare bagno, cucina e lavatrice.','Fate la prova del contatore: tutto chiuso, il contatore gira?','Scatta foto della macchia oggi.','Scrivi all\'amministratore se il vicino non risponde.'],
+  proT:'Se l\'acqua arriva dal tetto, è una parte comune. Va avvisato chi gestisce il palazzo.',who:'Amministratore, poi impresa edile',map:'impermeabilizzazione tetti',cost:'0 € per te',costN:'se il guasto è sul tetto comune',
+  v:{diy:{a:['Il vicino di sopra','Chi causa il danno lo paga, di solito con la sua assicurazione di responsabilità civile. Avvisa anche il proprietario.','vic'],c:['Il vicino di sopra','Chi causa il danno lo paga, di solito con la sua assicurazione di responsabilità civile.','vic'],i:['Il vicino di sopra','Chi causa il danno lo paga, di solito con la sua assicurazione di responsabilità civile.','vic']},
+     pro:{a:['Il condominio','Il tetto è una parte comune. Tu avvisa il proprietario: è lui che parla con l\'amministratore.','prop'],c:['Il condominio','Il tetto e i terrazzi comuni sono di tutti i proprietari.','amm'],i:['Tu','Il tetto di una casa indipendente è tuo.','']}},
+  yes:['Danni da acqua alla tua casa','Danni che causi tu al vicino, con la Responsabilità Civile'],no:['Infiltrazioni lente note da tempo','Ritinteggiare per usura']},
+ en:{name:'Stain on the ceiling',sub:'Ring marks, drips, swollen plaster',kw:'water stain ceiling',
+  danger:['The ceiling is swollen or dripping','The stain is near a light fitting'],
+  act:['Switch off that room\'s power at the fuse box','Put down a bucket and move furniture','Keep away from the swollen spot','Take photos and video of the stain'],
+  ask:'What\'s above you?',opts:['Another flat','The roof or a terrace'],
+  diyT:'First of all, go upstairs.',
+  diy:['Knock on your upstairs neighbour and ask them to check bathroom, kitchen and washing machine.','Do the meter test together: everything off, is the meter turning?','Take photos of the stain today.','Write to the building manager if the neighbour doesn\'t answer.'],
+  proT:'If water comes from the roof, it\'s a shared part. Whoever runs the building must be told.',who:'Building manager, then a builder',map:'roof waterproofing',cost:'€0 for you',costN:'if the fault is on the shared roof',
+  v:{diy:{a:['Your upstairs neighbour','Whoever causes the damage pays, usually through their liability insurance. Tell your landlord too.','vic'],c:['Your upstairs neighbour','Whoever causes the damage pays, usually through their liability insurance.','vic'],i:['Your upstairs neighbour','Whoever causes the damage pays, usually through their liability insurance.','vic']},
+     pro:{a:['The building','The roof is a shared part. Tell your landlord: they deal with the building manager.','prop'],c:['The building','The roof and shared terraces belong to all owners.','amm'],i:['You','The roof of a detached house is yours.','']}},
+  yes:['Water damage to your home','Damage you cause to the neighbour, with Liability cover'],no:['Slow leaks known for a long time','Repainting for wear']}}
+};
+const SQ={it:[
+ {q:'Sai dov\'è il rubinetto generale dell\'acqua?',o:[['Sì',20],['No',0]],tip:'Trova il rubinetto generale, di solito vicino al contatore. In una perdita, chiuderlo in un minuto cambia tutto.'},
+ {q:'La caldaia ha fatto il controllo negli ultimi 12 mesi?',o:[['Sì',20],['No',0],['Non lo so',0]],tip:'Prenota il controllo della caldaia prima dell\'inverno. È previsto per legge e tocca a chi abita la casa.'},
+ {q:'Se premi il tasto di prova del salvavita, scatta?',o:[['Sì',15],['No',0],['Non l\'ho mai provato',0]],tip:'Premi il tasto di prova del salvavita una volta al mese. Se non scatta, chiama un elettricista.'},
+ {q:'Sotto casa tua abita qualcuno?',o:[['Sì',0],['No',15]],tip:'Abiti sopra qualcuno: se una tua perdita gli bagna il soffitto, il danno lo paghi tu.'},
+ {q:'Hai un\'assicurazione che paga i danni che causi agli altri?',o:[['Sì',30],['No',0],['Credo copra quella del proprietario o del condominio',0]],tip:'La polizza del proprietario o del condominio di solito copre l\'edificio, non le tue cose né i danni che causi tu.'}],
+en:[
+ {q:'Do you know where the main water valve is?',o:[['Yes',20],['No',0]],tip:'Find the main water valve, usually near the meter. In a leak, closing it within a minute changes everything.'},
+ {q:'Has the boiler been serviced in the last 12 months?',o:[['Yes',20],['No',0],['I don\'t know',0]],tip:'Book the boiler check before winter. It\'s required by law and it\'s on whoever lives in the home.'},
+ {q:'If you press the test button on your circuit breaker, does it trip?',o:[['Yes',15],['No',0],['I\'ve never tried',0]],tip:'Press the circuit breaker test button once a month. If it doesn\'t trip, call an electrician.'},
+ {q:'Does someone live below you?',o:[['Yes',0],['No',15]],tip:'You live above someone: if your leak wets their ceiling, you pay for the damage.'},
+ {q:'Do you have insurance that pays for damage you cause to others?',o:[['Yes',30],['No',0],['I think the landlord\'s or building\'s covers me',0]],tip:'The landlord\'s or building\'s policy usually covers the building, not your things or the damage you cause.'}]};
+
+const BASE='https://www.mamainsurance.it/?utm_source=mama_tools&utm_medium=aiuto_casa&utm_campaign=albert_bdd';
+const T={it:{
+ n1:'Cosa ottieni',n2:'Gratis e con la polizza',n3:'Chi paga cosa',n4:'Calcola il tuo prezzo',cta:'Calcola il tuo prezzo in 1 minuto',
+ h1:'Un problema in casa?<span>Risolto in 3 minuti</span>',lead:'Ti diciamo cosa fare adesso, cosa sistemi da solo e chi deve pagare. Poi scriviamo noi il messaggio per il proprietario, il vicino o l\'amministratore.',
+ facts:'<div><b>0 €</b>sempre, senza account</div><div><b>3 minuti</b>dal problema alla soluzione</div><div><b>1 verdetto</b>chiaro su chi paga</div>',
+ eh:'Cosa succede in casa?',sb:'<b>Quanto è al sicuro la tua casa?</b><small>Cinque domande, un punteggio e le tre cose da fare prima dell\'inverno</small>',
+ c_h:'Più di una guida<span>quello che nessuno ti dice</span>',
+ c_f:'<div><b>Chi paga, detto chiaro</b><p>Inquilino, proprietario, condominio o vicino. Ci dici la tua situazione e ti diamo una sola risposta, con il motivo.</p></div><div><b>Il messaggio è già scritto</b><p>Al proprietario, al vicino di sopra, all\'amministratore. Lo copi, lo mandi su WhatsApp o per email.</p></div><div><b>Le prove, con data e ora</b><p>Foto e note in un rapporto ordinato. Ti serve se il danno lo deve pagare qualcun altro.</p></div><div><b>Il punteggio della tua casa</b><p>Cinque domande per scoprire i rischi che non vedi, prima che diventino un problema.</p></div>',
+ p_h:'Cosa è gratis<span>e cosa arriva con la polizza</span>',
+ p_t:'<div class="tier"><h3>Gratis, per tutti</h3><p class="tp"><b>0 €</b> senza account e senza comprare niente</p><ul><li>Guida ai problemi di casa, passo per passo</li><li>Chi paga, con il messaggio già scritto</li><li>Rapporto con foto, data e ora</li><li>Punteggio della casa</li><li>Promemoria prima dell\'inverno, se ci dai il consenso</li></ul></div><div class="tier on"><h3>Con una polizza Mama</h3><p class="tp">Polizza a pagamento, Casa <b>da 9,90 €</b> al mese</p><p>Tutto quello gratis, più:</p><ul><li>Calendario di casa personale, con promemoria tutto l\'anno</li><li>Il rapporto diventa la denuncia di sinistro in un tocco</li><li>Il tecnico lo mandiamo noi: idraulico, elettricista, fabbro</li><li>La copertura dei danni, la prossima volta</li></ul><a class="btn" data-cta="piano" href="#">Calcola il tuo prezzo in 1 minuto</a></div>',
+ p_n:'Le funzioni in più non si comprano a parte: sono incluse nella polizza. Sono una proposta del progetto Mama Tools.',
+ w_h:'Chi paga cosa<span>la regola generale</span>',
+ w_t:'<thead><tr><th>Intervento</th><th>Esempi</th><th>Di solito paga</th></tr></thead><tbody><tr><td data-l="Intervento"><b>Piccola manutenzione</b></td><td data-l="Esempi">Sifone intasato, guarnizione, filtro della lavatrice, muffa da condensa, controllo annuale della caldaia</td><td data-l="Paga">Chi abita la casa, anche in affitto</td></tr><tr><td data-l="Intervento"><b>Riparazioni straordinarie</b></td><td data-l="Esempi">Tubo rotto nel muro, caldaia da sostituire, muffa da muri difettosi</td><td data-l="Paga">Il proprietario</td></tr><tr><td data-l="Intervento"><b>Parti comuni</b></td><td data-l="Esempi">Tetto, facciata, colonne di scarico</td><td data-l="Paga">Il condominio</td></tr><tr><td data-l="Intervento"><b>Danni a un vicino</b></td><td data-l="Esempi">La tua perdita bagna il soffitto di sotto</td><td data-l="Paga">Chi causa il danno, o la sua assicurazione</td></tr></tbody>',
+ w_n:'Codice civile, articoli 1576 e 1609. Il contratto d\'affitto o il regolamento di condominio possono dire altro. Non è una consulenza legale.',
+ g_h:'Perché è gratis?<span>Te lo diciamo chiaro</span>',g_p:'Mama è un\'assicurazione per la casa. Questo strumento resta gratis anche se non compri niente. Una cosa onesta: nessuna polizza copre un danno già successo. Per questo conviene pensarci prima.',
+ f_p:'Prototipo realizzato per il caso BDD4 con Mama Insurance. Le indicazioni sono generali: per gas, elettricità e lavori strutturali chiama sempre un professionista. Emergenze: 112.',f_priv:'Informativa privacy',f_fun:'Dati del funnel',f_pn:'Contati su questo dispositivo. I link al preventivo portano utm_source=mama_tools e utm_medium=aiuto_casa.',
+ tap:'Tocca per andare avanti',close:'Chiudi',searched:'Hai cercato',safety:'Sicurezza',s_t:'Prima una domanda veloce',s_q:'Succede una di queste cose?',yes1:'Sì, almeno una',no1:'No, nessuna',
+ d_t:'Prima mettiti al sicuro',d_p:'Quando la situazione è sotto controllo, continua: ti aiutiamo con il resto.',d_b:'Sono al sicuro, continua',
+ diag:'Cosa succede',pics:'Illustrazioni indicative.',step:(i,n)=>'Fai da te · passo '+i+' di '+n,video:'Guarda un video su YouTube',vnote:'Video di altri autori.',done:'Fatto',
+ w_big:'Fatto?',w_t:'Ha funzionato?',w_y:'Sì, risolto',w_n:'No, serve un professionista',diyn:'Indicazioni generali. Se non te la senti, chiama un professionista.',
+ inq:'In questo caso paga',nobody:'Nessuno: 0 €',saved:c=>'Hai risolto da solo. Ti sei risparmiato un professionista: di solito costa '+c+'.',
+ nb_k:'Questa volta è andata bene',nb_h:'Vuoi stare tranquillo<span>la prossima volta?</span>',nb_p:'Non sempre basta un cacciavite. Con una polizza Mama:',nb_s:'Casa da 9,90 € al mese. Facoltativo: lo strumento resta gratis.',summary:'Vedi il riepilogo',
+ pro:'Serve un professionista',call:'Chi chiamare',est:'Stima indicativa, cambia da città a città.',tip:'Chiedi il prezzo dell\'uscita prima che arrivi e fatti fare una ricevuta.',near:'Trova vicino a te',near_q:' vicino a me',whopays:'Chi paga?',
+ r_t:'Qual è la tua situazione?',r_p:'Così ti diamo una risposta sola, non tre.',roles:[['Sono in affitto','a'],['Sono il proprietario, in condominio','c'],['Sono il proprietario, casa indipendente','i']],
+ spend:'Spesa stimata',legal:'Regola generale del Codice civile, articoli 1576 e 1609. Il contratto o il regolamento di condominio possono dire altro. Non è una consulenza legale.',receipt:'Fatti fare sempre una ricevuta.',
+ writemsg:'Scrivi il messaggio',next:'Avanti',m_t:'Il messaggio è già scritto',m_p:{prop:'Al proprietario. Per iscritto conta di più di una telefonata.',amm:'All\'amministratore di condominio.',vic:'Al vicino di sopra.'},nm:'Il tuo nome',ad:'Indirizzo e interno',copy:'Copia',copied:'Copiato. Incollalo dove vuoi.',copyfail:'Seleziona il testo e copialo a mano.',m_en:'',
+ pr_t:'Salva le prove<span>con data e ora</span>',pr_p:'Se il danno lo deve pagare qualcun altro, foto e date fanno la differenza. Le foto che aggiungi qui restano sul tuo telefono: non le carichiamo da nessuna parte.',pr_up:'Aggiungi foto',pr_nt:'Cosa è successo, quando l\'hai notato, chi hai avvisato',pr_cp:'Copia il rapporto',pr_ok:'Rapporto copiato.',pr_m:'Con una polizza Mama il rapporto diventa la denuncia di sinistro in un tocco.',skip:'Salta',
+ e_t:'Ecco il tuo riepilogo<span>la casa è in ordine</span>',e_pb:'Problema',e_sol:'Soluzione',e_self:'Risolto da te',e_pro:'Professionista',e_who:'Chi paga',e_ph:'Prove salvate',photos:'foto',e_next:'E la prossima volta?',
+ cv_h:'La prossima volta<span>ci pensa Mama?</span>',cv_p:'Se ti va, ecco cosa coprirebbe una polizza. Se no, va benissimo così.',cv_y:'Con una polizza Mama sei coperto per',cv_n:'Non sei coperto per',cv_pr:'Casa <b>da 9,90 €</b> al mese. Contenuto <b>da 4,90 €</b> al mese.',
+ rm_h:'Ti ricordiamo noi prima dell\'inverno',rm_p:'Un\'email a ottobre con tre controlli: caldaia, finestre, scarichi.',rm_e:'La tua email',rm_b:'Ricordamelo',rm_c1:'Voglio ricevere il promemoria d\'inverno via email.',rm_c2:'Facoltativo: mi va di ricevere anche consigli e offerte di Mama.',rm_pv:'Come usiamo la tua email: leggi l\'informativa',rm_ok:'Promemoria attivo. Ti scriviamo a ottobre.',rm_note:'Prototipo: in questa versione l\'iscrizione resta su questo dispositivo.',
+ sc_inv:'Quanto è al sicuro la tua casa?',sc_ip:'Cinque domande e un punteggio su 100.',sc_b:'Fai il controllo',another:'Un altro problema',home:'Torna alla home',
+ sc_l:(i)=>'Controllo casa · '+i+' di 5',sc_y:'Il tuo punteggio',lab:p=>p>=80?'Ottimo':p>=50?'Da sistemare':'A rischio',pri:'Le cose da fare<span>in ordine di urgenza</span>',okh:'Casa in ordine<span>continua così</span>',calbtn:'Il tuo calendario',
+ cal_h:'Il tuo calendario di casa',cal:[['Ottobre','Controllo della caldaia'],['Novembre','Sfiata i termosifoni'],['Ogni mese','Prova il salvavita'],['Primavera','Controlla il silicone di doccia e lavandini']],cal_n:'Con una polizza Mama il calendario diventa personale, con i promemoria tutto l\'anno.',
+ gap_h:'Il punto più scoperto',gap_p:'Se una perdita bagna il vicino, o un incendio rovina le tue cose, oggi paghi tu. Una polizza Casa con Responsabilità Civile parte da 9,90 € al mese.',share:'Condividi il punteggio',share_t:p=>'La mia casa ha fatto '+p+'/100 al controllo di Mama. Prova anche tu, è gratis.',shared:'Copiato: incollalo in chat a chi vuoi.',
+ ph_b:'<b>Fotografa il problema</b><small>Lo riconosciamo dalla foto e ti guidiamo passo per passo</small>',ph_g:'oppure carica una foto dalla galleria',ph_or:'oppure scegli tu',
+ ph_lbl:'La tua foto',ph_wait:'Sto guardando la foto',ph_wait_p:'Ci vogliono pochi secondi.',ph_priv:'La foto serve solo a riconoscere il problema: la analizza un servizio di intelligenza artificiale e noi non la conserviamo.',
+ ph_got:'Riconosciuto dalla foto',ph_conf:{alta:'Ne siamo abbastanza sicuri. Nelle prossime schede controlli tu.',media:'È probabile, ma controlla tu nelle prossime schede.'},
+ ph_ok:'Sì, è questo',ph_no:'No, scelgo io',ph_pick:'Quale problema è?',ph_pick_p:'Scegli dalla lista. La foto resta tra le prove.',
+ ph_unk:'Non riesco a riconoscerlo',ph_unk_p:'Dalla foto non capiamo con sicurezza di quale problema si tratta. Scegli tu dalla lista: la foto resta tra le prove.',
+ ph_err:'La foto non è passata',ph_err_p:'Controlla la connessione e riprova, oppure scegli tu dalla lista.',ph_busy:'In questo momento siamo molto richiesti. Riprova tra un minuto, oppure scegli tu dalla lista.',ph_retry:'Riprova',ph_bad:'Non riusciamo ad aprire questa foto. Prova con un\'altra.',
+ ph_warn:'Nella foto vediamo un possibile pericolo. Alla prossima domanda rispondi con attenzione.',sug:'Dalla tua foto',
+ priv:'<h2>Informativa privacy</h2><p class="note" style="margin:0 0 10px">Bozza per il prototipo, da far approvare a Mama prima del lancio.</p><h3>Chi tratta i dati</h3><p>Tomorrow Labs S.r.l., la società del marchio Mama Insurance.</p><h3>Per usare lo strumento</h3><p>Non ti chiediamo niente. Le foto delle prove, le note e i messaggi restano sul tuo dispositivo e non li riceviamo.</p><h3>Se fotografi il problema</h3><p>La foto passa dal nostro server ad Anthropic, che fornisce il modello di intelligenza artificiale che la analizza, solo per riconoscere il problema. Non la salviamo e non la usiamo per altro. Evita di inquadrare persone o documenti.</p><h3>Statistiche</h3><p>Contiamo in forma anonima quante persone arrivano a ogni passaggio, per migliorare lo strumento. Niente cookie di profilazione.</p><h3>Se chiedi il promemoria</h3><p>Usiamo la tua email solo per mandarti il promemoria d\'inverno. Base: il tuo consenso. Se spunti anche la seconda casella, ti mandiamo consigli e offerte di Mama. Sono due scelte separate: puoi dire sì alla prima e no alla seconda.</p><h3>Per quanto tempo</h3><p>Fino a quando ritiri il consenso, con il link in ogni email o scrivendoci.</p><h3>I tuoi diritti</h3><p>Puoi chiedere di vedere, correggere o cancellare i tuoi dati, opporti al loro uso e fare reclamo al Garante per la protezione dei dati personali. Scrivi a support@mamainsurance.it.</p><h3>Il preventivo</h3><p>Quando vai su mamainsurance.it vale l\'informativa del sito di Mama.</p><button class="btn" data-a="pvclose" style="margin-top:14px;width:100%">Ho capito</button>'
+},en:{
+ n1:'What you get',n2:'Free and with a policy',n3:'Who pays for what',n4:'Get your price',cta:'Get your price in 1 minute',
+ h1:'A problem at home?<span>Sorted in 3 minutes</span>',lead:'We tell you what to do now, what you can fix yourself and who should pay. Then we write the message to your landlord, neighbour or building manager.',
+ facts:'<div><b>€0</b>always, no account</div><div><b>3 minutes</b>from problem to fix</div><div><b>1 verdict</b>on who pays</div>',
+ eh:'What\'s going on at home?',sb:'<b>How safe is your home?</b><small>Five questions, a score and the three things to do before winter</small>',
+ c_h:'More than a guide<span>what nobody tells you</span>',
+ c_f:'<div><b>Who pays, said plainly</b><p>Tenant, landlord, building or neighbour. Tell us your situation and you get one answer, with the reason.</p></div><div><b>The message is written for you</b><p>To your landlord, the neighbour upstairs or the building manager. Copy it, send it on WhatsApp or by email.</p></div><div><b>Evidence, with date and time</b><p>Photos and notes in a tidy report. You need it if someone else should pay for the damage.</p></div><div><b>Your home\'s score</b><p>Five questions to find the risks you can\'t see, before they become a problem.</p></div>',
+ p_h:'What\'s free<span>and what comes with a policy</span>',
+ p_t:'<div class="tier"><h3>Free, for everyone</h3><p class="tp"><b>€0</b> no account and nothing to buy</p><ul><li>Step by step guide to home problems</li><li>Who pays, with the message written for you</li><li>Report with photos, date and time</li><li>Home score</li><li>A reminder before winter, if you agree</li></ul></div><div class="tier on"><h3>With a Mama policy</h3><p class="tp">Paid policy, Home <b>from €9.90</b> a month</p><p>Everything free, plus:</p><ul><li>Your own home calendar, with reminders all year</li><li>Your report becomes a claim in one tap</li><li>We send the technician: plumber, electrician, locksmith</li><li>Cover for the damage, next time</li></ul><a class="btn" data-cta="piano" href="#">Get your price in 1 minute</a></div>',
+ p_n:'The extras can\'t be bought separately: they come with the policy. They are a proposal of the Mama Tools project.',
+ w_h:'Who pays for what<span>the general rule in Italy</span>',
+ w_t:'<thead><tr><th>Job</th><th>Examples</th><th>Usually paid by</th></tr></thead><tbody><tr><td data-l="Job"><b>Minor upkeep</b></td><td data-l="Examples">Blocked trap, a washer, the washing machine filter, condensation mould, the yearly boiler check</td><td data-l="Pays">Whoever lives there, renters too</td></tr><tr><td data-l="Job"><b>Major repairs</b></td><td data-l="Examples">A broken pipe in the wall, replacing the boiler, mould from faulty walls</td><td data-l="Pays">The landlord</td></tr><tr><td data-l="Job"><b>Shared parts</b></td><td data-l="Examples">Roof, facade, drain stacks</td><td data-l="Pays">The building (condominio)</td></tr><tr><td data-l="Job"><b>Damage to a neighbour</b></td><td data-l="Examples">Your leak wets the ceiling below</td><td data-l="Pays">Whoever caused it, or their insurance</td></tr></tbody>',
+ w_n:'Italian Civil Code, articles 1576 and 1609. Your lease or the building rules may say otherwise. This is not legal advice.',
+ g_h:'Why is it free?<span>We\'ll tell you straight</span>',g_p:'Mama is a home insurer. This tool stays free even if you never buy anything. One honest thing: no policy covers damage that already happened. That\'s why it pays to think ahead.',
+ f_p:'Prototype made for the BDD4 case with Mama Insurance. Advice is general: for gas, electrics and structural work always call a professional. Emergencies: 112.',f_priv:'Privacy notice',f_fun:'Funnel data',f_pn:'Counted on this device. Quote links carry utm_source=mama_tools and utm_medium=aiuto_casa.',
+ tap:'Tap to continue',close:'Close',searched:'You searched',safety:'Safety',s_t:'First, a quick question',s_q:'Is any of this happening?',yes1:'Yes, at least one',no1:'No, none',
+ d_t:'Get safe first',d_p:'Once things are under control, carry on: we\'ll help with the rest.',d_b:'I\'m safe, continue',
+ diag:'What\'s happening',pics:'Illustrations are approximate.',step:(i,n)=>'Do it yourself · step '+i+' of '+n,video:'Watch a video on YouTube',vnote:'Videos by other creators.',done:'Done',
+ w_big:'Done?',w_t:'Did it work?',w_y:'Yes, fixed',w_n:'No, I need a professional',diyn:'General guidance. If you\'re not comfortable, call a professional.',
+ inq:'In this case, who pays',nobody:'Nobody: €0',saved:c=>'You fixed it yourself. You just saved a call out: it usually costs '+c+'.',
+ nb_k:'This time it went well',nb_h:'Want peace of mind<span>next time?</span>',nb_p:'A screwdriver isn\'t always enough. With a Mama policy:',nb_s:'Home from €9.90 a month. Optional: the tool stays free.',summary:'See the summary',
+ pro:'You need a professional',call:'Who to call',est:'A rough estimate, it varies by city.',tip:'Ask the call out price before they come and get a receipt.',near:'Find one near you',near_q:' near me',whopays:'Who pays?',
+ r_t:'What\'s your situation?',r_p:'So you get one answer, not three.',roles:[['I rent','a'],['I own, in a building','c'],['I own a house','i']],
+ spend:'Estimated cost',legal:'General rule of the Italian Civil Code, articles 1576 and 1609. Your lease or the building rules may say otherwise. This is not legal advice.',receipt:'Always get a receipt.',
+ writemsg:'Write the message',next:'Next',m_t:'The message is ready',m_p:{prop:'To your landlord. In writing counts more than a phone call.',amm:'To the building manager.',vic:'To the neighbour upstairs.'},nm:'Your name',ad:'Address and flat number',copy:'Copy',copied:'Copied. Paste it anywhere.',copyfail:'Select the text and copy it by hand.',m_en:'It\'s written in Italian, ready to send in Italy. Here\'s what it says',
+ pr_t:'Save the evidence<span>with date and time</span>',pr_p:'If someone else should pay, photos and dates make the difference. Photos you add here stay on your phone: we don\'t upload them anywhere.',pr_up:'Add photos',pr_nt:'What happened, when you noticed, who you told',pr_cp:'Copy the report',pr_ok:'Report copied.',pr_m:'With a Mama policy your report becomes a claim in one tap.',skip:'Skip',
+ e_t:'Here\'s your summary<span>your home is sorted</span>',e_pb:'Problem',e_sol:'Fix',e_self:'Fixed by you',e_pro:'Professional',e_who:'Who pays',e_ph:'Evidence saved',photos:'photos',e_next:'And next time?',
+ cv_h:'Next time<span>let Mama handle it?</span>',cv_p:'If you like, here\'s what a policy would cover. If not, that\'s fine too.',cv_y:'With a Mama policy you\'re covered for',cv_n:'You\'re not covered for',cv_pr:'Home <b>from €9.90</b> a month. Contents <b>from €4.90</b> a month.',
+ rm_h:'We\'ll remind you before winter',rm_p:'One email in October with three checks: boiler, windows, drains.',rm_e:'Your email',rm_b:'Remind me',rm_c1:'I want the winter reminder by email.',rm_c2:'Optional: I\'d also like tips and offers from Mama.',rm_pv:'How we use your email: read the privacy notice',rm_ok:'Reminder on. We\'ll write in October.',rm_note:'Prototype: in this version your sign up stays on this device.',
+ sc_inv:'How safe is your home?',sc_ip:'Five questions and a score out of 100.',sc_b:'Take the check',another:'Another problem',home:'Back to home',
+ sc_l:(i)=>'Home check · '+i+' of 5',sc_y:'Your score',lab:p=>p>=80?'Great':p>=50?'Needs work':'At risk',pri:'What to do<span>most urgent first</span>',okh:'Home in order<span>keep it up</span>',calbtn:'Your calendar',
+ cal_h:'Your home calendar',cal:[['October','Boiler check'],['November','Bleed the radiators'],['Every month','Test the circuit breaker'],['Spring','Check the sealant around shower and sinks']],cal_n:'With a Mama policy the calendar becomes personal, with reminders all year.',
+ gap_h:'Your biggest gap',gap_p:'If a leak wets your neighbour, or a fire ruins your things, today you pay. A Home policy with Liability cover starts at €9.90 a month.',share:'Share your score',share_t:p=>'My home scored '+p+'/100 on Mama\'s check. Try it too, it\'s free.',shared:'Copied: paste it in a chat.',
+ ph_b:'<b>Take a photo of the problem</b><small>We recognise it from the photo and guide you step by step</small>',ph_g:'or upload a photo from your gallery',ph_or:'or choose yourself',
+ ph_lbl:'Your photo',ph_wait:'Looking at your photo',ph_wait_p:'It takes a few seconds.',ph_priv:'The photo is only used to recognise the problem: an AI service analyses it and we don\'t keep it.',
+ ph_got:'Recognised from your photo',ph_conf:{alta:'We\'re fairly sure. You\'ll check the details on the next cards.',media:'It\'s likely, but check it yourself on the next cards.'},
+ ph_ok:'Yes, that\'s it',ph_no:'No, I\'ll choose',ph_pick:'Which problem is it?',ph_pick_p:'Choose from the list. The photo stays with your evidence.',
+ ph_unk:'We can\'t recognise it',ph_unk_p:'From the photo we can\'t tell for sure which problem it is. Choose from the list: the photo stays with your evidence.',
+ ph_err:'The photo didn\'t go through',ph_err_p:'Check your connection and try again, or choose from the list.',ph_busy:'We\'re very busy right now. Try again in a minute, or choose from the list.',ph_retry:'Try again',ph_bad:'We can\'t open this photo. Try another one.',
+ ph_warn:'We can see a possible hazard in the photo. Answer the next question carefully.',sug:'From your photo',
+ priv:'<h2>Privacy notice</h2><p class="note" style="margin:0 0 10px">Draft for the prototype, to be approved by Mama before launch.</p><h3>Who handles the data</h3><p>Tomorrow Labs S.r.l., the company behind the Mama Insurance brand.</p><h3>To use the tool</h3><p>We ask for nothing. Evidence photos, notes and messages stay on your device and never reach us.</p><h3>If you take a photo of the problem</h3><p>The photo goes through our server to Anthropic, which provides the AI model that analyses it, only to recognise the problem. We don\'t store it or use it for anything else. Avoid framing people or documents.</p><h3>Statistics</h3><p>We count anonymously how many people reach each step, to improve the tool. No profiling cookies.</p><h3>If you ask for the reminder</h3><p>We use your email only to send the winter reminder. Legal basis: your consent. If you also tick the second box, we send you tips and offers from Mama. These are two separate choices: you can say yes to the first and no to the second.</p><h3>How long</h3><p>Until you withdraw consent, with the link in every email or by writing to us.</p><h3>Your rights</h3><p>You can ask to see, correct or delete your data, object to its use, and complain to the Italian Data Protection Authority (Garante). Write to support@mamainsurance.it.</p><h3>The quote</h3><p>On mamainsurance.it, Mama\'s own privacy notice applies.</p><button class="btn" data-a="pvclose" style="margin-top:14px;width:100%">Got it</button>'
+}};
+let L='it';try{L=localStorage.getItem('mamaLang')||'it'}catch(e){}
+if(!T[L])L='it';
+let ILL=mkILL(L);
+const t=k=>T[L][k];
+const D=k=>P[k][L];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+let F={};try{F=JSON.parse(localStorage.getItem('mamaFunnel3')||'{}')}catch(e){}
+const log=k=>{F[k]=(F[k]||0)+1;try{localStorage.setItem('mamaFunnel3',JSON.stringify(F))}catch(e){}};
+const S={i:0};
+const fmtDate=l=>new Date().toLocaleDateString(l==='en'?'en-GB':'it-IT',{day:'numeric',month:'long',year:'numeric'});
+
+const ep=()=>S.worked===false?'pro':(S.path==='reset'?'diy':S.path);
+function verdictFor(){const v=D(S.p).v[ep()];return v&&v[S.role]}
+function seq(){
+ if(S.mode==='score')return ['q0','q1','q2','q3','q4','sres','scal'];
+ if(S.mode==='photo')return ['rec'];
+ const p=P[S.p],d=D(S.p),a=['safety'];if(S.hint)a.push('danger');a.push('diag');
+ if(!S.path)return a.concat(['?','?','?','?','?','?']);
+ const after=fromPro=>{const r=fromPro?['pro','role','verdict']:['role','verdict'];const v=S.role&&verdictFor();if(!S.role||(v&&v[2]))r.push('msg');return r.concat(['proof','end','cov'])};
+ if(S.path==='pro')return a.concat(after(true));
+ const n=(S.path==='reset'?d.reset:d.diy).length;for(let k=0;k<n;k++)a.push('d'+k);a.push('worked');
+ if(S.worked===true&&S.p!=='soffitto')return a.concat(['solved','end','cov']);
+ if(S.worked===true)return a.concat(after(false));
+ return a.concat(after(true));
+}
+function open(mode,p,ad){const fromPhoto=S.mode==='photo'&&mode==='fix',rec=fromPhoto?S.rec:null;
+ Object.assign(S,{mode,p,ad,i:0,dir:1,hint:false,path:null,oi:null,worked:undefined,role:null,photos:fromPhoto||(S.photos&&S.p===p)?S.photos:[],ans:[],note:'',nm:'',adr:'',le:0,ls:0,
+  sug:rec&&rec.problem===p&&rec.option>=0?rec.option:null,warn:!!(rec&&rec.problem===p&&rec.danger)});
+ document.body.classList.add('lock');$('app').classList.add('open');log(mode==='score'?'Punteggio iniziato':mode==='photo'?'Foto scattata':'2 Problema scelto');if(S.sug!=null||S.warn||(rec&&rec.problem===p))log('Problema dalla foto');draw()}
+function close(){$('app').classList.remove('open');document.body.classList.remove('lock');if(location.hash)history.replaceState(null,'',location.pathname+location.search)}
+function go(i,dir){const q=seq();if(i<0)return close();if(i>=q.length)return;S.i=i;S.dir=dir;draw()}
+const next=()=>go(S.i+1,1),back=()=>go(S.i-1,-1);
+
+const bigt=(x,cls='')=>({v:'<div class="bigt">'+x+'</div>',vc:cls});
+function card(id){
+ const L2=L,d=S.p?D(S.p):null,p=S.p?P[S.p]:null;
+ if(id==='rec'){const shot='<div class="shot'+(S.scan==='wait'?' on':'')+'"><img src="'+S.snap.u+'" alt="'+t('ph_lbl')+'"></div>';
+  const list=h=>'<h2>'+h[0]+'</h2><p>'+h[1]+'</p><div class="opts">'+Object.keys(P).map(k=>'<button class="pick" data-p="'+k+'"><b>'+P[k][L].name+'</b><small>'+P[k][L].sub+'</small></button>').join('')+'</div>';
+  if(S.scan==='wait')return{v:shot,b:'<p class="lbl">'+t('ph_lbl')+'</p><h2 class="dots" aria-live="polite">'+t('ph_wait')+'</h2><p>'+t('ph_wait_p')+'</p><p class="note">'+t('ph_priv')+'</p>',a:''};
+  if(S.scan==='err')return{v:shot,b:list([t('ph_err'),S.err==='busy'?t('ph_busy'):S.err==='bad'?t('ph_bad'):t('ph_err_p')]),a:S.err==='bad'?'':'<button class="btn" data-a="retry">'+t('ph_retry')+'</button>'};
+  const r=S.rec,ok=r&&P[r.problem]&&r.confidence!=='bassa';
+  if(!ok||S.choose)return{v:shot,b:list(ok?[t('ph_pick'),t('ph_pick_p')]:[t('ph_unk'),t('ph_unk_p')]),a:''};
+  const seen=r['seen_'+L]||'';
+  return{v:shot,b:'<span class="tag">'+t('ph_got')+'</span><h2>'+P[r.problem][L].name+'</h2>'+(seen?'<p>'+esc(seen)+'</p>':'')+(r.danger?'<p class="warn">'+t('ph_warn')+'</p>':'')+'<p class="note">'+t('ph_conf')[r.confidence]+'</p>',a:'<button class="btn" data-p="'+r.problem+'">'+t('ph_ok')+'</button><button class="btn ghost" data-a="recno">'+t('ph_no')+'</button>'}}
+ if(id==='safety')return{v:ILL[p.img],b:'<p class="lbl">'+(S.ad?t('searched')+' “'+esc(d.kw)+'”':esc(d.name))+' · '+t('safety')+'</p><h2>'+t('s_t')+'</h2>'+(S.warn?'<p class="warn">'+t('ph_warn')+'</p>':'')+'<p>'+t('s_q')+'</p><ul>'+d.danger.map(x=>'<li>'+x+'</li>').join('')+'</ul>',a:'<button class="btn" data-a="danger">'+t('yes1')+'</button><button class="btn ghost" data-a="safe">'+t('no1')+'</button>'};
+ if(id==='danger')return{...bigt('112'),vc:'o',b:'<h2>'+t('d_t')+'</h2><ol>'+d.act.map(x=>'<li>'+x+'</li>').join('')+'</ol><p>'+t('d_p')+'</p>',a:'<button class="btn" data-a="next">'+t('d_b')+'</button>'};
+ if(id==='diag'){if(p.pics)return{b:'<p class="lbl">'+t('diag')+'</p><h2>'+d.ask+'</h2><div class="mopts">'+d.opts.map((o,i)=>'<button class="pick mcard'+(i===S.sug?' sug':'')+'" data-o="'+i+'">'+ILL[p.pics[i]]+(i===S.sug?'<span class="tag">'+t('sug')+'</span>':'')+'<b>'+o+'</b></button>').join('')+'</div><p class="note">'+t('pics')+'</p>',a:''};
+  return{v:ILL[p.diagImg||p.img],b:'<p class="lbl">'+t('diag')+'</p><h2>'+d.ask+'</h2><div class="opts">'+d.opts.map((o,i)=>'<button class="pick'+(i===S.sug?' sug':'')+'" data-o="'+i+'">'+(i===S.sug?'<span class="tag">'+t('sug')+'</span>':'')+'<b>'+o+'</b></button>').join('')+'</div>',a:''}}
+ if(id[0]==='d'&&id!=='danger'&&id!=='diag'){const k=+id.slice(1),r=S.path==='reset',st=r?d.reset:d.diy,n=st.length;
+  const v=p.vis&&!r?ILL[p.vis[k]]:(k===0&&p.diyImg&&!r?ILL[p.diyImg]:null);
+  const head=k===0?'<p style="font-weight:700;color:var(--o);margin-bottom:6px">'+(r?d.resetT:d.diyT)+'</p>':'';
+  const vid=d.vid&&!r?'<a class="vid" target="_blank" rel="noopener" data-a="vid" href="https://www.youtube.com/results?search_query='+encodeURIComponent(d.vid[k])+'">'+t('video')+'</a><p class="note" style="margin-top:0">'+t('vnote')+'</p>':'';
+  return{...(v?{v}:bigt((k+1)+'<span style="font-size:.4em;color:var(--ink)">/'+n+'</span>')),tap:1,b:'<p class="lbl">'+t('step')(k+1,n)+'</p>'+head+'<h2 class="st">'+st[k]+'</h2>'+vid,a:'<button class="btn" data-a="next">'+t('done')+'</button>'}}
+ if(id==='worked')return{...bigt(t('w_big')),b:'<h2>'+t('w_t')+'</h2><p class="note">'+t('diyn')+'</p>',a:'<button class="btn" data-a="w1">'+t('w_y')+'</button><button class="btn ghost" data-a="w0">'+t('w_n')+'</button>'};
+ if(id==='solved')return{v:'<div class="vv" style="color:var(--ink)"><small>'+t('inq')+'</small><strong style="color:var(--o)">'+t('nobody')+'</strong><p style="margin:8px 0 0;font-size:15px">'+t('saved')(d.cost)+'</p></div>',vc:'w',tap:1,bc:'or',b:banner(d,'risolto'),a:'<button class="btn ghost" data-a="next">'+t('summary')+'</button>'};
+ if(id==='pro')return{v:'<div class="vv" style="text-align:center"><div class="bigt" style="font-size:clamp(36px,10vw,54px);padding:0">'+d.cost+'</div><p class="note" style="margin:8px 0 0">'+d.costN+'</p></div>',tap:1,b:'<p class="lbl">'+t('pro')+'</p><h2 class="st">'+(S.px||d.proT)+'</h2><p>'+t('call')+': <b>'+d.who+'</b></p><p class="note">'+t('est')+' '+t('tip')+'</p>',a:'<div class="row"><a class="btn ghost" target="_blank" rel="noopener" data-a="map" href="https://www.google.com/maps/search/'+encodeURIComponent(d.map+t('near_q'))+'">'+t('near')+'</a><button class="btn" data-a="next">'+t('whopays')+'</button></div>'};
+ if(id==='role')return{...bigt(t('whopays')),b:'<h2>'+t('r_t')+'</h2><p>'+t('r_p')+'</p><div class="opts">'+(d.roles||t('roles')).map(r=>'<button class="pick" data-r="'+r[1]+'"><b>'+r[0]+'</b></button>').join('')+'</div>',a:''};
+ if(id==='verdict'){const v=verdictFor();if(!v)return{b:'',a:''};return{v:'<div class="vv"><small>'+t('inq')+'</small><strong>'+v[0]+'</strong></div>',vc:'o',tap:1,b:'<p style="font-size:18px">'+v[1]+'</p>'+(ep()==='pro'?'<p>'+t('spend')+': <b>'+d.cost+'</b></p>':'')+(v[2]?'':'<p>'+t('receipt')+'</p>')+'<p class="note">'+t('legal')+'</p>',a:'<button class="btn" data-a="next">'+(v[2]?t('writemsg'):t('next'))+'</button>'}}
+ if(id==='msg'){const v=verdictFor();if(!v||!v[2])return{b:'',a:'<button class="btn" data-a="next">'+t('next')+'</button>'};
+  return{b:'<h2>'+t('m_t')+'</h2><p>'+t('m_p')[v[2]]+'</p><div class="fld"><input type="text" id="nm" placeholder="'+t('nm')+'" autocomplete="name" value="'+esc(S.nm)+'"><input type="text" id="adr" placeholder="'+t('ad')+'" autocomplete="street-address" value="'+esc(S.adr)+'"></div><textarea id="tx" aria-label="'+t('m_t')+'"></textarea>'+(L==='en'?'<details><summary>'+t('m_en')+'</summary><pre id="txe"></pre></details>':'')+'<div class="three"><button class="btn" data-a="copy">'+t('copy')+'</button><a class="btn ghost" id="wa" target="_blank" rel="noopener" data-a="sent">WhatsApp</a><a class="btn ghost" id="em" data-a="sent">Email</a></div><p class="note" id="cp"></p>',a:'<button class="btn" data-a="next">'+t('next')+'</button>'}}
+ if(id==='proof')return{v:S.photos.length?'<div class="ph">'+S.photos.slice(-6).map(f=>'<figure><img src="'+f.u+'" alt=""><figcaption>'+esc(f.t)+'</figcaption></figure>').join('')+'</div>':ILL.camera,b:'<h2>'+t('pr_t')+'</h2><p>'+t('pr_p')+'</p><label class="up">'+t('pr_up')+'<input type="file" id="fi" accept="image/*" multiple></label><textarea id="nt" style="min-height:90px" placeholder="'+t('pr_nt')+'">'+esc(S.note)+'</textarea><button class="linkc" data-a="copyrep">'+t('pr_cp')+'</button><p class="note" id="cp2">'+t('pr_m')+'</p>',a:'<div class="row"><button class="btn ghost" data-a="next">'+t('skip')+'</button><button class="btn" data-a="next">'+t('next')+'</button></div>'};
+ if(id==='end'){if(!S.le){S.le=1;log('7 Fine percorso')}const v=S.worked===true&&S.p!=='soffitto'?t('nobody'):(verdictFor()||[''])[0];
+  return{v:ILL.check,vc:'w',tap:1,b:'<h2>'+t('e_t')+'</h2><ul class="sum"><li>'+t('e_pb')+'<b>'+esc(d.name)+'</b></li><li>'+t('e_sol')+'<b>'+(S.worked===true&&S.p!=='soffitto'?t('e_self'):t('e_pro')+', '+d.cost)+'</b></li><li>'+t('e_who')+'<b>'+v+'</b></li>'+(S.photos.length?'<li>'+t('e_ph')+'<b>'+S.photos.length+' '+t('photos')+'</b></li>':'')+'</ul>',a:'<button class="btn" data-a="next">'+t('e_next')+'</button>'}}
+ if(id==='cov')return{v:'<div class="vv"><strong style="font-size:clamp(28px,7.4vw,38px)">'+t('cv_h').replace('<span>','<span style="display:block;font-weight:500">')+'</strong></div>',vc:'o',b:'<p>'+t('cv_p')+'</p><div class="cov"><h3>'+t('cv_y')+'</h3><ul>'+d.yes.map(x=>'<li>'+x+'</li>').join('')+'</ul><h3>'+t('cv_n')+'</h3><ul>'+d.no.map(x=>'<li>'+x+'</li>').join('')+'</ul></div><p class="price">'+t('cv_pr')+'</p>'+remind()+'<div class="box"><h3>'+t('sc_inv')+'</h3><p>'+t('sc_ip')+'</p><button class="btn ghost" data-a="score" style="width:100%">'+t('sc_b')+'</button><button class="linkc" data-a="home">'+t('another')+'</button></div>',a:'<a class="btn" data-a="quote" target="_blank" rel="noopener" href="'+BASE+'&utm_content='+S.p+'_fine">'+t('cta')+'</a>'};
+ if(id[0]==='q'){const n=+id.slice(1),q=SQ[L][n];return{...bigt((n+1)+'<span style="font-size:.4em;color:var(--ink)">/5</span>'),b:'<p class="lbl">'+t('sc_l')(n+1)+'</p><h2>'+q.q+'</h2><div class="opts">'+q.o.map((o,i)=>'<button class="pick" data-s="'+i+'"><b>'+o[0]+'</b></button>').join('')+'</div>',a:''}}
+ const pts=S.ans.reduce((s,a,i)=>s+(SQ[L][i].o[a]||[0,0])[1],0);
+ if(id==='sres'){if(!S.ls){S.ls=1;log('Punteggio completato')}const pri=S.ans.map((a,i)=>SQ[L][i].o[a][1]?null:SQ[L][i].tip).filter(Boolean);
+  return{v:'<div class="vv" style="text-align:center"><small>'+t('sc_y')+'</small><div class="bigt" style="padding:0">'+pts+'<span style="font-size:.35em;color:var(--ink)">/100</span></div><p style="margin:4px 0 0;font-weight:700">'+t('lab')(pts)+'</p></div>',tap:1,b:'<div class="meter"><i style="width:'+pts+'%"></i></div>'+(pri.length?'<h2>'+t('pri')+'</h2><ol>'+pri.slice(0,3).map(x=>'<li>'+x+'</li>').join('')+'</ol>':'<h2>'+t('okh')+'</h2>'),a:'<button class="btn" data-a="next">'+t('calbtn')+'</button>'}}
+ if(id==='scal')return{b:'<h2>'+t('cal_h')+'</h2><ul class="cal">'+t('cal').map(c=>'<li><b>'+c[0]+'</b>'+c[1]+'</li>').join('')+'</ul><p class="note">'+t('cal_n')+'</p>'+(S.ans[4]!==0?'<div class="box"><h3>'+t('gap_h')+'</h3><p>'+t('gap_p')+'</p></div>':'')+'<button class="linkc" data-a="copyscore">'+t('share')+'</button><p class="note" id="cp3"></p>'+remind()+'<button class="linkc" data-a="home">'+t('home')+'</button>',a:'<a class="btn" data-a="quote" target="_blank" rel="noopener" href="'+BASE+'&utm_content=punteggio_'+pts+'">'+t('cta')+'</a>'};
+ return{b:'',a:''};
+}
+function banner(d,src){return '<p class="lbl" style="color:#fff;opacity:.9">'+t('nb_k')+'</p><h2>'+t('nb_h').replace('<span>','<span style="color:#fff;font-weight:500">')+'</h2><p>'+t('nb_p')+'</p><ul>'+d.yes.map(x=>'<li>'+x+'</li>').join('')+'</ul><a class="btn" data-a="quote" target="_blank" rel="noopener" style="width:100%" href="'+BASE+'&utm_content='+S.p+'_'+src+'">'+t('cta')+'</a><p class="note">'+t('nb_s')+'</p>'}
+function remind(){let r=null;try{r=localStorage.getItem('mamaRem')}catch(e){}
+ return '<div class="box">'+(r?'<p class="ok">'+t('rm_ok')+'</p>':'<h3>'+t('rm_h')+'</h3><p style="font-size:16px">'+t('rm_p')+'</p><form id="rem"><div class="fld" style="grid-template-columns:minmax(0,1fr) auto"><input type="email" id="rm" required placeholder="'+t('rm_e')+'" autocomplete="email"><button class="btn" type="submit" style="min-height:48px;padding:8px 18px">'+t('rm_b')+'</button></div><label class="consent"><input type="checkbox" id="c1" required>'+t('rm_c1')+'</label><label class="consent"><input type="checkbox" id="c2">'+t('rm_c2')+'</label><button type="button" class="linkc" data-a="priv" style="font-size:14px">'+t('rm_pv')+'</button></form><p class="note" style="margin-top:0">'+t('rm_note')+'</p>')+'</div>'}
+
+function draw(){
+ const q=seq(),id=q[S.i],c=card(id);
+ $('segs').innerHTML=q.map((x,i)=>'<i class="'+(i<=S.i?'on':'')+'"></i>').join('');
+ const vis=c.v?'<div class="vis '+(c.vc||'')+'">'+c.v+'<span class="tz" data-a="back"></span>'+(c.tap?'<span class="tz r" data-a="next"></span><span class="hint">'+t('tap')+' ›</span>':'')+'</div>':'';
+ $('scr').innerHTML='<div class="card'+(S.dir<0?' bk':'')+'">'+vis+'<div class="bd '+(c.bc||'')+'">'+c.b+'</div>'+(c.a?'<div class="ac">'+c.a+'</div>':'')+'</div>';
+ S.tap=!!c.tap;
+ if(id==='msg')syncMsg();
+ const h=$('scr').querySelector('h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}
+}
+function msgText(l){const d=P[S.p][l],pb=d.name.toLowerCase(),dt=fmtDate(l),n=S.nm,a=S.adr,v=P[S.p][l].v[ep()][S.role],px=S.oi!=null&&d.proX&&d.proX[S.oi];
+ const why=ep()==='pro'?(px||d.proT)+'\n':'';
+ if(l==='it'){const where=a?' in '+a:'',sig=n?'\n'+n:'';
+  if(v[2]==='prop')return 'Buongiorno,\nle scrivo per segnalare un problema nell\'appartamento'+where+': '+pb+'. L\'ho notato oggi, '+dt+'.\n'+why+'Le chiedo di intervenire o di dirmi come procedere. Posso mandarle foto.\nGrazie,'+sig;
+  if(v[2]==='amm')return 'Gentile amministratore,\nsegnalo '+pb+' nell\'appartamento'+where+', notato oggi, '+dt+'.\nPotrebbe dipendere da parti comuni dell\'edificio. Chiedo un sopralluogo appena possibile. Ho foto con data.\nCordiali saluti,'+sig;
+  return 'Ciao,\n'+(n?'sono '+n+', ':'')+'abito sotto di te. Dal '+dt+' mi entra acqua dal soffitto.\nPuoi controllare bagno, cucina e lavatrice? Se hai un\'assicurazione per la casa, conviene avvisarla: di solito copre questi danni.\nGrazie!'}
+ const where=a?' at '+a:'',sig=n?'\n'+n:'';
+ if(v[2]==='prop')return 'Hello,\nI\'m writing to report a problem in the flat'+where+': '+pb+'. I noticed it today, '+dt+'.\n'+why+'Could you arrange a repair or tell me how to proceed? I can send photos.\nThank you,'+sig;
+ if(v[2]==='amm')return 'Dear building manager,\nI\'m reporting '+pb+' in the flat'+where+', noticed today, '+dt+'.\nIt may come from shared parts of the building. I\'m asking for an inspection as soon as possible. I have dated photos.\nKind regards,'+sig;
+ return 'Hi,\n'+(n?'I\'m '+n+', ':'')+'I live below you. Since '+dt+' water has been coming through my ceiling.\nCould you check your bathroom, kitchen and washing machine? If you have home insurance, it\'s worth telling them: it usually covers this.\nThanks!'}
+function syncMsg(){const tx=$('tx');if(!tx)return;tx.value=msgText('it');if($('txe'))$('txe').textContent=msgText('en');links()}
+function links(){const v=$('tx').value;$('wa').href='https://wa.me/?text='+encodeURIComponent(v);$('em').href='mailto:?subject='+encodeURIComponent('Segnalazione: '+P[S.p].it.name)+'&body='+encodeURIComponent(v)}
+const copy=(txt,el,ok)=>navigator.clipboard.writeText(txt).then(()=>{if($(el))$(el).textContent=ok},()=>{if($(el))$(el).textContent=t('copyfail')});
+
+const acts={back,next,
+ danger(){S.hint=true;log('Emergenza mostrata');next()},safe(){S.hint=false;log('3 Sicurezza ok');go(seq().indexOf('diag'),1)},
+ w1(){S.worked=true;log(S.p==='soffitto'?'5 Causa trovata':'5 Risolto da solo');next()},w0(){S.worked=false;log('5 Professionista');next()},
+ map(){log('Mappa aperta')},vid(){log('Video aperto')},sent(){log('Messaggio inviato')},quote(){log('8 Clic preventivo')},
+ copy(){copy($('tx').value,'cp',t('copied'));log('Messaggio copiato')},
+ copyrep(){copy((L==='en'?'Damage report: ':'Rapporto danno: ')+D(S.p).name+'\n'+fmtDate(L)+'\n'+S.photos.map(f=>f.t).join(', ')+'\n'+S.note,'cp2',t('pr_ok'));log('Rapporto copiato')},
+ copyscore(){const pts=S.ans.reduce((s,a,i)=>s+SQ[L][i].o[a][1],0);copy(t('share_t')(pts),'cp3',t('shared'))},
+ score(){open('score')},recno(){S.choose=true;log('Foto corretta');draw()},retry(){identify()},home(){close();scrollTo(0,0)},
+ priv(){$('pvb').innerHTML=t('priv');$('pv').classList.add('open');log('Informativa aperta')},pvclose(){$('pv').classList.remove('open')}
+};
+document.addEventListener('click',e=>{
+ const lb=e.target.closest('[data-l]');if(lb&&lb.tagName==='BUTTON'){setLang(lb.dataset.l);return}
+ if(e.target.id==='pv'){$('pv').classList.remove('open');return}
+ const b=e.target.closest('[data-a],[data-o],[data-r],[data-s],[data-p],[data-score]');if(!b)return;
+ if(b.dataset.p){open('fix',b.dataset.p);return}
+ if(b.dataset.score){open('score');return}
+ if(b.dataset.o){S.oi=+b.dataset.o;S.path=P[S.p].paths[S.oi];S.px=(D(S.p).proX||[])[S.oi]||null;S.worked=undefined;S.role=null;log('4 Diagnosi');return next()}
+ if(b.dataset.r){S.role=b.dataset.r;log('6 Chi paga visto');return next()}
+ if(b.dataset.s){const n=+seq()[S.i].slice(1);S.ans[n]=+b.dataset.s;return next()}
+ const f=acts[b.dataset.a];if(f){if(b.dataset.a==='back'||b.dataset.a==='next'){if(b.classList.contains('tz')&&b.dataset.a==='next'&&!S.tap)return}f()}
+});
+$('scr').addEventListener('input',e=>{if(e.target.id==='nm'||e.target.id==='adr'){S[e.target.id]=e.target.value;syncMsg()}if(e.target.id==='tx')links();if(e.target.id==='nt')S.note=e.target.value});
+$('scr').addEventListener('change',e=>{if(e.target.id!=='fi')return;for(const f of e.target.files){const d=new Date(f.lastModified||Date.now());S.photos.push({u:URL.createObjectURL(f),t:d.toLocaleDateString(L==='en'?'en-GB':'it-IT')+' '+d.toLocaleTimeString(L==='en'?'en-GB':'it-IT',{hour:'2-digit',minute:'2-digit'})})}log('Foto aggiunte');draw()});
+async function shrink(file){const u=URL.createObjectURL(file);
+ const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=u});
+ const m=1280,k=Math.min(1,m/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');
+ c.width=Math.round(img.naturalWidth*k);c.height=Math.round(img.naturalHeight*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+ return{u,b64:c.toDataURL('image/jpeg',.82).split(',')[1]}}
+let scanId=0;
+async function identify(){const id=++scanId;S.scan='wait';S.err=null;S.rec=null;S.choose=false;if(S.mode==='photo')draw();
+ try{const r=await fetch('/api/identify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({image:S.snap.b64})});
+  if(id!==scanId)return;
+  if(!r.ok){S.err=r.status===429?'busy':r.status===400||r.status===413?'bad':'net';throw new Error(r.status)}
+  S.rec=await r.json();S.scan='ok';log(P[S.rec.problem]&&S.rec.confidence!=='bassa'?'Foto riconosciuta':'Foto non riconosciuta')}
+ catch(e){if(id!==scanId)return;S.scan='err';S.err=S.err||'net';log('Foto errore')}
+ if(S.mode==='photo'&&$('app').classList.contains('open'))draw()}
+document.addEventListener('change',async e=>{if(e.target.id!=='snap'&&e.target.id!=='snap2')return;const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
+ const d=new Date(f.lastModified||Date.now()),when=d.toLocaleDateString(L==='en'?'en-GB':'it-IT')+' '+d.toLocaleTimeString(L==='en'?'en-GB':'it-IT',{hour:'2-digit',minute:'2-digit'});
+ try{S.snap=await shrink(f)}catch(x){S.snap={u:URL.createObjectURL(f),b64:''}}
+ S.scan='wait';S.rec=null;S.choose=false;open('photo');S.photos=[{u:S.snap.u,t:when}];
+ if(S.snap.b64)identify();else{S.scan='err';S.err='bad';draw()}});
+$('scr').addEventListener('submit',e=>{e.preventDefault();try{localStorage.setItem('mamaRem',$('rm').value)}catch(x){}log('Consenso promemoria');if($('c2').checked)log('Consenso marketing');draw()});
+let tx0=null,ty0=0;
+$('story').addEventListener('touchstart',e=>{if(e.target.closest('input,textarea,.mopts'))return tx0=null;tx0=e.touches[0].clientX;ty0=e.touches[0].clientY},{passive:true});
+$('story').addEventListener('touchend',e=>{if(tx0==null)return;const dx=e.changedTouches[0].clientX-tx0,dy=e.changedTouches[0].clientY-ty0;tx0=null;if(Math.abs(dx)<60||Math.abs(dy)>Math.abs(dx))return;if(dx<0){if(S.tap)next()}else back()});
+addEventListener('keydown',e=>{if(!$('app').classList.contains('open'))return;if(e.target.closest('input,textarea'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight'&&S.tap)next();if(e.key==='ArrowLeft')back()});
+$('x').addEventListener('click',close);
+function setLang(l){L=l;try{localStorage.setItem('mamaLang',l)}catch(e){}ILL=mkILL(l);document.documentElement.lang=l;
+ document.querySelectorAll('[data-t]').forEach(el=>{const v=T[l][el.dataset.t];if(typeof v==='string')el.innerHTML=v});
+ document.querySelectorAll('.lg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+ $('x').setAttribute('aria-label',t('close'));
+ $('picks').innerHTML=Object.keys(P).map(k=>'<button class="pick" data-p="'+k+'"><b>'+P[k][l].name+'</b><small>'+P[k][l].sub+'</small></button>').join('');
+ document.querySelectorAll('a[data-cta]').forEach(a=>{a.href=BASE+'&utm_content=home_'+a.dataset.cta+'_'+l;a.target='_blank';a.rel='noopener'});
+ if($('pv').classList.contains('open'))$('pvb').innerHTML=t('priv');
+ if($('app').classList.contains('open'))draw();
+}
+document.addEventListener('click',e=>{if(e.target.closest('a[data-cta]'))log('8 Clic preventivo')});
+function bars(){const ks=['1 Arrivo','Foto scattata','Foto riconosciuta','Foto non riconosciuta','Foto corretta','Foto errore','2 Problema scelto','Problema dalla foto','3 Sicurezza ok','4 Diagnosi','5 Risolto da solo','5 Professionista','6 Chi paga visto','Messaggio copiato','Messaggio inviato','Foto aggiunte','7 Fine percorso','Punteggio completato','Consenso promemoria','Consenso marketing','8 Clic preventivo','Emergenza mostrata','Video aperto'];const m=Math.max(1,...ks.map(k=>F[k]||0));$('bars').innerHTML=ks.map(k=>'<div><b>'+esc(k)+'</b><span><i style="width:'+((F[k]||0)/m*100)+'%"></i></span><em>'+(F[k]||0)+'</em></div>').join('')}
+$('reset').addEventListener('click',()=>{F={};try{localStorage.removeItem('mamaFunnel3')}catch(e){}bars()});
+function route(){const k=location.hash.slice(1);if(k==='squadra'){$('panel').classList.add('show');bars();$('panel').scrollIntoView()}else if(k==='punteggio')open('score');else if(k==='en'||k==='it')setLang(k);else if(P[k]){log('Arrivo da annuncio: '+k);open('fix',k,1)}}
+addEventListener('hashchange',route);
+setLang(L);log('1 Arrivo');route();
+}
+</script>
+</body>
+</html>

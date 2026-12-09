@@ -124,9 +124,12 @@ body.in-tour header{transform:translateY(-100%)}
 @keyframes tourBob{50%{transform:translateY(6px)}}
 .tour-ai{font-size:13px!important;color:#bdbdbd!important}
 /* the stage fills the whole screen while the page scrolls through the track */
-.tour-track{height:660vh;position:relative}
+.tour-track{height:460vh;position:relative}
 .tour-stage{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;background:#000}
-.tour-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.tour-view{position:absolute;inset:0;overflow:hidden}
+.tour-view canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.tour-hi{position:absolute;max-width:none;opacity:0;transition:opacity .12s;pointer-events:none}
+.tour-hi.on{opacity:1;transition:opacity .35s}
 .tour-stage::before{content:"";position:absolute;z-index:1;inset:0 0 auto 0;height:130px;background:linear-gradient(to bottom,rgba(0,0,0,.5),rgba(0,0,0,0));pointer-events:none}
 .tour-top,.tour-exit,.tour-dots{transition:opacity .3s,visibility .3s}
 .tour-stage.pre .tour-top,.tour-stage.pre .tour-exit,.tour-stage.pre .tour-dots,.tour-stage.pre .tour-card{opacity:0;visibility:hidden}
@@ -182,7 +185,8 @@ body.in-tour header{transform:translateY(-100%)}
 .tour-bar{position:absolute;z-index:3;left:0;bottom:0;height:4px;width:100%;background:var(--o);transform-origin:left;transform:scaleX(0)}
 /* upright screens: picture on top, the sheet of the next problem below, nothing left empty */
 @media(max-aspect-ratio:4/5){
- .tour-stage canvas{inset:0 0 auto 0;height:58%}
+ .tour-view{inset:0 0 auto 0;height:58%}
+ .tour-card{overflow:hidden}.tour-card:has(details[open]){overflow:auto}
  .tour-card{left:0;right:0;bottom:0;width:auto;height:45%;max-height:none;border-radius:22px 22px 0 0;padding:16px 18px 12px;box-shadow:0 -10px 30px rgba(0,0,0,.35);align-content:start;gap:5px}
  .tour-card.ts>b{font-size:21px}.tour-card .tc-d,.tour-card .tc-c small{display:none}
  .tour-card .tc-a{flex-wrap:nowrap;gap:12px}.tour-card .tc-a .btn{padding-inline:16px;font-size:15px;white-space:nowrap}.tour-card .tc-q{font-size:14px}
@@ -214,7 +218,7 @@ body.in-tour header{transform:translateY(-100%)}
   </div></div>
   <div class="tour-track" id="tourTrack">
     <div class="tour-stage pre" id="tourStage">
-      <canvas id="tourCv" aria-hidden="true"></canvas>
+      <div class="tour-view"><canvas id="tourCv" aria-hidden="true"></canvas><img class="tour-hi" id="tourHi" alt="" aria-hidden="true" decoding="async"></div>
       <div class="tour-pin" id="tourPin" aria-hidden="true"></div>
       <div class="tour-top"><div class="tour-room" id="tourRoom" aria-hidden="true"></div><div class="tour-plan" id="tourPlan" aria-hidden="true"></div></div>
       <a class="tour-exit" href="#cosa" data-t="tr_exit">Esci dalla visita ✕</a>
@@ -840,34 +844,53 @@ addEventListener('keydown',e=>{if(!$('app').classList.contains('open'))return;if
  const FOC={soffitto:[.53,.22],lavandino:[.51,.57],caldaia:[.535,.46],lavatrice:[.48,.68],perdita:[.49,.49],muffa:[.56,.31]};
  /* the camera rests at frame 0 and at every stop; a sharp still (h_0.webp …) is faded in there */
  const REST=[0].concat(STOPS.map(s=>s[1])),RF=[[.45,.5]].concat(STOPS.map(s=>FOC[s[0]]));
- const HOLD=Math.round(N*.1),SPAN=N-1+HOLD*STOPS.length,NEAR=N*.012;
+ /* scroll maps to frames with no dead zone: the camera only slows down near a resting place (EASE), and settles on it when the scroll rests within NEAR frames */
+ const SPAN=N-1,NEAR=7,EASE=.55;
  /* floor plan (viewBox 208x124): rooms [x,y,w,h], door openings [x1,y1,x2,y2], one marker per problem, and the camera's route between two resting places */
  const ROOMS=[[4,4,92,116],[96,4,54,62],[150,4,54,62],[96,84,108,36]],HALL=[96,66,108,18],DOORS=[[96,30,96,44],[96,69,96,81],[122,66,136,66],[160,66,174,66],[150,84,164,84]],MARK=[[84,10],[118,10],[142,10],[160,10],[194,12],[198,90]],
   ROUTE=[[[40,92],[70,30]],[[70,30],[96,37],[118,24]],[[118,24],[138,24]],[[138,24],[129,66],[150,75],[167,66],[164,30]],[[164,30],[188,30]],[[188,30],[167,66],[157,84],[180,104]]];
- const sec=$('visita'),track=$('tourTrack'),stage=$('tourStage'),intro=$('tourIntro'),cv=$('tourCv'),ctx=cv.getContext('2d'),card=$('tourCard'),dots=$('tourDots'),room=$('tourRoom'),bar=$('tourBar'),plan=$('tourPlan'),pin=$('tourPin');
+ const sec=$('visita'),track=$('tourTrack'),stage=$('tourStage'),intro=$('tourIntro'),cv=$('tourCv'),ctx=cv.getContext('2d'),card=$('tourCard'),dots=$('tourDots'),room=$('tourRoom'),bar=$('tourBar'),plan=$('tourPlan'),pin=$('tourPin'),hiEl=$('tourHi');
  const still=matchMedia('(prefers-reduced-motion: reduce)').matches,tallMq=matchMedia('(max-aspect-ratio:4/5)');
- const im=new Array(N),hi=[];let cur=0,tgt=0,shown='',sharp=0,active,cardFor=-2,started=false,raf=0,W=0,H=0,K=1,pr=0,moved=0,last=0,box=null;
+ const im=new Array(N),hi=[],queue=[];let cur=0,tgt=0,shown='',active,cardFor=-2,started=false,raf=0,W=0,H=0,K=1,pr=0,moved=0,last=0,box=null,pend=0,top0=0,len0=1,stale=true,bias=0,biasAt=0,hiFor=-1,hiTok=0,roomFor=-1,preFor,inFor,posEl;
  const src=i=>DIR+'t_'+String(i).padStart(3,'0')+'.webp';
  /* small screens and data-saver load every other frame; the cross-fade in draw() hides the gap */
- const MIN=matchMedia('(max-width:700px)').matches||(navigator.connection&&navigator.connection.saveData)?2:1;
- function load(i){if(im[i])return;const g=new Image();g.decoding='async';g.onload=()=>{g.ok=true;if(Math.abs(i-cur)<8)draw(true)};g.src=src(i);im[i]=g}
- function loadAll(){if(started)return;started=true;REST.forEach(load);for(let i=0;i<N;i+=16)load(i);
-  REST.forEach((f,j)=>{const g=new Image();g.decoding='async';g.onload=()=>{g.ok=true;kick()};g.src=DIR+'h_'+j+'.webp';hi[j]=g});
-  for(const step of[8,4,2,1])if(step>=MIN)for(let i=0;i<N;i+=step)load(i)}
- const ok=i=>im[i]&&im[i].ok;
- function nearest(i){for(let d=0;d<N;d++){if(ok(i-d))return i-d;if(ok(i+d))return i+d}return -1}
- function size(){const r=cv.getBoundingClientRect();K=Math.min(2,devicePixelRatio||1);W=cv.width=Math.round(r.width*K);H=cv.height=Math.round(r.height*K);ctx.imageSmoothingQuality='high';cardFor=-2;draw(true)}
+ const SMALL=matchMedia('(max-width:700px)').matches,MIN=SMALL||(navigator.connection&&navigator.connection.saveData)?2:1;
+ /* small screens keep fewer decoded frames in memory */
+ const BMP=!!(window.createImageBitmap&&window.fetch),bm=new Array(N),AHEAD=SMALL?16:24,BACK=SMALL?6:10;let bp=0;
+ /* frames are fetched a few at a time, nearest to the camera first; far ones come coarse (every 16th, 8th…) before fine */
+ const lv=i=>REST.includes(i)?-60:i%16===0?0:i%8===0?6:i%4===0?14:i%2===0?26:40;
+ function pump(){while(pend<8&&queue.length){let b=0,bs=1e9;for(let k=0;k<queue.length;k++){const i=queue[k],sc=Math.abs(i-cur)*(i<cur?1.6:1)+lv(i);if(sc<bs){bs=sc;b=k}}
+   const i=queue.splice(b,1)[0],done=()=>{pend--;if(Math.abs(i-cur)<AHEAD){warm();if(!BMP)draw(true)}pump()};pend++;
+   if(BMP){const o=im[i]={};fetch(src(i)).then(r=>r.ok?r.blob():Promise.reject()).then(x=>{o.blob=x;o.ok=true}).catch(()=>{}).then(done)}
+   else{const g=im[i]=new Image();g.decoding='async';g.onload=()=>{g.ok=true;done()};g.onerror=done;g.src=src(i)}}}
+ function loadAll(){if(started)return;started=true;for(let i=0;i<N;i++)if(i%MIN===0||REST.includes(i))queue.push(i);pump()}
+ /* decoding a picture at the moment it is drawn is what makes a scroll stutter. The frames around the camera are decoded
+    ahead of time, off the main thread, into bitmaps that draw instantly; the ones left behind are freed */
+ function warm(){if(!BMP)return;const c=Math.round(cur),dir=tgt<cur?-1:1;
+  for(let i=0;i<N;i++){const g=bm[i];if(g&&g!==1){const d=(i-c)*dir;if(d>AHEAD+6||d<-BACK-6){g.close();bm[i]=0}}}
+  for(let o=0;o<=AHEAD&&bp<6;o++)for(const i of(o&&o<=BACK?[c+dir*o,c-dir*o]:[c+dir*o])){if(i<0||i>=N||bm[i]||!ok(i)||bp>=6)continue;bm[i]=1;bp++;
+   createImageBitmap(im[i].blob).then(g=>{bp--;if(Math.abs(i-cur)>AHEAD+6){g.close();bm[i]=0}else{bm[i]=g;if(Math.abs(i-cur)<3)draw(true)}warm()},()=>{bp--;bm[i]=0})}}
+ /* the sharp stills are only fetched for the resting places the camera is close to */
+ function loadHi(){REST.forEach((f,j)=>{if(!hi[j]&&Math.abs(f-cur)<70){const g=new Image();g.decoding='async';g.onload=()=>{g.ok=true;kick()};g.src=DIR+'h_'+j+'.webp';hi[j]=g}})}
+ const ok=i=>im[i]&&im[i].ok,rdy=i=>BMP?bm[i]&&bm[i]!==1:ok(i),pic=i=>BMP?bm[i]:im[i];
+ function nearest(i){for(let d=0;d<N;d++){if(rdy(i-d))return i-d;if(rdy(i+d))return i+d}return -1}
+ /* the frames are 1280x720: a bigger drawing surface would only cost time, the browser scales the canvas up */
+ function size(){const r=cv.getBoundingClientRect();K=Math.max(.5,Math.min(devicePixelRatio||1,1/Math.max(r.width/1280,r.height/720)));W=cv.width=Math.round(r.width*K);H=cv.height=Math.round(r.height*K);stale=true;cardFor=-2;draw(true);place()}
+ function geo(){const r=track.getBoundingClientRect();top0=r.top+scrollY;len0=Math.max(1,r.height-innerHeight);stale=false}
+ function place(){if(box){hiEl.style.left=(box[0]/K)+'px';hiEl.style.top=(box[1]/K)+'px';hiEl.style.width=(box[2]/K)+'px';hiEl.style.height=(box[3]/K)+'px'}}
+ /* at a resting place the photo itself, in high definition, is laid over the canvas */
+ function showHi(j){if(j===hiFor)return;if(j<0){hiFor=-1;hiTok++;hiEl.classList.remove('on');return}const g=hi[j];if(!(g&&g.ok))return;hiFor=j;const tok=++hiTok;place();hiEl.src=g.src;
+  (hiEl.decode?hiEl.decode():Promise.resolve()).catch(()=>{}).then(()=>{if(tok===hiTok)hiEl.classList.add('on')})}
  function focus(c){let j=0;while(j<REST.length-2&&c>REST[j+1])j++;const a=RF[j],b=RF[j+1];let t=Math.min(1,Math.max(0,(c-REST[j])/(REST[j+1]-REST[j])));t=t*t*(3-2*t);return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]}
  /* cover the canvas, keeping the focus point in view when the sides or the top have to be cut */
- function put(g,al,f){const s=Math.max(W/g.naturalWidth,H/g.naturalHeight),w=g.naturalWidth*s,h=g.naturalHeight*s,x=Math.min(0,Math.max(W-w,W*(tallMq.matches?.5:.4)-f[0]*w)),y=Math.min(0,Math.max(H-h,H*.45-f[1]*h));ctx.globalAlpha=al;ctx.drawImage(g,x,y,w,h);box=[x,y,w,h]}
+ function put(g,al,f){const gw=g.naturalWidth||g.width,gh=g.naturalHeight||g.height,s=Math.max(W/gw,H/gh),w=gw*s,h=gh*s,x=Math.min(0,Math.max(W-w,W*(tallMq.matches?.5:.4)-f[0]*w)),y=Math.min(0,Math.max(H-h,H*.45-f[1]*h));ctx.globalAlpha=al;ctx.drawImage(g,x,y,w,h);box=[x,y,w,h]}
  /* between two loaded neighbours the next frame is faded over the current one: motion stays smooth at any scroll speed */
- function draw(force){const f=focus(cur);let a=Math.floor(cur),b=a+1,t=0;while(a>=0&&!ok(a))a--;while(b<N&&!ok(b))b++;
-  if(a>=0&&b<N&&b-a<=4)t=Math.round((cur-a)/(b-a)*24)/24;else{a=nearest(Math.round(cur));if(a<0)return}
-  const j=sharp>0?REST.indexOf(cur):-1,key=a+'/'+t+'/'+(j<0?0:Math.round(sharp*16))+'/'+f[0].toFixed(3);
+ function draw(force){const f=focus(cur);let a=Math.floor(cur),b=a+1,t=0;while(a>=0&&!rdy(a))a--;while(b<N&&!rdy(b))b++;
+  if(a>=0&&b<N&&b-a<=4)t=Math.round((cur-a)/(b-a)*16)/16;else{a=nearest(Math.round(cur));if(a<0)return}
+  const key=a+'/'+t+'/'+f[0].toFixed(3);
   if(key===shown&&!force)return;shown=key;
-  put(im[a],1,f);if(t>.02)put(im[b],t,f);if(j>=0&&hi[j]&&hi[j].ok)put(hi[j],sharp,f);ctx.globalAlpha=1}
- /* the camera waits HOLD scroll units at every stop, so there is time to read the sheet */
- function toFrame(u){let off=0;for(const s of STOPS){if(u<=s[1]+off)return u-off;if(u<=s[1]+off+HOLD)return s[1];off+=HOLD}return Math.min(N-1,u-off)}
+  put(pic(a),1,f);if(t>.03)put(pic(b),t,f);ctx.globalAlpha=1}
+ function toFrame(u){let j=0;while(j<REST.length-2&&u>REST[j+1])j++;const a=REST[j],b=REST[j+1],x=Math.min(1,Math.max(0,(u-a)/(b-a)));return a+(b-a)*(x*(1-EASE)+EASE*x*x*(3-2*x))}
  function planXY(c){let j=0;while(j<ROUTE.length-1&&c>REST[j+1])j++;const pts=ROUTE[j],t=Math.min(1,Math.max(0,(c-REST[j])/(REST[j+1]-REST[j])));
   const len=pts.slice(1).map((q,i)=>Math.hypot(q[0]-pts[i][0],q[1]-pts[i][1]));let d=t*len.reduce((x,y)=>x+y,0);
   for(let i=0;i<len.length;i++){if(d<=len[i]||i===len.length-1){const k=len[i]?Math.min(1,d/len[i]):0;return[pts[i][0]+(pts[i+1][0]-pts[i][0])*k,pts[i][1]+(pts[i+1][1]-pts[i][1])*k]}d-=len[i]}}
@@ -880,33 +903,39 @@ addEventListener('keydown',e=>{if(!$('app').classList.contains('open'))return;if
  function ui(){const tall=tallMq.matches,pre=cur<2;let at=-1;STOPS.forEach((s,i)=>{if(Math.abs(cur-s[1])<NEAR)at=i});
   /* upright screens always show the sheet of the problem the camera is heading to */
   let show=at;if(tall){show=STOPS.findIndex(s=>s[1]>=cur-NEAR);if(show<0)show=STOPS.length-1}
-  let r=0;for(const x of ROOM_AT)if(cur>=x[0])r=x[1];const rn=t('tr_room').replace('{a}',r+1).replace('{b}',4)+' · '+t('tr_rooms')[r];if(room.dataset.v!==rn){room.dataset.v=rn;room.innerHTML='<span>'+t('tr_room').replace('{a}',r+1).replace('{b}',4)+' · </span>'+t('tr_rooms')[r]}
-  bar.style.transform='scaleX('+pr.toFixed(4)+')';intro.classList.toggle('off',!pre);stage.classList.toggle('pre',pre);
-  const rc=track.getBoundingClientRect();document.body.classList.toggle('in-tour',rc.top<=1&&rc.bottom>=innerHeight-1);
-  const pos=$('tourPos');if(pos){const q=planXY(cur);pos.setAttribute('cx',q[0].toFixed(1));pos.setAttribute('cy',q[1].toFixed(1));plan.querySelectorAll('.pr').forEach(e=>e.classList.toggle('on',+e.dataset.r===r))}
+  let r=0;for(const x of ROOM_AT)if(cur>=x[0])r=x[1];
+  if(r!==roomFor){roomFor=r;room.innerHTML='<span>'+t('tr_room').replace('{a}',r+1).replace('{b}',4)+' · </span>'+t('tr_rooms')[r];plan.querySelectorAll('.pr').forEach(e=>e.classList.toggle('on',+e.dataset.r===r))}
+  bar.style.transform='scaleX('+pr.toFixed(4)+')';
+  if(pre!==preFor){preFor=pre;intro.classList.toggle('off',!pre);stage.classList.toggle('pre',pre)}
+  const inT=scrollY>=top0-1&&scrollY<=top0+len0+1;if(inT!==inFor){inFor=inT;document.body.classList.toggle('in-tour',inT)}
+  if(!posEl)posEl=$('tourPos');if(posEl){const q=planXY(cur);posEl.setAttribute('cx',q[0].toFixed(1));posEl.setAttribute('cy',q[1].toFixed(1))}
   const there=at>=0&&cur===STOPS[at][1]&&box;if(there){const f=FOC[STOPS[at][0]];pin.style.left=((box[0]+f[0]*box[2])/K)+'px';pin.style.top=((box[1]+f[1]*box[3])/K)+'px'}pin.classList.toggle('on',!!there);
   if(at!==active){active=at;dots.querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',+b.dataset.i===at));plan.querySelectorAll('.pm').forEach(e=>e.classList.toggle('on',+e.dataset.i===at))}
   if(show!==cardFor){cardFor=show;if(show>=0){card.innerHTML=sheet(show,!tall);card.scrollTop=0}}
   card.classList.toggle('on',show>=0&&!pre)}
- function prog(){const r=track.getBoundingClientRect();return Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)))}
- /* once the scroll rests, the camera settles on a whole frame; at a resting place the sharp still fades in over it */
- function tick(){raf=0;const now=performance.now(),dt=Math.min(400,now-last);last=now;pr=prog();tgt=toFrame(pr*SPAN);const idle=now-moved>160;if(idle){const n=nearest(Math.round(tgt));if(n>=0)tgt=n}
-  const d=tgt-cur;cur=Math.abs(d)<.01?tgt:cur+d*(1-Math.exp(-dt/95));
-  const j=cur===tgt?REST.indexOf(cur):-1,want=j>=0&&hi[j]&&hi[j].ok;sharp=want?Math.min(1,sharp+dt/300):0;
-  draw();ui();if(cur!==tgt||!idle||(want&&sharp<1))raf=requestAnimationFrame(tick)}
+ function prog(){if(stale)geo();return Math.min(1,Math.max(0,(scrollY-top0)/len0))}
+ /* while the scroll moves the camera follows it closely; once it rests, the camera settles on a whole frame, or on the
+    resting place if one is near. bias carries that small offset back into the next scroll so the camera never steps backwards */
+ function tick(){raf=0;const now=performance.now(),dt=Math.min(250,now-last);last=now;pr=prog();const m=toFrame(pr*SPAN),idle=now-moved>170;
+  if(idle){let to=REST.find(f=>Math.abs(f-m)<NEAR);if(to===undefined){to=nearest(Math.round(m));if(to<0)to=m}tgt=to;bias=to-m;biasAt=m}
+  else tgt=Math.min(N-1,Math.max(0,m+bias*Math.max(0,1-Math.abs(m-biasAt)/NEAR)));
+  const d=tgt-cur;cur=Math.abs(d)<.01?tgt:cur+d*(1-Math.exp(-dt/55));
+  warm();draw();ui();loadHi();if(queue.length&&!pend)pump();showHi(cur===tgt&&idle?REST.indexOf(cur):-1);
+  if(cur!==tgt||!idle)raf=requestAnimationFrame(tick)}
  function kick(){if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}}
- window.tourText=function(){active=undefined;cardFor=-2;
+ window.tourText=function(){active=undefined;cardFor=-2;roomFor=-1;stale=true;
   $('tourSpec').innerHTML=t('tr_spec').map(x=>'<li>'+x+'</li>').join('');
   dots.innerHTML=STOPS.map((s,i)=>'<li><button type="button" data-i="'+i+'" aria-label="'+P[s[0]][L].name+'"></button></li>').join('');
   if(still)$('tourStatic').innerHTML=STOPS.map((s,i)=>'<figure><img src="'+DIR+'k_'+s[0]+'.webp" alt="" loading="lazy" width="1280" height="720"><figcaption class="ts">'+sheet(i,true)+'</figcaption></figure>').join('');
   else ui()};
  plan.innerHTML='<svg viewBox="0 0 208 124"><rect class="pc" x="'+HALL[0]+'" y="'+HALL[1]+'" width="'+HALL[2]+'" height="'+HALL[3]+'"/>'+ROOMS.map((r,i)=>'<rect class="pr" data-r="'+i+'" x="'+r[0]+'" y="'+r[1]+'" width="'+r[2]+'" height="'+r[3]+'"/>').join('')+DOORS.map(d=>'<line class="pd" x1="'+d[0]+'" y1="'+d[1]+'" x2="'+d[2]+'" y2="'+d[3]+'"/>').join('')+MARK.map((m,i)=>'<circle class="pm" data-i="'+i+'" cx="'+m[0]+'" cy="'+m[1]+'" r="3.5"/>').join('')+'<circle class="pp" id="tourPos" cx="40" cy="92" r="5"/></svg>';
- sec.addEventListener('click',e=>{const d=e.target.closest('[data-i]');if(d&&d.tagName==='BUTTON'){const i=+d.dataset.i,r=track.getBoundingClientRect();scrollTo({top:scrollY+r.top+(r.height-innerHeight)*((STOPS[i][1]+HOLD*i+HOLD/2)/SPAN),behavior:'smooth'});return}
+ sec.addEventListener('click',e=>{const d=e.target.closest('[data-i]');if(d&&d.tagName==='BUTTON'){const i=+d.dataset.i,r=track.getBoundingClientRect();scrollTo({top:scrollY+r.top+(r.height-innerHeight)*(STOPS[i][1]/SPAN),behavior:'smooth'});return}
   if(e.target.closest('[data-tour]'))log('Problema dalla visita');
   if(e.target.closest('[data-tourq]')){log('Preventivo dalla visita');log('8 Clic preventivo')}},true);
  if(still){sec.classList.add('static');return}
  new IntersectionObserver((es,o)=>{if(es.some(x=>x.isIntersecting)){loadAll();size();o.disconnect()}},{rootMargin:'120% 0px'}).observe(sec);
- addEventListener('scroll',()=>{moved=performance.now();kick()},{passive:true});addEventListener('resize',()=>{size();kick()});
+ addEventListener('scroll',()=>{moved=performance.now();kick()},{passive:true});addEventListener('resize',()=>{size();kick()});addEventListener('load',()=>{stale=true;kick()});
+ if(window.ResizeObserver)new ResizeObserver(()=>{stale=true}).observe(document.body);
 })();
 $('x').addEventListener('click',close);
 function setLang(l){L=l;try{localStorage.setItem('mamaLang',l)}catch(e){}ILL=mkILL(l);document.documentElement.lang=l;

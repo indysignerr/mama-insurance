@@ -14,6 +14,17 @@ Ensuite l'outil fonctionne **exactement comme avant** : la personne confirme (ou
 
 Si la photo n'est pas reconnue, si la confiance est faible ou si le réseau échoue, la liste des 6 problèmes s'affiche : on ne bloque jamais la personne.
 
+## Visite de la maison au scroll
+
+Sous l'accueil, la section « Entra in casa » fait avancer le visiteur dans un appartement à mesure qu'il scrolle : séjour, cuisine, salle de bain, chambre. La caméra s'arrête devant chacun des six problèmes ; une carte « È il mio problema » ouvre alors le parcours habituel. La photo et la liste restent en haut de page : la visite est un chemin de plus, pas un passage obligé.
+
+- À chaque arrêt, une fiche façon agence : le problème, ce qu'on peut faire soi-même, le coût indicatif d'un professionnel, ce qu'une police Mama couvre et ne couvre pas, puis deux boutons séparés : « Risolvilo ora, gratis » (le parcours gratuit) et « Calcola il tuo prezzo » (lien tagué `utm_content=visita_<problème>_<langue>`). La mention « facoltativo » et l'avertissement « indicazioni generali » sont sur chaque fiche.
+- Technique : une suite de 397 images (`public/tour/t_000.webp` …, 12,7 Mo au total) dessinée sur un `<canvas>` collant, pilotée par la position du scroll, avec un fondu entre deux images voisines pour un mouvement fluide. Chargement progressif dès que la section approche ; sur petit écran ou en mode économie de données, une image sur deux seulement.
+- Animations réduites (`prefers-reduced-motion`) : la visite est remplacée par six vignettes fixes (`public/tour/k_<problème>.webp`).
+- Fabrication des images, en local (rien de tout ça n'est versionné, dossier `blender/`) : scène Blender pour le plan et les cadrages → vues clés refaites en photo réaliste (GPT Image 2.6 via Higgsfield) → déplacements entre ces vues avec Seedance 2.5 (six clips `blender/seedance/seg_0N.mp4`).
+- `python3 scripts/build-tour.py` découpe les clips en images WebP et affiche la ligne `const N=…,STOPS=…,ROOM_AT=…` à recopier dans le script de la visite de `public/index.html`. Il faut `ffmpeg` et `cwebp`.
+- Les images sont générées par IA : elles illustrent des situations types, ce ne sont pas des photos de sinistres réels.
+
 ## Structure
 
 ```
@@ -48,4 +59,4 @@ La photo de reconnaissance passe par la Function puis par l'API d'Anthropic ; el
 
 ## Funnel
 
-`#squadra` en fin d'URL affiche les compteurs (stockés sur l'appareil), dont les nouvelles étapes : `Foto scattata`, `Foto riconosciuta`, `Foto non riconosciuta`, `Foto corretta`, `Foto errore`, `Problema dalla foto`.
+`#squadra` en fin d'URL affiche les compteurs (stockés sur l'appareil), dont les nouvelles étapes : `Foto scattata`, `Foto riconosciuta`, `Foto non riconosciuta`, `Foto corretta`, `Foto errore`, `Problema dalla foto`, `Problema dalla visita`, `Preventivo dalla visita`.

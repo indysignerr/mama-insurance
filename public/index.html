@@ -91,6 +91,7 @@ header nav .btn{min-height:42px;padding:8px 20px;font-size:15px}
       <h1 data-t="h1">Un problema in casa?<span>Risolto in 3 minuti</span></h1>
       <p class="lead" data-t="lead">Ti diciamo cosa fare adesso, cosa sistemi da solo e chi deve pagare. Poi scriviamo noi il messaggio per il proprietario, il vicino o l'amministratore.</p>
       <div class="facts" data-t="facts"><div><b>0 €</b>sempre, senza account</div><div><b>3 minuti</b>dal problema alla soluzione</div><div><b>1 verdetto</b>chiaro su chi paga</div></div>
+      <a class="btn ghost" href="#visita" data-t="tr_go" style="margin-top:22px">Oppure visita la casa e trova il problema ↓</a>
     </div>
     <div class="entry">
       <h2 data-t="eh">Cosa succede in casa?</h2>
@@ -102,6 +103,93 @@ header nav .btn{min-height:42px;padding:8px 20px;font-size:15px}
       <button class="pick scorebtn" data-score="1"><span class="big">?/100</span><span data-t="sb"><b>Quanto è al sicuro la tua casa?</b><small>Cinque domande, un punteggio e le tre cose da fare prima dell'inverno</small></span></button>
     </div>
   </div>
+</section>
+
+<style>
+.tour{border-top:1px solid var(--l);background:#0f0f0f;color:#fff}
+.tour-intro{padding-block:clamp(36px,5vw,64px) clamp(20px,3vw,32px);display:grid;gap:14px;justify-items:start}
+.tour-intro h2{color:#fff;font-size:clamp(32px,4.4vw,52px)}
+.tour-intro p{margin:0;max-width:56ch;color:#d9d9d9}
+.tour-intro a{color:#fff;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+.tour-track{height:1000vh;position:relative}
+.tour-stage{position:sticky;top:72px;height:calc(100vh - 72px);height:calc(100svh - 72px);overflow:hidden;background:#000}
+.tour-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.tour-stage::after{content:"";position:absolute;inset:auto 0 0 0;height:46%;background:linear-gradient(to top,rgba(0,0,0,.62),rgba(0,0,0,0));pointer-events:none}
+.tour-room{position:absolute;z-index:2;left:max(5vw,16px);top:18px;font:700 13px "DM Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;background:rgba(0,0,0,.55);padding:8px 14px;border-radius:999px}
+.tour-card{position:absolute;z-index:2;left:max(5vw,16px);bottom:clamp(20px,5vh,52px);width:min(430px,calc(100% - 2*max(5vw,16px)));max-height:calc(100% - 2*clamp(20px,5vh,52px));overflow:auto;background:#fff;color:var(--ink);border-radius:22px;padding:20px 22px;box-shadow:0 18px 50px rgba(0,0,0,.35);opacity:0;transform:translateY(14px);transition:opacity .25s,transform .25s;visibility:hidden}
+.tour-card.on{opacity:1;transform:none;visibility:visible}
+.ts{display:grid;gap:6px}
+.ts p{margin:0;max-width:none}
+.ts .tc-k{font:700 12px "DM Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--o)}
+.ts>b{font-size:24px;line-height:1.12}
+.ts>span{color:#555;font-size:15px}
+.ts .tc-d{font-size:15px;color:var(--ink);margin-top:2px}
+.ts .tc-c{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;font-size:14px;color:#555;border-top:1px solid #e6e2dc;padding-top:8px;margin-top:4px}
+.ts .tc-c strong{color:var(--ink);font-size:16px}
+.ts .tc-c small{flex-basis:100%;font-size:12.5px;color:#666}
+.ts .tc-v{background:#f6f3ee;border-radius:14px;padding:10px 12px;display:grid;gap:4px;margin-top:2px}
+.ts .tc-v h4{margin:0;font:700 13px "DM Sans",sans-serif;color:var(--ink)}
+.ts .tc-v ul{list-style:none;margin:0 0 2px;padding:0;display:grid;gap:3px;font-size:13.5px;line-height:1.35;color:#333}
+.ts .tc-v li{padding-left:20px;position:relative}
+.ts .tc-v li::before{position:absolute;left:0;font-weight:700}
+.ts .tc-v .y li::before{content:"✓";color:#1a7f4b}
+.ts .tc-v .n li::before{content:"✕";color:#b3261e}
+.ts .tc-a{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;margin-top:6px}
+.ts .tc-a .btn{min-height:44px}
+.ts .tc-q{color:var(--ink);font-weight:700;font-size:15px;min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:3px}
+.ts .tc-n{font-size:12px;color:#666;line-height:1.35}
+.tour-k{font:700 13px "DM Sans",sans-serif!important;letter-spacing:.1em;text-transform:uppercase;color:#ffb8a3!important}
+.tour-spec{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.tour-spec li{font-size:14px;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:6px 14px}
+.tour-spec li:last-child{background:#fff;border-color:#fff;color:var(--ink);font-weight:700}
+.tour-ai{font-size:13px!important;color:#b0b0b0!important}
+.tour-plan{position:absolute;z-index:2;right:max(5vw,16px);bottom:clamp(20px,5vh,52px);width:236px;background:rgba(0,0,0,.6);border-radius:14px;padding:10px 12px}
+.tour-plan svg{display:block;width:100%;height:auto}
+.tour-plan .pr{fill:rgba(255,255,255,.05);stroke:rgba(255,255,255,.75);stroke-width:1.2}
+.tour-plan .pr.on{fill:rgba(255,255,255,.24)}
+.tour-plan .pd{stroke:#222;stroke-width:3}
+.tour-plan .pm{fill:rgba(255,255,255,.6)}
+.tour-plan .pm.on{fill:var(--o);stroke:#fff;stroke-width:1.2}
+.tour-plan .pp{fill:#fff;stroke:var(--o);stroke-width:2.5}
+.tour-dots{position:absolute;z-index:2;right:max(2vw,6px);top:50%;transform:translateY(-50%);list-style:none;margin:0;padding:0;display:grid}
+.tour-dots button{width:44px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.tour-dots button::before{content:"";width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 0 1px rgba(0,0,0,.4);transition:transform .2s,background .2s}
+.tour-dots button[aria-current=true]::before{background:var(--o);transform:scale(1.7)}
+.tour-dots button:focus-visible{outline:3px solid #fff;outline-offset:-6px}
+.tour-hint{position:absolute;z-index:2;left:50%;transform:translateX(-50%);white-space:nowrap;bottom:clamp(20px,5vh,52px);margin:0;font:500 14px "DM Sans",sans-serif;background:rgba(0,0,0,.55);padding:8px 14px;border-radius:999px;transition:opacity .3s}
+.tour-hint.off{opacity:0}
+.tour-bar{position:absolute;z-index:2;left:0;bottom:0;height:4px;width:100%;background:var(--o);transform-origin:left;transform:scaleX(0)}
+.tour-static{display:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding-bottom:48px}
+.tour-static figure{margin:0;background:#fff;color:var(--ink);border-radius:20px;overflow:hidden;display:grid}
+.tour-static img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.tour-static figcaption{padding:14px 16px 18px}
+.tour-static .btn{padding:8px 18px}
+@media(max-aspect-ratio:1/1){.tour-stage{background:#0f0f0f}.tour-stage canvas{inset:0 0 auto 0;height:min(55%,60vw)}.tour-stage::after{display:none}.tour-card{top:calc(min(55%,60vw) + 10px);bottom:10px;max-height:none;width:auto;right:max(5vw,16px);padding:16px 18px}.tour-plan{display:none}.tour-hint{bottom:auto;top:calc(min(55%,60vw) - 52px)}}
+.tour.static .tour-track{display:none}.tour.static .tour-static{display:grid}
+@media(max-width:900px){.tour-static{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.tour-static{grid-template-columns:minmax(0,1fr)}.tour-dots{top:12px;right:8px;transform:none;grid-auto-flow:column}.tour-dots button{width:40px}.tour-room{left:16px;top:66px}.tour-card.ts>b{font-size:20px}.tour-card .tc-d,.tour-card .tc-c small{display:none}.tour-card.ts{gap:5px}}
+</style>
+<section class="tour" id="visita" aria-labelledby="tour-h">
+  <div class="wrap tour-intro">
+    <p class="tour-k" data-t="tr_k">Visita virtuale</p>
+    <h2 id="tour-h" data-t="tr_h">Entra in casa.<span>Trova il tuo problema.</span></h2>
+    <ul class="tour-spec" id="tourSpec"></ul>
+    <p data-t="tr_p"></p>
+    <a href="#cosa" data-t="tr_skip">Salta la visita</a>
+    <p class="tour-ai" data-t="tr_ai"></p>
+  </div>
+  <div class="tour-track" id="tourTrack">
+    <div class="tour-stage">
+      <canvas id="tourCv" aria-hidden="true"></canvas>
+      <div class="tour-room" id="tourRoom" aria-hidden="true"></div>
+      <div class="tour-card ts" id="tourCard" aria-live="polite"></div>
+      <div class="tour-plan" id="tourPlan" aria-hidden="true"></div>
+      <ol class="tour-dots" id="tourDots"></ol>
+      <p class="tour-hint" id="tourHint" data-t="tr_hint">Scorri per entrare ↓</p>
+      <div class="tour-bar" id="tourBar" aria-hidden="true"></div>
+    </div>
+  </div>
+  <div class="wrap tour-static" id="tourStatic"></div>
 </section>
 
 <style>
@@ -511,6 +599,7 @@ const T={it:{
  cal_h:'Il tuo calendario di casa',cal:[['Ottobre','Controllo della caldaia'],['Novembre','Sfiata i termosifoni'],['Ogni mese','Prova il salvavita'],['Primavera','Controlla il silicone di doccia e lavandini']],cal_n:'Con una polizza Mama il calendario diventa personale, con i promemoria tutto l\'anno.',
  gap_h:'Il punto più scoperto',gap_p:'Se una perdita bagna il vicino, o un incendio rovina le tue cose, oggi paghi tu. Una polizza Casa con Responsabilità Civile parte da 9,90 € al mese.',share:'Condividi il punteggio',share_t:p=>'La mia casa ha fatto '+p+'/100 al controllo di Mama. Prova anche tu, è gratis.',shared:'Copiato: incollalo in chat a chi vuoi.',
  ph_b:'<b>Fotografa il problema</b><small>Lo riconosciamo dalla foto e ti guidiamo passo per passo</small>',ph_g:'oppure carica una foto dalla galleria',ph_or:'oppure scegli tu',
+ tr_go:'Oppure visita la casa e trova il problema ↓',tr_h:'Entra in casa.<span>Trova il tuo problema.</span>',tr_skip:'Salta la visita',tr_hint:'Scorri per entrare ↓',tr_k:'Visita virtuale',tr_spec:['Bilocale','66 m²','4 stanze','6 guasti da scoprire'],tr_p:'Ti facciamo fare il giro come in agenzia. Solo che qui ti mostriamo anche quello che di solito non si vede: sei guasti tipici, cosa fare, chi paga e come essere coperto.',tr_ai:'Immagini illustrative create con l\'AI, non foto di sinistri reali.',tr_room:'Stanza {a} di {b}',tr_prob:'Guasto {a} di {b}',tr_cost:'Se serve un professionista:',tr_cta:'Risolvilo ora, gratis',tr_q:'Calcola il tuo prezzo',tr_disc:'Indicazioni generali, non una consulenza: coperture e limiti dipendono dalle condizioni di polizza.',tr_rooms:['Soggiorno','Cucina','Bagno','Camera da letto'],
  ph_inf:'La foto la analizza un\'intelligenza artificiale solo per riconoscere il problema. Non la conserviamo.',ph_ai:'Riconoscimento automatico: può sbagliare e non sostituisce un tecnico. Per gas ed elettricità chiama sempre un professionista.',
  ph_lbl:'La tua foto',ph_wait:'Sto guardando la foto',ph_wait_p:'Ci vogliono pochi secondi.',ph_priv:'La foto serve solo a riconoscere il problema: la analizza un servizio di intelligenza artificiale e noi non la conserviamo.',
  ph_got:'Riconosciuto dalla foto',ph_conf:{alta:'Ne siamo abbastanza sicuri. Nelle prossime schede controlli tu.',media:'È probabile, ma controlla tu nelle prossime schede.'},
@@ -553,6 +642,7 @@ const T={it:{
  cal_h:'Your home calendar',cal:[['October','Boiler check'],['November','Bleed the radiators'],['Every month','Test the circuit breaker'],['Spring','Check the sealant around shower and sinks']],cal_n:'With a Mama policy the calendar becomes personal, with reminders all year.',
  gap_h:'Your biggest gap',gap_p:'If a leak wets your neighbour, or a fire ruins your things, today you pay. A Home policy with Liability cover starts at €9.90 a month.',share:'Share your score',share_t:p=>'My home scored '+p+'/100 on Mama\'s check. Try it too, it\'s free.',shared:'Copied: paste it in a chat.',
  ph_b:'<b>Take a photo of the problem</b><small>We recognise it from the photo and guide you step by step</small>',ph_g:'or upload a photo from your gallery',ph_or:'or choose yourself',
+ tr_go:'Or walk through the home and find your problem ↓',tr_h:'Step inside.<span>Find your problem.</span>',tr_skip:'Skip the tour',tr_hint:'Scroll to step inside ↓',tr_k:'Virtual tour',tr_spec:['One-bed flat','66 m²','4 rooms','6 faults to find'],tr_p:'We show you round like an estate agent would. Except here you also see what usually stays hidden: six typical faults, what to do, who pays and how to be covered.',tr_ai:'Illustrative images made with AI, not photos of real claims.',tr_room:'Room {a} of {b}',tr_prob:'Fault {a} of {b}',tr_cost:'If you need a professional:',tr_cta:'Fix it now, free',tr_q:'Get your price',tr_disc:'General guidance, not advice: cover and limits depend on the policy terms.',tr_rooms:['Living room','Kitchen','Bathroom','Bedroom'],
  ph_inf:'An AI analyses the photo only to recognise the problem. We don\'t keep it.',ph_ai:'Automatic recognition: it can be wrong and doesn\'t replace a technician. For gas and electrics always call a professional.',
  ph_lbl:'Your photo',ph_wait:'Looking at your photo',ph_wait_p:'It takes a few seconds.',ph_priv:'The photo is only used to recognise the problem: an AI service analyses it and we don\'t keep it.',
  ph_got:'Recognised from your photo',ph_conf:{alta:'We\'re fairly sure. You\'ll check the details on the next cards.',media:'It\'s likely, but check it yourself on the next cards.'},
@@ -707,18 +797,76 @@ let tx0=null,ty0=0;
 $('story').addEventListener('touchstart',e=>{if(e.target.closest('input,textarea,.mopts'))return tx0=null;tx0=e.touches[0].clientX;ty0=e.touches[0].clientY},{passive:true});
 $('story').addEventListener('touchend',e=>{if(tx0==null)return;const dx=e.changedTouches[0].clientX-tx0,dy=e.changedTouches[0].clientY-ty0;tx0=null;if(Math.abs(dx)<60||Math.abs(dy)>Math.abs(dx))return;if(dx<0){if(S.tap)next()}else back()});
 addEventListener('keydown',e=>{if(!$('app').classList.contains('open'))return;if(e.target.closest('input,textarea'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight'&&S.tap)next();if(e.key==='ArrowLeft')back()});
+
+/* ---- Visita della casa: scroll-driven walkthrough ---- */
+(function(){
+ /* N, STOPS [problem, frame, room] and ROOM_AT [first frame, room] are printed by scripts/build-tour.py */
+ const N=397,DIR='tour/',STOPS=[['soffitto',60,0],['lavandino',132,1],['caldaia',192,1],['lavatrice',264,2],['perdita',324,2],['muffa',396,3]],ROOM_AT=[[0,0],[97,1],[229,2],[361,3]];
+ const HOLD=Math.round(N*.09),SPAN=N-1+HOLD*STOPS.length,PX=[.04,.16,.38,.45,.55,.63,.9];
+ const sec=$('visita'),track=$('tourTrack'),cv=$('tourCv'),ctx=cv.getContext('2d'),card=$('tourCard'),dots=$('tourDots'),room=$('tourRoom'),hint=$('tourHint'),bar=$('tourBar'),plan=$('tourPlan');
+ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const im=new Array(N);let cur=0,tgt=0,shown=-1,active,started=false,raf=0,W=0,H=0,pr=0,moved=0,last=0;
+ const src=i=>DIR+'t_'+String(i).padStart(3,'0')+'.webp';
+ /* small screens and data-saver load every other frame; the cross-fade in draw() hides the gap */
+ const MIN=matchMedia('(max-width:700px)').matches||(navigator.connection&&navigator.connection.saveData)?2:1;
+ function load(i){if(im[i])return;const g=new Image();g.decoding='async';g.onload=()=>{g.ok=true;if(Math.abs(i-cur)<8)draw(true)};g.src=src(i);im[i]=g}
+ function loadAll(){if(started)return;started=true;load(0);STOPS.forEach(s=>load(s[1]));for(const step of[16,8,4,2,1])if(step>=MIN)for(let i=0;i<N;i+=step)load(i)}
+ const ok=i=>im[i]&&im[i].ok;
+ function nearest(i){for(let d=0;d<N;d++){if(ok(i-d))return i-d;if(ok(i+d))return i+d}return -1}
+ function size(){const r=cv.getBoundingClientRect(),k=Math.min(2,devicePixelRatio||1);W=cv.width=Math.round(r.width*k);H=cv.height=Math.round(r.height*k);ctx.imageSmoothingQuality='high';draw(true)}
+ function put(g,al){const s=Math.max(W/g.naturalWidth,H/g.naturalHeight),w=g.naturalWidth*s,h=g.naturalHeight*s;ctx.globalAlpha=al;ctx.drawImage(g,(W-w)/2,(H-h)/2,w,h)}
+ /* between two loaded neighbours the next frame is faded over the current one: motion stays smooth at any scroll speed */
+ function draw(force){let a=Math.floor(cur),b=a+1;while(a>=0&&!ok(a))a--;while(b<N&&!ok(b))b++;
+  if(a>=0&&b<N&&b-a<=4){const f=(cur-a)/(b-a),k=a+Math.round(f*24)/24*(b-a);if(k===shown&&!force)return;put(im[a],1);if(f>.02)put(im[b],f);ctx.globalAlpha=1;shown=k;return}
+  const i=nearest(Math.round(cur));if(i<0||(i===shown&&!force))return;put(im[i],1);shown=i}
+ /* the camera waits HOLD scroll units at every stop, so there is time to read the sheet */
+ function toFrame(u){let off=0;for(const s of STOPS){if(u<=s[1]+off)return u-off;if(u<=s[1]+off+HOLD)return s[1];off+=HOLD}return Math.min(N-1,u-off)}
+ function planX(c){const f=[0].concat(STOPS.map(s=>s[1]));for(let i=1;i<f.length;i++)if(c<=f[i])return PX[i-1]+(PX[i]-PX[i-1])*(c-f[i-1])/(f[i]-f[i-1]);return PX[PX.length-1]}
+ function sheet(i){const k=STOPS[i][0],d=P[k][L];
+  return '<p class="tc-k">'+t('tr_prob').replace('{a}',i+1).replace('{b}',STOPS.length)+' · '+t('tr_rooms')[STOPS[i][2]]+'</p><b>'+d.name+'</b><span>'+d.sub+'</span><p class="tc-d">'+(d.diyT||d.proT)+'</p>'
+   +'<p class="tc-c"><span>'+t('tr_cost')+'</span><strong>'+d.cost+'</strong><small>'+d.costN+'</small></p>'
+   +'<div class="tc-v"><h4>'+t('cv_y')+'</h4><ul class="y">'+d.yes.map(x=>'<li>'+x+'</li>').join('')+'</ul><h4>'+t('cv_n')+'</h4><ul class="n"><li>'+d.no[0]+'</li></ul></div>'
+   +'<div class="tc-a"><button class="btn" data-p="'+k+'" data-tour="1">'+t('tr_cta')+'</button><a class="tc-q" data-tourq="1" target="_blank" rel="noopener" href="'+BASE+'&utm_content=visita_'+k+'_'+L+'">'+t('tr_q')+'</a></div>'
+   +'<p class="tc-n">'+t('nb_s')+' '+t('tr_disc')+'</p>'}
+ function ui(){let a=-1;STOPS.forEach((s,i)=>{if(Math.abs(cur-s[1])<N*.012)a=i});
+  let r=0;for(const x of ROOM_AT)if(cur>=x[0])r=x[1];const rn=t('tr_room').replace('{a}',r+1).replace('{b}',4)+' · '+t('tr_rooms')[r];if(room.textContent!==rn)room.textContent=rn;
+  bar.style.transform='scaleX('+pr.toFixed(4)+')';hint.classList.toggle('off',cur>1.5);
+  const pos=$('tourPos');if(pos){pos.setAttribute('cx',(4+200*planX(cur)).toFixed(1));plan.querySelectorAll('.pr').forEach(e=>e.classList.toggle('on',+e.dataset.r===r))}
+  if(a===active)return;active=a;
+  dots.querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',+b.dataset.i===a));
+  plan.querySelectorAll('.pm').forEach(e=>e.classList.toggle('on',+e.dataset.i===a));
+  if(a<0){card.classList.remove('on');return}
+  card.innerHTML=sheet(a);card.scrollTop=0;card.classList.add('on')}
+ function prog(){const r=track.getBoundingClientRect(),span=r.height-innerHeight+72;return Math.min(1,Math.max(0,(72-r.top)/span))}
+ /* once the scroll rests, the camera settles on a whole frame so the picture is never left half-faded */
+ function tick(){raf=0;pr=prog();tgt=toFrame(pr*SPAN);const idle=performance.now()-moved>160;if(idle){const n=nearest(Math.round(tgt));if(n>=0)tgt=n}const now=performance.now(),d=tgt-cur;cur=Math.abs(d)<.01?tgt:cur+d*(1-Math.exp(-Math.min(400,now-last)/120));last=now;draw();ui();if(cur!==tgt||!idle)raf=requestAnimationFrame(tick)}
+ function kick(){if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}}
+ window.tourText=function(){active=undefined;
+  $('tourSpec').innerHTML=t('tr_spec').map(x=>'<li>'+x+'</li>').join('');
+  dots.innerHTML=STOPS.map((s,i)=>'<li><button type="button" data-i="'+i+'" aria-label="'+P[s[0]][L].name+'"></button></li>').join('');
+  if(still)$('tourStatic').innerHTML=STOPS.map((s,i)=>'<figure><img src="'+DIR+'k_'+s[0]+'.webp" alt="" loading="lazy" width="1344" height="752"><figcaption class="ts">'+sheet(i)+'</figcaption></figure>').join('');
+  else ui()};
+ plan.innerHTML='<svg viewBox="0 0 208 60">'+[0,1,2,3].map(i=>'<rect class="pr" data-r="'+i+'" x="'+(4+50*i)+'" y="4" width="50" height="52"/>').join('')+[1,2,3].map(i=>'<line class="pd" x1="'+(4+50*i)+'" y1="36" x2="'+(4+50*i)+'" y2="50"/>').join('')+STOPS.map((s,i)=>'<circle class="pm" data-i="'+i+'" cx="'+(4+200*PX[i+1]).toFixed(1)+'" cy="14" r="3.5"/>').join('')+'<circle class="pp" id="tourPos" cx="12" cy="42" r="5"/></svg>';
+ sec.addEventListener('click',e=>{const d=e.target.closest('[data-i]');if(d&&d.tagName==='BUTTON'){const i=+d.dataset.i,r=track.getBoundingClientRect(),span=r.height-innerHeight+72;scrollTo({top:scrollY+r.top-72+span*((STOPS[i][1]+HOLD*i+HOLD/2)/SPAN),behavior:'smooth'});return}
+  if(e.target.closest('[data-tour]'))log('Problema dalla visita');
+  if(e.target.closest('[data-tourq]')){log('Preventivo dalla visita');log('8 Clic preventivo')}},true);
+ if(still){sec.classList.add('static');return}
+ new IntersectionObserver((es,o)=>{if(es.some(x=>x.isIntersecting)){loadAll();size();o.disconnect()}},{rootMargin:'120% 0px'}).observe(sec);
+ addEventListener('scroll',()=>{moved=performance.now();kick()},{passive:true});addEventListener('resize',()=>{size();kick()});
+})();
 $('x').addEventListener('click',close);
 function setLang(l){L=l;try{localStorage.setItem('mamaLang',l)}catch(e){}ILL=mkILL(l);document.documentElement.lang=l;
  document.querySelectorAll('[data-t]').forEach(el=>{const v=T[l][el.dataset.t];if(typeof v==='string')el.innerHTML=v});
  document.querySelectorAll('.lg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
  $('x').setAttribute('aria-label',t('close'));
+ if(window.tourText)tourText();
  $('picks').innerHTML=Object.keys(P).map(k=>'<button class="pick" data-p="'+k+'"><b>'+P[k][l].name+'</b><small>'+P[k][l].sub+'</small></button>').join('');
  document.querySelectorAll('a[data-cta]').forEach(a=>{a.href=BASE+'&utm_content=home_'+a.dataset.cta+'_'+l;a.target='_blank';a.rel='noopener'});
  if($('pv').classList.contains('open'))$('pvb').innerHTML=t('priv');
  if($('app').classList.contains('open'))draw();
 }
 document.addEventListener('click',e=>{if(e.target.closest('a[data-cta]'))log('8 Clic preventivo')});
-function bars(){const ks=['1 Arrivo','Foto scattata','Foto riconosciuta','Foto non riconosciuta','Foto corretta','Foto errore','2 Problema scelto','Problema dalla foto','3 Sicurezza ok','4 Diagnosi','5 Risolto da solo','5 Professionista','6 Chi paga visto','Messaggio copiato','Messaggio inviato','Foto aggiunte','7 Fine percorso','Punteggio completato','Consenso promemoria','Consenso marketing','8 Clic preventivo','Emergenza mostrata','Video aperto'];const m=Math.max(1,...ks.map(k=>F[k]||0));$('bars').innerHTML=ks.map(k=>'<div><b>'+esc(k)+'</b><span><i style="width:'+((F[k]||0)/m*100)+'%"></i></span><em>'+(F[k]||0)+'</em></div>').join('')}
+function bars(){const ks=['1 Arrivo','Foto scattata','Foto riconosciuta','Foto non riconosciuta','Foto corretta','Foto errore','2 Problema scelto','Problema dalla foto','Problema dalla visita','Preventivo dalla visita','3 Sicurezza ok','4 Diagnosi','5 Risolto da solo','5 Professionista','6 Chi paga visto','Messaggio copiato','Messaggio inviato','Foto aggiunte','7 Fine percorso','Punteggio completato','Consenso promemoria','Consenso marketing','8 Clic preventivo','Emergenza mostrata','Video aperto'];const m=Math.max(1,...ks.map(k=>F[k]||0));$('bars').innerHTML=ks.map(k=>'<div><b>'+esc(k)+'</b><span><i style="width:'+((F[k]||0)/m*100)+'%"></i></span><em>'+(F[k]||0)+'</em></div>').join('')}
 $('reset').addEventListener('click',()=>{F={};try{localStorage.removeItem('mamaFunnel3')}catch(e){}bars()});
 function route(){const k=location.hash.slice(1);if(k==='squadra'){$('panel').classList.add('show');bars();$('panel').scrollIntoView()}else if(k==='punteggio')open('score');else if(k==='en'||k==='it')setLang(k);else if(P[k]){log('Arrivo da annuncio: '+k);open('fix',k,1)}}
 addEventListener('hashchange',route);

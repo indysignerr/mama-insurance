@@ -31,7 +31,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FRAMES, PUB = os.path.join(ROOT, "blender/seedance/v2/frames"), os.path.join(ROOT, "public/tour")
 FW, FH = 640, 360          # size at which the motion is followed
 OW, OH = 1920, 1080        # size of the frames written
-QUALITY = os.environ.get("QUALITY", "80")
+QUALITY = os.environ.get("QUALITY", "64")  # 80 weighs 40 % more for no visible gain
 
 page = open(os.path.join(ROOT, "public/index.html"), encoding="utf-8").read()
 N = int(re.search(r"\bN=(\d+)", page).group(1))

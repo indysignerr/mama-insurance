@@ -53,7 +53,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 </style>
 </head>
 <body>
-<a class="skip" href="#main" data-t="skip">Vai al contenuto</a>
+<a class="skip" href="#main" data-t="sk_c">Vai al contenuto</a>
 
 <style>
 header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--l)}
@@ -76,13 +76,14 @@ header nav .btn{min-height:44px;padding:8px 20px;font-size:15px}
 <style>
 /* The first screen is the home itself: title and entry panel lie over the opening picture of the tour (see .tour-cover) */
 .hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px);align-items:center}
-.hero h1{font-size:clamp(36px,5vw,56px);color:#fff}.hero h1 span{color:#FF7B52}
-.lead{font-size:19px;color:#f2f2f2;margin:18px 0 0;max-width:30em}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px;font-size:15px;color:#ececec;max-width:30em}
-.facts b{display:block;font-size:22px;color:#FF9C7C}
+.hero h1{font-size:clamp(36px,5vw,56px);color:#fff}/* on the photo the second line is white on Mama orange: the brand's own pairing, readable on any picture */
+.hero h1 span{display:inline;background:var(--o);color:#fff;padding:.02em .2em .08em;border-radius:.14em;-webkit-box-decoration-break:clone;box-decoration-break:clone;line-height:1.3}
+.lead{font-size:19px;color:#fff;margin:18px 0 0;max-width:30em}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px;font-size:15px;color:#fff;max-width:30em}
+.facts b{display:block;font-size:22px;color:#fff}
 .hero .btn.ghost{margin-top:26px;background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.75);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .hero .btn.ghost:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.entry{background:#fff;color:var(--ink);border-radius:28px;padding:clamp(18px,2.2vw,28px);box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.entry{background:#fff;color:var(--ink);border-radius:28px;padding:clamp(18px,2.2vw,28px)}
 @media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.facts{gap:12px;margin-top:22px}.facts b{font-size:19px}.lead{font-size:17px;margin-top:14px}}
 .entry h2{font-size:22px;margin-bottom:14px}
@@ -102,29 +103,29 @@ header{transition:transform .3s}
 body.in-tour header{transform:translateY(-100%)}
 /* One block: the stage with the picture is pinned from the very top of the page. The cover (title and entry panel) scrolls
    away over it like any page; where it ends the walk begins (row 2, the track). */
-.tour{position:relative;background:#0b0b0b;color:#fff;display:grid;grid-template-columns:minmax(0,1fr)}
+.tour{position:relative;background:#000;color:#fff;display:grid;grid-template-columns:minmax(0,1fr)}
 .tour-cover{grid-area:1/1/2/2;position:relative;z-index:5;min-height:calc(100vh - 73px);min-height:calc(100dvh - 73px);display:grid;align-items:center;padding:clamp(24px,4vw,56px) 0 clamp(72px,10vw,120px);background:linear-gradient(to bottom,rgba(10,10,10,.68),rgba(10,10,10,.62) 58%,rgba(10,10,10,0))}
 .tour.static .tour-cover{min-height:0;padding-bottom:clamp(32px,5vw,56px);background:linear-gradient(rgba(10,10,10,.66),rgba(10,10,10,.8)),url(tour/h_0.webp) center/cover}.tour.static .tour-cover .btn.ghost{display:none}
 /* opening shot: the title lies over the first picture and fades as soon as the walk starts */
 .tour-intro{grid-area:2/1/3/2;align-self:start;position:sticky;top:0;z-index:4;height:100vh;height:100dvh;display:grid;align-items:end;background:linear-gradient(to top,rgba(0,0,0,.86),rgba(0,0,0,.42) 50%,rgba(0,0,0,.08) 82%,rgba(0,0,0,0));transition:opacity .4s,visibility .4s}
 .tour-intro.off{opacity:0;visibility:hidden}
 .tour-intro .wrap{width:100%;display:grid;gap:12px;justify-items:start;padding-bottom:clamp(88px,13vh,128px)}
-.tour-intro h2{color:#fff;font-size:clamp(28px,3.4vw,46px);margin:0}.tour-intro h2 span{color:#FF7B52}
-.tour-intro p{margin:0;max-width:56ch;color:#ececec}
+.tour-intro h2{color:#fff;font-size:clamp(28px,3.4vw,46px);margin:0}.tour-intro h2 span{display:inline;background:var(--o);color:#fff;padding:.02em .2em .08em;border-radius:.14em;-webkit-box-decoration-break:clone;box-decoration-break:clone;line-height:1.3}
+.tour-intro p{margin:0;max-width:56ch;color:#fff}
 .tour-intro a{color:#fff;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
-.tour-k{font:700 13px "DM Sans",sans-serif!important;letter-spacing:.1em;text-transform:uppercase;color:#ffb8a3!important}
+.tour-k{font:700 13px "DM Sans",sans-serif!important;letter-spacing:.1em;text-transform:uppercase;color:#fff!important}
 .tour-spec{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .tour-spec li{font-size:14px;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:6px 14px}
 .tour-spec li:last-child{background:#fff;border-color:#fff;color:var(--ink);font-weight:700}
 .tour-hint{font:700 15px "DM Sans",sans-serif!important;background:var(--o);color:#fff!important;padding:13px 22px;border-radius:999px;animation:tourBob 1.8s ease-in-out infinite}
 @keyframes tourBob{50%{transform:translateY(6px)}}
-.tour-ai{font-size:13px!important;color:#bdbdbd!important}
+.tour-ai{font-size:13px!important;color:var(--g)!important}
 /* the stage fills the whole screen while the page scrolls through the track */
 .tour-track{grid-area:2/1/3/2;height:900vh;scroll-margin-top:-80px}
 .tour-stage{grid-area:1/1/3/2;align-self:start;z-index:0;position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;background:#000}
 .tour-view{position:absolute;inset:0;overflow:hidden}
 .tour-view canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.tour-fade{position:fixed;inset:0;z-index:45;background:#0b0b0b;opacity:0;pointer-events:none;transition:opacity .3s ease}.tour-fade.on{opacity:1;transition:opacity .12s ease-out}
+.tour-fade{position:fixed;inset:0;z-index:45;background:#000;opacity:0;pointer-events:none;transition:opacity .3s ease}.tour-fade.on{opacity:1;transition:opacity .12s ease-out}
 .tour-hi{position:absolute;max-width:none;opacity:0;transition:opacity .14s ease-out;pointer-events:none}
 .tour-hi.on{opacity:1;transition:opacity .2s}.tour-hi.cut{transition:none}
 .tour-stage::before{content:"";position:absolute;z-index:1;inset:0 0 auto 0;height:130px;background:linear-gradient(to bottom,rgba(0,0,0,.5),rgba(0,0,0,0));pointer-events:none}
@@ -136,7 +137,7 @@ body.in-tour header{transform:translateY(-100%)}
 .tour-plan svg{display:block;width:100%;height:auto}
 .tour-plan .pr,.tour-plan .pc{fill:rgba(255,255,255,.05);stroke:rgba(255,255,255,.75);stroke-width:1.2}
 .tour-plan .pr.on{fill:rgba(255,255,255,.24)}
-.tour-plan .pd{stroke:#2a2a2a;stroke-width:3.4}
+.tour-plan .pd{stroke:#212121;stroke-width:3.4}
 .tour-plan .pm{fill:rgba(255,255,255,.6)}
 .tour-plan .pm.on{fill:var(--o);stroke:#fff;stroke-width:1.2}
 .tour-plan .pp{fill:#fff;stroke:var(--o);stroke-width:2.5}
@@ -144,47 +145,47 @@ body.in-tour header{transform:translateY(-100%)}
 .tour-exit:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .tour-dots{position:absolute;z-index:2;left:max(1vw,4px);top:50%;transform:translateY(-50%);list-style:none;margin:0;padding:0;display:grid}
 .tour-dots button{width:44px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center}
-.tour-dots button::before{content:"";width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.7);box-shadow:0 0 0 1px rgba(0,0,0,.45);transition:transform .2s,background .2s}
+.tour-dots button::before{content:"";width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.7);outline:1px solid rgba(0,0,0,.45);transition:transform .2s,background .2s}
 .tour-dots button[aria-current=true]::before{background:var(--o);transform:scale(1.7)}
 .tour-dots button:focus-visible{outline:3px solid #fff;outline-offset:-6px}
 /* the pin marks the problem in the picture */
-.tour-pin{position:absolute;z-index:1;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:3px solid #fff;background:var(--o);box-shadow:0 2px 10px rgba(0,0,0,.5);opacity:0;transition:opacity .3s;pointer-events:none}
+.tour-pin{position:absolute;z-index:1;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:3px solid #fff;background:var(--o);outline:1px solid rgba(0,0,0,.4);opacity:0;transition:opacity .3s;pointer-events:none}
 .tour-pin::after{content:"";position:absolute;inset:-11px;border-radius:50%;border:2px solid #fff;animation:tourPing 1.6s ease-out infinite}
 @keyframes tourPing{from{transform:scale(.6);opacity:.9}to{transform:scale(1.5);opacity:0}}
 .tour-pin.on{opacity:1}
-.tour-card{position:absolute;z-index:3;right:max(3vw,14px);bottom:clamp(16px,4vh,36px);width:min(372px,calc(100% - 28px));max-height:calc(100% - 100px);overflow:auto;overscroll-behavior:contain;background:#fff;color:var(--ink);border-radius:20px;padding:18px 20px;box-shadow:0 18px 50px rgba(0,0,0,.4);opacity:0;transform:translateY(16px);transition:opacity .25s,transform .25s,visibility .25s;visibility:hidden}
+.tour-card{position:absolute;z-index:3;right:max(3vw,14px);bottom:clamp(16px,4vh,36px);width:min(372px,calc(100% - 28px));max-height:calc(100% - 100px);overflow:auto;overscroll-behavior:contain;background:#fff;color:var(--ink);border-radius:20px;padding:18px 20px;opacity:0;transform:translateY(16px);transition:opacity .25s,transform .25s,visibility .25s;visibility:hidden}
 .tour-card.on{opacity:1;transform:none;visibility:visible}
 .ts{display:grid;gap:6px}
 .ts p{margin:0;max-width:none}
 .ts .tc-k{font:700 12px "DM Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--o)}
 .ts>b{font-size:23px;line-height:1.12}
-.ts>span{color:#555;font-size:15px}
+.ts>span{color:var(--n);font-size:15px}
 .ts .tc-d{font-size:15px;color:var(--ink);margin-top:2px}
-.ts .tc-c{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;font-size:14px;color:#555;border-top:1px solid #e6e2dc;padding-top:8px;margin-top:4px}
+.ts .tc-c{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;font-size:14px;color:var(--n);border-top:1px solid var(--l);padding-top:8px;margin-top:4px}
 .ts .tc-c strong{color:var(--ink);font-size:16px}
-.ts .tc-c small{flex-basis:100%;font-size:12.5px;color:#666}
-.ts .tc-v{background:#f6f3ee;border-radius:14px;padding:4px 12px;margin-top:2px}
+.ts .tc-c small{flex-basis:100%;font-size:12.5px;color:var(--n)}
+.ts .tc-v{background:#fff;border:1.5px solid var(--l);border-radius:14px;padding:4px 12px;margin-top:2px}
 .ts .tc-v summary{font:700 14px "DM Sans",sans-serif;color:var(--ink);min-height:44px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;list-style:none}
 .ts .tc-v summary::-webkit-details-marker{display:none}
 .ts .tc-v summary::after{content:"+";font-size:20px;font-weight:500}
 .ts .tc-v[open] summary::after{content:"–"}
 .ts .tc-v summary:focus-visible{outline:3px solid var(--o);outline-offset:2px;border-radius:8px}
 .ts .tc-v h4{margin:2px 0 4px;font:700 13px "DM Sans",sans-serif;color:var(--ink)}
-.ts .tc-v ul{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:3px;font-size:13.5px;line-height:1.35;color:#333}
+.ts .tc-v ul{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:3px;font-size:13.5px;line-height:1.35;color:var(--ink)}
 .ts .tc-v li{padding-left:20px;position:relative}
 .ts .tc-v li::before{position:absolute;left:0;font-weight:700}
-.ts .tc-v .y li::before{content:"✓";color:#1a7f4b}
-.ts .tc-v .n li::before{content:"✕";color:#b3261e}
+.ts .tc-v .y li::before{content:"✓";color:var(--o)}
+.ts .tc-v .n li::before{content:"✕";color:var(--n)}
 .ts .tc-a{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;margin-top:6px}
 .ts .tc-a .btn{min-height:44px}
 .ts .tc-q{color:var(--ink);font-weight:700;font-size:15px;min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:3px}
-.ts .tc-n{font-size:12px;color:#666;line-height:1.35}
+.ts .tc-n{font-size:12px;color:var(--n);line-height:1.35}
 .tour-bar{position:absolute;z-index:3;left:0;bottom:0;height:4px;width:100%;background:var(--o);transform-origin:left;transform:scaleX(0)}
 /* upright screens: picture on top, the sheet of the next problem below, nothing left empty */
 @media(max-aspect-ratio:4/5){
  .tour-view{inset:0 0 auto 0;height:58%}
  .tour-card{overflow:hidden}.tour-card:has(details[open]){overflow:auto}
- .tour-card{left:0;right:0;bottom:0;width:auto;height:auto;min-height:45%;max-height:62%;border-radius:22px 22px 0 0;padding:16px 18px 18px;box-shadow:0 -10px 30px rgba(0,0,0,.35);align-content:start;gap:5px}
+ .tour-card{left:0;right:0;bottom:0;width:auto;height:auto;min-height:45%;max-height:62%;border-radius:22px 22px 0 0;padding:16px 18px 18px;align-content:start;gap:5px}
  .tour-card.ts>b{font-size:21px}.tour-card .tc-d,.tour-card .tc-c small{display:none}
  .tour-card .tc-a{flex-wrap:nowrap;gap:12px}.tour-card .tc-a .btn{padding-inline:16px;font-size:15px;white-space:nowrap}.tour-card .tc-q{font-size:14px}
  .tour-plan{display:none}
@@ -208,7 +209,7 @@ body.in-tour header{transform:translateY(-100%)}
   <div class="tour-cover hero" id="top">
   <div class="wrap">
       <div>
-        <h1 data-t="h1">Un problema in casa?<span>Risolto in 3 minuti</span></h1>
+        <h1 data-t="h1">Un problema in casa?<br><span>Risolto in 3 minuti</span></h1>
         <p class="lead" data-t="lead">Ti diciamo cosa fare adesso, cosa sistemi da solo e chi deve pagare. Poi scriviamo noi il messaggio per il proprietario, il vicino o l'amministratore.</p>
         <div class="facts" data-t="facts"><div><b>0 €</b>sempre, senza account</div><div><b>3 minuti</b>dal problema alla soluzione</div><div><b>1 verdetto</b>chiaro su chi paga</div></div>
         <a class="btn ghost" href="#tourTrack" data-t="tr_go">Oppure entra nella casa e trovalo lì ↓</a>
@@ -222,7 +223,7 @@ body.in-tour header{transform:translateY(-100%)}
   </div>
   <div class="tour-intro" id="tourIntro"><div class="wrap">
     <p class="tour-k" data-t="tr_k">Visita virtuale</p>
-    <h2 id="tour-h" data-t="tr_h">Entra in casa.<span>Trova il tuo problema.</span></h2>
+    <h2 id="tour-h" data-t="tr_h">Entra in casa.<br><span>Trova il tuo problema.</span></h2>
     <ul class="tour-spec" id="tourSpec"></ul>
     <p data-t="tr_p"></p>
     <p class="tour-hint" data-t="tr_hint">Scorri per entrare ↓</p>
@@ -245,6 +246,8 @@ body.in-tour header{transform:translateY(-100%)}
 <style>
 .band{padding:clamp(44px,6vw,92px) 0;border-top:1px solid var(--l)}
 .band h2{font-size:clamp(32px,4vw,46px);margin-bottom:30px}
+/* brand kit: the m, big, bleeding off the edge, almost invisible behind content on white */
+.band.mm{position:relative;overflow:hidden}.band.mm>svg{position:absolute;right:-13vw;top:-18%;width:min(860px,92vw);fill:var(--o);opacity:.05;pointer-events:none}.band.mm.l>svg{right:auto;left:-15vw;top:auto;bottom:-32%}.band.mm>.wrap{position:relative}
 .feat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
 .feat b{display:block;color:var(--o);font-size:21px;line-height:1.2;margin-bottom:8px}
 .feat p{margin:0;font-size:16px}
@@ -259,21 +262,21 @@ body.in-tour header{transform:translateY(-100%)}
 .tier ul{margin:0 0 20px;padding-left:20px}.tier li{margin:7px 0}
 /* Mama's own price calculator, shown as what it is: a separate, optional offer that opens on the official site */
 .calc .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,76px);align-items:center}
-.calc .lbl{color:#6B6B6B}
+.calc .lbl{color:var(--n)}
 .calc h2{margin-bottom:16px}
 .calc-t>p.calc-p{font-size:18px;max-width:30em;margin:0 0 24px}
-.calc .note{color:#6B6B6B;max-width:36em}
-.calc-c{border:2px solid var(--o);border-radius:24px;padding:24px 26px 26px;background:#fff;box-shadow:0 28px 60px -34px rgba(215,62,23,.5);transform:rotate(1.2deg)}
-.calc-s{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#6B6B6B;margin:0 0 10px}
+.calc .note{color:var(--n);max-width:36em}
+.calc-c{border:2px solid var(--o);border-radius:24px;padding:24px 26px 26px;background:#fff;transform:rotate(1.2deg)}
+.calc-s{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--n);margin:0 0 10px}
 .calc-s::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--o)}
 .calc-c ol{list-style:none;margin:0 0 18px;padding:0;counter-reset:k}
 .calc-c li{counter-increment:k;display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--l);font-size:16px;line-height:1.3}
 .calc-c li::before{content:counter(k);flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--o);color:#fff;font-size:13px;font-weight:700}
 .calc-c li b{flex:none;color:var(--ink)}
-.calc-c li span{color:#6B6B6B;font-size:14px}
-.calc-c li.off b{color:#6B6B6B;font-weight:500}.calc-c li.off::before{background:var(--l);color:#6B6B6B}
+.calc-c li span{color:var(--n);font-size:14px}
+.calc-c li.off b{color:var(--n);font-weight:500}.calc-c li.off::before{background:var(--l);color:var(--n)}
 .calc-pr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.calc-pr div{background:#FFF1EC;border-radius:16px;padding:12px 14px;font-size:14px;color:var(--ink)}
+.calc-pr div{background:rgba(215,62,23,.07);border-radius:16px;padding:12px 14px;font-size:14px;color:var(--ink)}
 .calc-pr b{display:block;color:var(--o);font-size:22px;line-height:1.2}
 @media(max-width:860px){.calc .wrap{grid-template-columns:minmax(0,1fr)}.calc-c{transform:none}}
 @media(max-width:420px){.calc-c{padding:20px 18px}.calc-c li{flex-wrap:wrap}.calc-c li span{flex-basis:100%;padding-left:38px;margin-top:-6px}}
@@ -293,7 +296,7 @@ th{color:var(--ink);font-size:15px}
   <div class="calc-c" data-t="k_c"><p class="calc-s">mamainsurance.it</p><ol><li><b>Chi sei</b><span>nome e cognome</span></li><li><b>La tua casa</b></li><li><b>Ultimi dettagli</b></li><li><b>Il tuo piano</b></li><li class="off"><b>Termini</b><span>solo se decidi di comprare</span></li><li class="off"><b>Pagamento</b></li></ol><div class="calc-pr"><div>Casa<b>da 9,90 €</b>al mese</div><div>Contenuto<b>da 4,90 €</b>al mese</div></div></div>
 </div></section>
 
-<section class="band" id="cosa"><div class="wrap">
+<section class="band mm" id="cosa"><svg viewBox="-10 -30 1640 1300" aria-hidden="true"><use href="#mpath"/></svg><div class="wrap">
   <h2 data-t="c_h">Più di una guida<span>quello che nessuno ti dice</span></h2>
   <div class="feat" data-t="c_f">
     <div><b>Chi paga, detto chiaro</b><p>Inquilino, proprietario, condominio o vicino. Ci dici la tua situazione e ti diamo una sola risposta, con il motivo.</p></div>
@@ -312,15 +315,15 @@ th{color:var(--ink);font-size:15px}
   <p class="note" data-t="p_n">Le funzioni in più non si comprano a parte: sono incluse nella polizza. Sono una proposta di questo prototipo.</p>
 </div></section>
 
-<section class="band" id="chipaga"><div class="wrap">
+<section class="band mm l" id="chipaga"><svg viewBox="-10 -30 1640 1300" aria-hidden="true"><use href="#mpath"/></svg><div class="wrap">
   <h2 data-t="w_h">Chi paga cosa<span>la regola generale</span></h2>
-  <table class="stack" data-t="w_t"><thead><tr><th>Intervento</th><th>Esempi</th><th>Di solito paga</th></tr></thead><tbody>
+  <table class="stack" data-t="wp_t"><thead><tr><th>Intervento</th><th>Esempi</th><th>Di solito paga</th></tr></thead><tbody>
     <tr><td data-l="Intervento"><b>Piccola manutenzione</b></td><td data-l="Esempi">Sifone intasato, guarnizione, filtro della lavatrice, muffa da condensa, controllo annuale della caldaia</td><td data-l="Paga">Chi abita la casa, anche in affitto</td></tr>
     <tr><td data-l="Intervento"><b>Riparazioni straordinarie</b></td><td data-l="Esempi">Tubo rotto nel muro, caldaia da sostituire, muffa da muri difettosi</td><td data-l="Paga">Il proprietario</td></tr>
     <tr><td data-l="Intervento"><b>Parti comuni</b></td><td data-l="Esempi">Tetto, facciata, colonne di scarico</td><td data-l="Paga">Il condominio</td></tr>
     <tr><td data-l="Intervento"><b>Danni a un vicino</b></td><td data-l="Esempi">La tua perdita bagna il soffitto di sotto</td><td data-l="Paga">Chi causa il danno, o la sua assicurazione</td></tr>
   </tbody></table>
-  <p class="note" data-t="w_n">Codice civile, articoli 1576 e 1609. Il contratto d'affitto o il regolamento di condominio possono dire altro. Non è una consulenza legale.</p>
+  <p class="note" data-t="wp_n">Codice civile, articoli 1576 e 1609. Il contratto d'affitto o il regolamento di condominio possono dire altro. Non è una consulenza legale.</p>
 </div></section>
 
 <style>
@@ -398,9 +401,9 @@ footer .linkb,footer p a{display:inline-flex;align-items:center;min-height:44px}
 .bd{flex:1;overflow-y:auto;padding:18px 22px 8px;overscroll-behavior:contain}
 .bd.or{background:var(--o);color:#fff}
 .lbl{font-size:14px;font-weight:500;color:var(--n);margin:0 0 8px}
-.rnow{background:#FBEEE9;border-left:4px solid var(--o);border-radius:4px 14px 14px 4px;padding:10px 14px 8px;margin:0 0 14px}
-.bd .rnow p{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#A82E0F;margin:0 0 4px}
-.bd .rnow ol{margin:0;padding-left:20px}.bd .rnow li{margin:4px 0;line-height:1.4}.bd .rnow li::marker{font-weight:700;color:#A82E0F}
+.rnow{background:#fff;border:1.5px solid var(--l);border-left:4px solid var(--o);border-radius:4px 14px 14px 4px;padding:10px 14px 8px;margin:0 0 14px}
+.bd .rnow p{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--o);margin:0 0 4px}
+.bd .rnow ol{margin:0;padding-left:20px}.bd .rnow li{margin:4px 0;line-height:1.4}.bd .rnow li::marker{font-weight:700;color:var(--o)}
 .bd h2{font-size:clamp(24px,6vw,30px);margin-bottom:12px}
 .bd h2.st{font-size:clamp(21px,5.4vw,25px);line-height:1.25;font-weight:700}
 .bd p{margin:0 0 12px}
@@ -464,36 +467,36 @@ const mkILL=lang=>{
  let sd=7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
  const blob=(cx,cy,r,n,j)=>{let d='';for(let i=0;i<n;i++){const a=i/n*6.283,rr=r*(1+(rnd()-.5)*j);d+=(i?'L':'M')+(cx+Math.cos(a)*rr).toFixed(1)+' '+(cy+Math.sin(a)*rr*.8).toFixed(1)}return d+'Z'};
  const V=(b,bg='#F6F6F6')=>'<svg viewBox="0 0 200 140" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect width="200" height="140" fill="'+bg+'"/>'+b+'</svg>';
- const wall='<rect width="200" height="140" fill="#EFEAE3"/>';
- let dots='';for(let i=0;i<170;i++){const a=rnd()*1.6+1.5,d=Math.pow(rnd(),1.6)*70;const x=124+Math.cos(a)*d*1.3,y=30+Math.abs(Math.sin(a))*d*.9+rnd()*6;dots+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(rnd()*2.2+.5).toFixed(1)+'" fill="#262626" opacity="'+(.35+rnd()*.6).toFixed(2)+'"/>'}
- for(let i=0;i<60;i++){const x=126+rnd()*40,y=32+Math.pow(rnd(),1.5)*70;dots+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(rnd()*1.6+.4).toFixed(1)+'" fill="#262626" opacity="'+(.3+rnd()*.5).toFixed(2)+'"/>'}
- const cond=V(wall+'<path d="M0 0H200V20L124 30L0 18Z" fill="#E2DCD3"/><path d="M124 30V140" stroke="#D3CCC1" stroke-width="2"/><path d="M0 18L124 30L200 20" stroke="#D3CCC1" stroke-width="2" fill="none"/>'+dots+'<rect x="8" y="78" width="70" height="62" fill="#C9B79C"/><rect x="8" y="78" width="70" height="5" fill="#B8A588"/>');
- const infi=V(wall+'<path d="M0 0H200V16H0Z" fill="#E2DCD3"/><path d="'+blob(100,52,52,22,.35)+'" fill="#D9BD82" opacity=".55"/><path d="'+blob(100,52,44,20,.3)+'" fill="none" stroke="#A9823F" stroke-width="2.5" opacity=".7"/><path d="'+blob(98,50,34,18,.3)+'" fill="#E9D8AE"/><path d="'+blob(100,50,20,14,.35)+'" fill="#EFE3C4"/><path d="M84 92q2 14 0 22M116 90q2 10 0 16" stroke="#C7A766" stroke-width="3" stroke-linecap="round" opacity=".7"/>');
+ const wall='<rect width="200" height="140" fill="#F6F6F6"/>';
+ let dots='';for(let i=0;i<170;i++){const a=rnd()*1.6+1.5,d=Math.pow(rnd(),1.6)*70;const x=124+Math.cos(a)*d*1.3,y=30+Math.abs(Math.sin(a))*d*.9+rnd()*6;dots+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(rnd()*2.2+.5).toFixed(1)+'" fill="#212121" opacity="'+(.35+rnd()*.6).toFixed(2)+'"/>'}
+ for(let i=0;i<60;i++){const x=126+rnd()*40,y=32+Math.pow(rnd(),1.5)*70;dots+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(rnd()*1.6+.4).toFixed(1)+'" fill="#212121" opacity="'+(.3+rnd()*.5).toFixed(2)+'"/>'}
+ const cond=V(wall+'<path d="M0 0H200V20L124 30L0 18Z" fill="#E6E6E6"/><path d="M124 30V140" stroke="#BFBFBF" stroke-width="2"/><path d="M0 18L124 30L200 20" stroke="#BFBFBF" stroke-width="2" fill="none"/>'+dots+'<rect x="8" y="78" width="70" height="62" fill="#BFBFBF"/><rect x="8" y="78" width="70" height="5" fill="#8A8A8A"/>');
+ const infi=V(wall+'<path d="M0 0H200V16H0Z" fill="#E6E6E6"/><path d="'+blob(100,52,52,22,.35)+'" fill="#D73E17" opacity=".22"/><path d="'+blob(100,52,44,20,.3)+'" fill="none" stroke="#D73E17" stroke-width="2.5" opacity=".55"/><path d="'+blob(98,50,34,18,.3)+'" fill="#fff" opacity=".45"/><path d="'+blob(100,50,20,14,.35)+'" fill="#fff" opacity=".5"/><path d="M84 92q2 14 0 22M116 90q2 10 0 16" stroke="#D73E17" stroke-width="3" stroke-linecap="round" opacity=".45"/>');
  let salt='';for(let i=0;i<14;i++){salt+='<path d="'+blob(20+rnd()*160,92+rnd()*20,6+rnd()*12,12,.6)+'" fill="#fff" opacity="'+(.7+rnd()*.3).toFixed(2)+'"/>'}
- for(let i=0;i<5;i++){const x=30+rnd()*140,y=70+rnd()*30;salt+='<ellipse cx="'+x.toFixed(0)+'" cy="'+y.toFixed(0)+'" rx="9" ry="6" fill="#F7F3EC"/><ellipse cx="'+(x+2).toFixed(0)+'" cy="'+(y+3).toFixed(0)+'" rx="8" ry="3" fill="#D8D0C3" opacity=".7"/>'}
- const sal=V(wall+'<rect y="60" width="200" height="66" fill="#E3DCD1"/>'+salt+'<rect y="122" width="200" height="18" fill="#BFB5A6"/>');
+ for(let i=0;i<5;i++){const x=30+rnd()*140,y=70+rnd()*30;salt+='<ellipse cx="'+x.toFixed(0)+'" cy="'+y.toFixed(0)+'" rx="9" ry="6" fill="#fff"/><ellipse cx="'+(x+2).toFixed(0)+'" cy="'+(y+3).toFixed(0)+'" rx="8" ry="3" fill="#BFBFBF" opacity=".7"/>'}
+ const sal=V(wall+'<rect y="60" width="200" height="66" fill="#E6E6E6"/>'+salt+'<rect y="122" width="200" height="18" fill="#BFBFBF"/>');
  const none=V('<rect x="16" y="14" width="168" height="112" rx="14" fill="none" stroke="#BFBFBF" stroke-width="3" stroke-dasharray="9 8"/><text x="100" y="92" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="64" font-weight="700" fill="#D73E17">?</text>','#fff');
  const K='stroke="#212121" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"',O='#D73E17';
  const arr=d=>'<path d="'+d+'" fill="none" stroke="'+O+'" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>';
- const drop=(x,y,s=1,c='#7FB2D9')=>'<path d="M'+x+' '+y+'q'+(-6*s)+' '+(10*s)+' 0 '+(14*s)+'q'+(6*s)+' '+(-4*s)+' 0 '+(-14*s)+'Z" fill="'+c+'"/>';
- const mac=(x=0)=>'<g transform="translate('+x+' 0)"><rect x="50" y="10" width="100" height="120" rx="8" fill="#fff" '+K+'/><path d="M50 34H150" '+K+'/><rect x="60" y="17" width="30" height="10" rx="2" fill="#E6E6E6"/><circle cx="130" cy="22" r="7" fill="#fff" '+K+'/><circle cx="100" cy="78" r="30" fill="#fff" '+K+'/><circle cx="100" cy="78" r="21" fill="#EDEDED" '+K+'/><rect x="58" y="112" width="26" height="12" rx="2" fill="#fff" '+K+'/></g>';
- const machine=V(mac()+'<path d="M20 131H180" '+K+'/><path d="M82 86q8-6 16 0t16 0" stroke="#7FB2D9" stroke-width="3" fill="none"/>');
+ const drop=(x,y,s=1,c='#BFBFBF')=>'<path d="M'+x+' '+y+'q'+(-6*s)+' '+(10*s)+' 0 '+(14*s)+'q'+(6*s)+' '+(-4*s)+' 0 '+(-14*s)+'Z" fill="'+c+'"/>';
+ const mac=(x=0)=>'<g transform="translate('+x+' 0)"><rect x="50" y="10" width="100" height="120" rx="8" fill="#fff" '+K+'/><path d="M50 34H150" '+K+'/><rect x="60" y="17" width="30" height="10" rx="2" fill="#E6E6E6"/><circle cx="130" cy="22" r="7" fill="#fff" '+K+'/><circle cx="100" cy="78" r="30" fill="#fff" '+K+'/><circle cx="100" cy="78" r="21" fill="#E6E6E6" '+K+'/><rect x="58" y="112" width="26" height="12" rx="2" fill="#fff" '+K+'/></g>';
+ const machine=V(mac()+'<path d="M20 131H180" '+K+'/><path d="M82 86q8-6 16 0t16 0" stroke="#BFBFBF" stroke-width="3" fill="none"/>');
  const plug=V(mac(-24)+'<path d="M126 40C150 40 150 96 148 100" fill="none" '+K+'/><rect x="141" y="100" width="14" height="18" rx="3" fill="'+O+'"/><path d="M145 118v6M151 118v6" '+K+'/><rect x="172" y="88" width="20" height="40" rx="4" fill="#fff" '+K+'/><circle cx="179" cy="108" r="2" fill="#212121"/><circle cx="185" cy="108" r="2" fill="#212121"/>'+arr('M178 70L160 90M160 78V90H172'));
- const basin=V(mac()+'<path d="M20 130H180" '+K+'/><rect x="34" y="124" width="132" height="9" rx="2" fill="#BFBFBF" opacity=".7"/><path d="M48 112H98L93 128H53Z" fill="#FBE1D9" stroke="'+O+'" stroke-width="3" stroke-linejoin="round"/>');
- const hatch=V('<rect x="10" y="-20" width="180" height="150" rx="10" fill="#fff" '+K+'/><circle cx="150" cy="-6" r="56" fill="#EDEDED" '+K+'/><rect x="24" y="62" width="88" height="56" rx="6" fill="#EDEDED" '+K+'/><path d="M24 118L18 132H118L112 118" fill="#fff" '+K+'/><circle cx="68" cy="90" r="17" fill="#fff" stroke="'+O+'" stroke-width="3.5"/><path d="M58 90H78" stroke="'+O+'" stroke-width="3.5" stroke-linecap="round"/>'+arr('M100 70A32 32 0 1 1 96 112')+arr('M96 112L104 112M96 112L98 104'));
- let lint='';for(let i=0;i<6;i++)lint+='<path d="'+blob(78+rnd()*40,56+rnd()*22,4+rnd()*3,8,.7)+'" fill="#9A9A9A"/>';
- const filter=V('<rect x="44" y="46" width="118" height="44" rx="22" fill="#fff" '+K+'/><path d="M70 50V86M86 48V88M102 48V88M118 48V88M134 48V88M150 52V84" stroke="#BFBFBF" stroke-width="2"/><rect x="22" y="38" width="28" height="60" rx="8" fill="'+O+'" '+K+'/><path d="M30 68H42" stroke="#fff" stroke-width="3" stroke-linecap="round"/>'+lint+'<circle cx="132" cy="70" r="10" fill="#D8D8D8" '+K+'/>'+drop(100,98,1,'#BFBFBF')+drop(120,100,.8,'#BFBFBF'));
+ const basin=V(mac()+'<path d="M20 130H180" '+K+'/><rect x="34" y="124" width="132" height="9" rx="2" fill="#BFBFBF" opacity=".7"/><path d="M48 112H98L93 128H53Z" fill="'+O+'" fill-opacity=".15" stroke="'+O+'" stroke-width="3" stroke-linejoin="round"/>');
+ const hatch=V('<rect x="10" y="-20" width="180" height="150" rx="10" fill="#fff" '+K+'/><circle cx="150" cy="-6" r="56" fill="#E6E6E6" '+K+'/><rect x="24" y="62" width="88" height="56" rx="6" fill="#E6E6E6" '+K+'/><path d="M24 118L18 132H118L112 118" fill="#fff" '+K+'/><circle cx="68" cy="90" r="17" fill="#fff" stroke="'+O+'" stroke-width="3.5"/><path d="M58 90H78" stroke="'+O+'" stroke-width="3.5" stroke-linecap="round"/>'+arr('M100 70A32 32 0 1 1 96 112')+arr('M96 112L104 112M96 112L98 104'));
+ let lint='';for(let i=0;i<6;i++)lint+='<path d="'+blob(78+rnd()*40,56+rnd()*22,4+rnd()*3,8,.7)+'" fill="#8A8A8A"/>';
+ const filter=V('<rect x="44" y="46" width="118" height="44" rx="22" fill="#fff" '+K+'/><path d="M70 50V86M86 48V88M102 48V88M118 48V88M134 48V88M150 52V84" stroke="#BFBFBF" stroke-width="2"/><rect x="22" y="38" width="28" height="60" rx="8" fill="'+O+'" '+K+'/><path d="M30 68H42" stroke="#fff" stroke-width="3" stroke-linecap="round"/>'+lint+'<circle cx="132" cy="70" r="10" fill="#E6E6E6" '+K+'/>'+drop(100,98,1,'#BFBFBF')+drop(120,100,.8,'#BFBFBF'));
  const hose=V('<rect x="24" y="16" width="86" height="114" rx="6" fill="#fff" '+K+'/><path d="M24 40H110" '+K+'/><path d="M110 108H138L148 96L158 108H176V34" fill="none" stroke="#212121" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M110 108H138L148 96L158 108H176V34" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/><circle cx="148" cy="100" r="15" fill="none" stroke="'+O+'" stroke-width="3.5"/><path d="M168 34H186" '+K+'/><path d="M16 130H192" '+K+'/>');
  const W=lang==='en'?['Cotton','Synthetics','Drain','Wool','Quick']:['Cotone','Sintetici','Scarico','Lana','Rapidi'];
  const lab=(x,y,t,on)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="13" font-weight="'+(on?700:500)+'" fill="'+(on?O:'#212121')+'">'+t+'</text>';
- const dial=V('<circle cx="100" cy="78" r="38" fill="#fff" '+K+'/><circle cx="100" cy="78" r="28" fill="#EDEDED"/><path d="M100 78L126 56" stroke="'+O+'" stroke-width="5" stroke-linecap="round"/><circle cx="100" cy="78" r="5" fill="'+O+'"/>'+lab(100,30,W[0])+lab(36,82,W[1])+lab(152,38,W[2],1)+lab(168,92,W[3])+lab(100,134,W[4]));
- const boilerBody='<rect x="60" y="8" width="80" height="100" rx="8" fill="#fff" '+K+'/><rect x="72" y="22" width="56" height="18" rx="3" fill="#EDEDED" '+K+'/><circle cx="118" cy="31" r="4" fill="'+O+'"/><path d="M76 108V128M92 108V128M108 108V128M124 108V128" '+K+'/>';
+ const dial=V('<circle cx="100" cy="78" r="38" fill="#fff" '+K+'/><circle cx="100" cy="78" r="28" fill="#E6E6E6"/><path d="M100 78L126 56" stroke="'+O+'" stroke-width="5" stroke-linecap="round"/><circle cx="100" cy="78" r="5" fill="'+O+'"/>'+lab(100,30,W[0])+lab(36,82,W[1])+lab(152,38,W[2],1)+lab(168,92,W[3])+lab(100,134,W[4]));
+ const boilerBody='<rect x="60" y="8" width="80" height="100" rx="8" fill="#fff" '+K+'/><rect x="72" y="22" width="56" height="18" rx="3" fill="#E6E6E6" '+K+'/><circle cx="118" cy="31" r="4" fill="'+O+'"/><path d="M76 108V128M92 108V128M108 108V128M124 108V128" '+K+'/>';
  const boiler=V(boilerBody+'<circle cx="84" cy="70" r="12" fill="#fff" '+K+'/><path d="M84 70L78 76" stroke="'+O+'" stroke-width="3" stroke-linecap="round"/><path d="M30 40q6-10 0-20M170 40q6-10 0-20" stroke="#BFBFBF" stroke-width="3" fill="none" stroke-linecap="round"/>');
  const gauge=V('<circle cx="100" cy="74" r="50" fill="#fff" '+K+'/><path d="M62 96A44 44 0 1 1 138 96" fill="none" stroke="#E6E6E6" stroke-width="10"/><path d="M62 96A44 44 0 0 1 64 52" fill="none" stroke="'+O+'" stroke-width="10"/>'+lab(66,112,'0')+lab(100,40,'2')+lab(134,112,'4')+'<path d="M100 74L72 88" stroke="#212121" stroke-width="4" stroke-linecap="round"/><circle cx="100" cy="74" r="6" fill="#212121"/><text x="100" y="134" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="12" font-weight="500" fill="#8A8A8A">bar</text>');
- const sink=V('<rect x="20" y="58" width="160" height="12" rx="4" fill="#fff" '+K+'/><path d="M50 70H150L140 96H60Z" fill="#fff" '+K+'/><path d="M100 28V40Q100 46 110 46H118" fill="none" stroke="#212121" stroke-width="5" stroke-linecap="round"/><path d="M60 64q40 8 80 0" stroke="#7FB2D9" stroke-width="5" fill="none" opacity=".8"/><path d="M95 96V108Q95 122 110 122Q124 122 124 108V104" fill="none" stroke="#212121" stroke-width="7"/><path d="M95 96V108Q95 122 110 122Q124 122 124 108V104" fill="none" stroke="#fff" stroke-width="3"/><circle cx="112" cy="118" r="7" fill="none" stroke="'+O+'" stroke-width="3"/>');
- const pipe=V(wall+'<path d="M0 60H120Q140 60 140 80V140" fill="none" stroke="#9A9A9A" stroke-width="16"/><path d="M0 60H120Q140 60 140 80V140" fill="none" stroke="#C9C9C9" stroke-width="10"/><circle cx="118" cy="60" r="11" fill="none" stroke="'+O+'" stroke-width="3.5"/>'+drop(116,76)+drop(124,96,.8)+drop(110,112,.7)+'<ellipse cx="116" cy="132" rx="30" ry="5" fill="#7FB2D9" opacity=".5"/>');
- const ceil=V(wall+'<path d="M0 0H200V30H0Z" fill="#E2DCD3"/><path d="'+blob(100,16,40,18,.3)+'" fill="#D9BD82" opacity=".6"/><path d="'+blob(100,16,24,14,.3)+'" fill="#E9D8AE"/>'+drop(100,40)+drop(100,66,.8)+'<path d="M76 104H124L118 134H82Z" fill="#fff" '+K+'/><path d="M80 112H120" stroke="#7FB2D9" stroke-width="4"/>');
- const camera=V('<rect x="42" y="38" width="116" height="78" rx="12" fill="#fff" '+K+'/><path d="M78 38L86 26H114L122 38" fill="#fff" '+K+'/><circle cx="100" cy="77" r="24" fill="#EDEDED" '+K+'/><circle cx="100" cy="77" r="11" fill="'+O+'"/><circle cx="140" cy="52" r="4" fill="#212121"/>');
+ const sink=V('<rect x="20" y="58" width="160" height="12" rx="4" fill="#fff" '+K+'/><path d="M50 70H150L140 96H60Z" fill="#fff" '+K+'/><path d="M100 28V40Q100 46 110 46H118" fill="none" stroke="#212121" stroke-width="5" stroke-linecap="round"/><path d="M60 64q40 8 80 0" stroke="#BFBFBF" stroke-width="5" fill="none" opacity=".8"/><path d="M95 96V108Q95 122 110 122Q124 122 124 108V104" fill="none" stroke="#212121" stroke-width="7"/><path d="M95 96V108Q95 122 110 122Q124 122 124 108V104" fill="none" stroke="#fff" stroke-width="3"/><circle cx="112" cy="118" r="7" fill="none" stroke="'+O+'" stroke-width="3"/>');
+ const pipe=V(wall+'<path d="M0 60H120Q140 60 140 80V140" fill="none" stroke="#8A8A8A" stroke-width="16"/><path d="M0 60H120Q140 60 140 80V140" fill="none" stroke="#BFBFBF" stroke-width="10"/><circle cx="118" cy="60" r="11" fill="none" stroke="'+O+'" stroke-width="3.5"/>'+drop(116,76)+drop(124,96,.8)+drop(110,112,.7)+'<ellipse cx="116" cy="132" rx="30" ry="5" fill="#BFBFBF" opacity=".5"/>');
+ const ceil=V(wall+'<path d="M0 0H200V30H0Z" fill="#E6E6E6"/><path d="'+blob(100,16,40,18,.3)+'" fill="#D73E17" opacity=".28"/><path d="'+blob(100,16,24,14,.3)+'" fill="#fff" opacity=".5"/>'+drop(100,40)+drop(100,66,.8)+'<path d="M76 104H124L118 134H82Z" fill="#fff" '+K+'/><path d="M80 112H120" stroke="#BFBFBF" stroke-width="4"/>');
+ const camera=V('<rect x="42" y="38" width="116" height="78" rx="12" fill="#fff" '+K+'/><path d="M78 38L86 26H114L122 38" fill="#fff" '+K+'/><circle cx="100" cy="77" r="24" fill="#E6E6E6" '+K+'/><circle cx="100" cy="77" r="11" fill="'+O+'"/><circle cx="140" cy="52" r="4" fill="#212121"/>');
  const check=V('<circle cx="100" cy="70" r="48" fill="'+O+'"/><path d="M78 70L94 86L124 56" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>','#fff');
  return {cond,infi,sal,none,machine,plug,basin,hatch,filter,hose,dial,boiler,gauge,sink,pipe,ceil,camera,check};
 };
@@ -662,8 +665,8 @@ en:[
 const TAG='utm_source=mama_tools&utm_medium=aiuto_casa&utm_campaign=albert_bdd',Q=l=>'https://www.mamainsurance.it/'+(l==='en'?'en':'it')+'/quote?'+TAG,PRIV_MAIL='';
 const HOME=SERVED_HOST();function SERVED_HOST(){return /^https?:$/.test(location.protocol)&&!/^(localhost|127\.|\[::1\])/.test(location.host)?location.origin+'/':'https://mama-insurance.pages.dev/'}
 const T={it:{
- skip:'Vai al contenuto',n1:'Cosa ottieni',n2:'Gratis e con la polizza',n3:'Chi paga cosa',n4:'Calcola il tuo prezzo',cta:'Calcola il tuo prezzo in 1 minuto',
- h1:'Un problema in casa?<span>Risolto in 3 minuti</span>',lead:'Ti diciamo cosa fare adesso, cosa sistemi da solo e chi deve pagare. Poi scriviamo noi il messaggio per il proprietario, il vicino o l\'amministratore.',
+ sk_c:'Vai al contenuto',n1:'Cosa ottieni',n2:'Gratis e con la polizza',n3:'Chi paga cosa',n4:'Calcola il tuo prezzo',cta:'Calcola il tuo prezzo in 1 minuto',
+ h1:'Un problema in casa?<br><span>Risolto in 3 minuti</span>',lead:'Ti diciamo cosa fare adesso, cosa sistemi da solo e chi deve pagare. Poi scriviamo noi il messaggio per il proprietario, il vicino o l\'amministratore.',
  facts:'<div><b>0 €</b>sempre, senza account</div><div><b>3 minuti</b>dal problema alla soluzione</div><div><b>1 verdetto</b>chiaro su chi paga</div>',
  eh:'Cosa succede in casa?',sb:'<b>Quanto è al sicuro la tua casa?</b><small>Cinque domande, un punteggio e le tre cose da fare prima dell\'inverno</small>',
  c_h:'Più di una guida<span>quello che nessuno ti dice</span>',
@@ -673,8 +676,8 @@ const T={it:{
  p_t:'<div class="tier"><h3>Gratis, per tutti</h3><p class="tp"><b>0 €</b> senza account e senza comprare niente</p><ul><li>Guida ai problemi di casa, passo per passo</li><li>Chi paga, con il messaggio già scritto</li><li>Rapporto con foto, data e ora</li><li>Punteggio della casa</li><li>Promemoria prima dell\'inverno, se ci dai il consenso</li></ul></div><div class="tier on"><h3>Con una polizza Mama</h3><p class="tp">Polizza a pagamento, Casa <b>da 9,90 €</b> al mese</p><p>Tutto quello gratis, più:</p><ul><li>Calendario di casa personale, con promemoria tutto l\'anno</li><li>Il rapporto diventa la denuncia di sinistro in un tocco</li><li>Il tecnico lo mandiamo noi: idraulico, elettricista, fabbro</li><li>La copertura dei danni, la prossima volta</li></ul><a class="btn ghost" data-cta="piano" href="https://www.mamainsurance.it/it/quote?utm_source=mama_tools&amp;utm_medium=aiuto_casa&amp;utm_campaign=albert_bdd&amp;utm_content=home_piano_noscript">Calcola il tuo prezzo in 1 minuto</a></div>',
  p_n:'Le funzioni in più non si comprano a parte: sono incluse nella polizza. Sono una proposta di questo prototipo.',
  w_h:'Chi paga cosa<span>la regola generale</span>',
- w_t:'<thead><tr><th>Intervento</th><th>Esempi</th><th>Di solito paga</th></tr></thead><tbody><tr><td data-l="Intervento"><b>Piccola manutenzione</b></td><td data-l="Esempi">Sifone intasato, guarnizione, filtro della lavatrice, muffa da condensa, controllo annuale della caldaia</td><td data-l="Paga">Chi abita la casa, anche in affitto</td></tr><tr><td data-l="Intervento"><b>Riparazioni straordinarie</b></td><td data-l="Esempi">Tubo rotto nel muro, caldaia da sostituire, muffa da muri difettosi</td><td data-l="Paga">Il proprietario</td></tr><tr><td data-l="Intervento"><b>Parti comuni</b></td><td data-l="Esempi">Tetto, facciata, colonne di scarico</td><td data-l="Paga">Il condominio</td></tr><tr><td data-l="Intervento"><b>Danni a un vicino</b></td><td data-l="Esempi">La tua perdita bagna il soffitto di sotto</td><td data-l="Paga">Chi causa il danno, o la sua assicurazione</td></tr></tbody>',
- w_n:'Codice civile, articoli 1576 e 1609. Il contratto d\'affitto o il regolamento di condominio possono dire altro. Non è una consulenza legale.',
+ wp_t:'<thead><tr><th>Intervento</th><th>Esempi</th><th>Di solito paga</th></tr></thead><tbody><tr><td data-l="Intervento"><b>Piccola manutenzione</b></td><td data-l="Esempi">Sifone intasato, guarnizione, filtro della lavatrice, muffa da condensa, controllo annuale della caldaia</td><td data-l="Paga">Chi abita la casa, anche in affitto</td></tr><tr><td data-l="Intervento"><b>Riparazioni straordinarie</b></td><td data-l="Esempi">Tubo rotto nel muro, caldaia da sostituire, muffa da muri difettosi</td><td data-l="Paga">Il proprietario</td></tr><tr><td data-l="Intervento"><b>Parti comuni</b></td><td data-l="Esempi">Tetto, facciata, colonne di scarico</td><td data-l="Paga">Il condominio</td></tr><tr><td data-l="Intervento"><b>Danni a un vicino</b></td><td data-l="Esempi">La tua perdita bagna il soffitto di sotto</td><td data-l="Paga">Chi causa il danno, o la sua assicurazione</td></tr></tbody>',
+ wp_n:'Codice civile, articoli 1576 e 1609. Il contratto d\'affitto o il regolamento di condominio possono dire altro. Non è una consulenza legale.',
  g_h:'Perché è gratis?<span>Te lo diciamo chiaro</span>',g_p:'Mama vende assicurazioni per la casa. Questo strumento lo paghiamo noi, come altri pagano la pubblicità: è il nostro modo di farci conoscere. Se ti è utile, forse un giorno ci chiederai un preventivo. Tutto qui: non vendiamo i tuoi dati, non prendiamo commissioni dai tecnici e resta gratis anche se non compri niente. Una cosa onesta: nessuna polizza copre un danno già successo.',md:'Un problema in casa? Muffa, perdita d\'acqua, caldaia in blocco, lavandino intasato: ti diciamo cosa fare adesso, cosa sistemi da solo e chi deve pagare. Gratis, in 3 minuti, senza account.',
  f_p:'Mama Aiuto Casa è un prototipo realizzato per il caso BDD4 con Mama Insurance. Le indicazioni sono generali: per gas, elettricità e lavori strutturali chiama sempre un professionista. Emergenze: 112.',f_priv:'Informativa privacy',f_fun:'Dati del funnel',dash:{n:{arrive:'Arrivi',problem:'Problema scelto',safe:'Sicurezza superata',diag:'Diagnosi fatta',activated:'Attivati',end:'Riepilogo visto',quote_click:'Clic sul preventivo',who_pays:'Situazione indicata',verdict:'Verdetto visto',message:'Messaggio pronto',solved:'Risolto: nessuno paga',emergency:'Emergenza mostrata',diy_ok:'Risolto da solo',cause_found:'Causa trovata',pro:'Serve un professionista',msg_copied:'Messaggio copiato',msg_sent:'Messaggio inviato',photos:'Foto aggiunte',report_copied:'Rapporto copiato',score_start:'Punteggio iniziato',score_done:'Punteggio completato',share_score:'Punteggio condiviso',share_tool:'Guida condivisa',share_arrival:'Arrivi da condivisione',ad_arrival:'Arrivi da annuncio',tour_problem:'Problema dalla visita',tour_quote:'Preventivo dalla visita',consent_reminder:'Promemoria richiesti',consent_marketing:'Sì alle offerte',consent_confirmed:'Promemoria confermati',unsubscribed:'Cancellazioni',video:'Video aperti',map:'Mappa aperta',privacy_open:'Informativa aperta'},srv:d=>d?'Tutti i visitatori, contati sul server dal '+d+'. Ogni passaggio conta una volta per visita. Nessun cookie.':'Server collegato: ancora nessun dato.',dev:'Server non raggiungibile: questi sono i conteggi di questo solo dispositivo.',week:'Ultimi 7 giorni',all:'Dall\'inizio',ofA:'degli arrivi',ofB:'degli attivati',asked:'richiesti',shares:'Condivisioni',h1:'Percorso',h2:'Altri passaggi',h3:'Problemi scelti'},f_def:'Attivato: ha visto chi paga e, quando c\'è qualcuno a cui scrivere, il messaggio pronto. Chi risolve da solo conta: la risposta è «nessuno paga».',f_pn:'I link al preventivo portano utm_source=mama_tools, utm_medium=aiuto_casa e un utm_content diverso per ogni pulsante.',
  tap:'Tocca per andare avanti',close:'Chiudi',searched:'Hai cercato',safety:'Sicurezza',now_t:'Da fare subito',s_t:'Poi una domanda veloce',s_q:'Succede una di queste cose?',yes1:'Sì, almeno una',no1:'No, nessuna',
@@ -695,11 +698,11 @@ const T={it:{
  sc_l:(i)=>'Controllo casa · '+i+' di 5',sc_y:'Il tuo punteggio',lab:p=>p>=80?'Ottimo':p>=50?'Da sistemare':'A rischio',pri:'Le cose da fare<span>in ordine di urgenza</span>',okh:'Casa in ordine<span>continua così</span>',calbtn:'Il tuo calendario',
  cal_h:'Il tuo calendario di casa',cal:[['Ottobre','Controllo della caldaia'],['Novembre','Sfiata i termosifoni'],['Ogni mese','Prova il salvavita'],['Primavera','Controlla il silicone di doccia e lavandini']],cal_n:'Con una polizza Mama il calendario diventa personale, con i promemoria tutto l\'anno.',
  gap_h:'Il punto più scoperto',gap_p:'Se una perdita bagna il vicino, o un incendio rovina le tue cose, oggi paghi tu. Una polizza Casa con Responsabilità Civile parte da 9,90 € al mese.',share:'Condividi il punteggio',share_t:p=>'La mia casa ha fatto '+p+'/100 al controllo di Mama. Prova anche tu, è gratis.',shared:'Copiato: incollalo in chat a chi vuoi.',sh_tool:'Conosci qualcuno con lo stesso problema? Mandagli questa guida',sh_txt:n=>n+'? Questa guida gratuita di Mama dice cosa fare e chi paga.',
- tr_go:'Oppure entra nella casa e trovalo lì ↓',tr_h:'Entra in casa.<span>Trova il tuo problema.</span>',tr_skip:'Salta la visita',tr_hint:'Scorri per entrare ↓',tr_k:'Visita virtuale',tr_spec:['Bilocale','66 m²','4 stanze','6 guasti da scoprire'],tr_p:'Ti facciamo fare il giro come in agenzia. Solo che qui ti mostriamo anche quello che di solito non si vede: sei guasti tipici, cosa fare, chi paga e come essere coperto.',tr_ai:'Immagini illustrative create con l\'AI, non foto di sinistri reali.',tr_room:'Stanza {a} di {b}',tr_prob:'Guasto {a} di {b}',tr_cost:'Se serve un professionista:',tr_cov:'Come essere coperto',tr_exit:'Esci dalla visita ✕',tr_cta:'Risolvilo ora, gratis',tr_q:'Calcola il tuo prezzo',tr_disc:'Indicazioni generali, non una consulenza: coperture e limiti dipendono dalle condizioni di polizza.',tr_rooms:['Soggiorno','Cucina','Bagno','Camera da letto'],
+ tr_go:'Oppure entra nella casa e trovalo lì ↓',tr_h:'Entra in casa.<br><span>Trova il tuo problema.</span>',tr_skip:'Salta la visita',tr_hint:'Scorri per entrare ↓',tr_k:'Visita virtuale',tr_spec:['Bilocale','66 m²','4 stanze','6 guasti da scoprire'],tr_p:'Ti facciamo fare il giro come in agenzia. Solo che qui ti mostriamo anche quello che di solito non si vede: sei guasti tipici, cosa fare, chi paga e come essere coperto.',tr_ai:'Immagini illustrative create con l\'AI, non foto di sinistri reali.',tr_room:'Stanza {a} di {b}',tr_prob:'Guasto {a} di {b}',tr_cost:'Se serve un professionista:',tr_cov:'Come essere coperto',tr_exit:'Esci dalla visita ✕',tr_cta:'Risolvilo ora, gratis',tr_q:'Calcola il tuo prezzo',tr_disc:'Indicazioni generali, non una consulenza: coperture e limiti dipendono dalle condizioni di polizza.',tr_rooms:['Soggiorno','Cucina','Bagno','Camera da letto'],
  priv:'<h2>Informativa privacy</h2><p class="note" style="margin:0 0 10px">Versione del 10 dicembre 2026. Bozza per il prototipo: va approvata da un legale prima di un lancio pubblico.</p><h3>Chi tratta i dati</h3><p>Questo è un prototipo fatto da un gruppo di studenti di Albert School per il caso BDD4 con Mama Insurance. Oggi lo gestisce il gruppo di studenti, non Mama. Al lancio il titolare sarà Tomorrow Labs S.r.l., la società del marchio Mama Insurance.</p><h3>Per usare lo strumento</h3><p>Non ti chiediamo niente: niente account, niente nome. Le foto delle prove, le note e i messaggi restano sul tuo dispositivo e non li riceviamo.</p><h3>Cosa resta sul tuo dispositivo</h3><p>La lingua scelta, il conteggio dei passaggi fatti da questo dispositivo e il fatto che hai chiesto il promemoria. Niente cookie.</p><h3>Statistiche</h3><p>A ogni passaggio (arrivo, problema scelto, risposta su chi paga, clic sul preventivo) aggiungiamo uno a un totale del giorno sul nostro server. Non salviamo indirizzo IP, identificativi o cookie: vediamo totali, non persone.</p><h3>Se chiedi il promemoria</h3><p>Salviamo la tua email, la lingua, la data e il testo esatto di ogni casella che hai spuntato. Ti mandiamo un’email di conferma: senza il tuo clic non entri nella lista e l’indirizzo viene cancellato dopo 30 giorni. Il promemoria e le offerte di Mama sono due scelte separate: puoi dire sì alla prima e no alla seconda. Base: il tuo consenso.</p><h3>Chi altro vede i dati</h3><p>Cloudflare ospita il sito e la banca dati e, come per ogni sito, vede il tuo indirizzo IP per mostrarti la pagina. Le email partono tramite Brevo. I caratteri arrivano da Google Fonts: il tuo browser li chiede a Google. Video, mappe, WhatsApp e mamainsurance.it si aprono solo se li tocchi, e lì valgono le loro informative. Non vendiamo dati a nessuno.</p><h3>Per quanto tempo</h3><p>Email confermata: fino a quando ti cancelli. Email non confermata: 30 giorni. Totali statistici: senza scadenza, perché non riguardano nessuna persona.</p><h3>I tuoi diritti</h3><p>Puoi vedere, correggere o cancellare i tuoi dati, ritirare il consenso e fare reclamo al Garante per la protezione dei dati personali. Per cancellare tutto subito usa il link «cancella la mia email» in fondo a ogni nostra email.</p>'+(PRIV_MAIL?'<p>Per ogni altra richiesta scrivi a '+PRIV_MAIL+'.</p>':'')+'<h3>Il preventivo</h3><p>Quando vai su mamainsurance.it vale l’informativa del sito di Mama.</p><button class="btn" data-a="pvclose" style="margin-top:14px;width:100%">Ho capito</button>'
 },en:{
- skip:'Skip to content',n1:'What you get',n2:'Free and with a policy',n3:'Who pays for what',n4:'Get your price',cta:'Get your price in 1 minute',
- h1:'A problem at home?<span>Sorted in 3 minutes</span>',lead:'We tell you what to do now, what you can fix yourself and who should pay. Then we write the message to your landlord, neighbour or building manager.',
+ sk_c:'Skip to content',n1:'What you get',n2:'Free and with a policy',n3:'Who pays for what',n4:'Get your price',cta:'Get your price in 1 minute',
+ h1:'A problem at home?<br><span>Sorted in 3 minutes</span>',lead:'We tell you what to do now, what you can fix yourself and who should pay. Then we write the message to your landlord, neighbour or building manager.',
  facts:'<div><b>€0</b>always, no account</div><div><b>3 minutes</b>from problem to fix</div><div><b>1 verdict</b>on who pays</div>',
  eh:'What\'s going on at home?',sb:'<b>How safe is your home?</b><small>Five questions, a score and the three things to do before winter</small>',
  c_h:'More than a guide<span>what nobody tells you</span>',
@@ -709,8 +712,8 @@ const T={it:{
  p_t:'<div class="tier"><h3>Free, for everyone</h3><p class="tp"><b>€0</b> no account and nothing to buy</p><ul><li>Step by step guide to home problems</li><li>Who pays, with the message written for you</li><li>Report with photos, date and time</li><li>Home score</li><li>A reminder before winter, if you agree</li></ul></div><div class="tier on"><h3>With a Mama policy</h3><p class="tp">Paid policy, Home <b>from €9.90</b> a month</p><p>Everything free, plus:</p><ul><li>Your own home calendar, with reminders all year</li><li>Your report becomes a claim in one tap</li><li>We send the technician: plumber, electrician, locksmith</li><li>Cover for the damage, next time</li></ul><a class="btn ghost" data-cta="piano" href="https://www.mamainsurance.it/it/quote?utm_source=mama_tools&amp;utm_medium=aiuto_casa&amp;utm_campaign=albert_bdd&amp;utm_content=home_piano_noscript">Get your price in 1 minute</a></div>',
  p_n:'The extras can\'t be bought separately: they come with the policy. They are a proposal of this prototype.',
  w_h:'Who pays for what<span>the general rule in Italy</span>',
- w_t:'<thead><tr><th>Job</th><th>Examples</th><th>Usually paid by</th></tr></thead><tbody><tr><td data-l="Job"><b>Minor upkeep</b></td><td data-l="Examples">Blocked trap, a washer, the washing machine filter, condensation mould, the yearly boiler check</td><td data-l="Pays">Whoever lives there, renters too</td></tr><tr><td data-l="Job"><b>Major repairs</b></td><td data-l="Examples">A broken pipe in the wall, replacing the boiler, mould from faulty walls</td><td data-l="Pays">The landlord</td></tr><tr><td data-l="Job"><b>Shared parts</b></td><td data-l="Examples">Roof, facade, drain stacks</td><td data-l="Pays">The building (condominio)</td></tr><tr><td data-l="Job"><b>Damage to a neighbour</b></td><td data-l="Examples">Your leak wets the ceiling below</td><td data-l="Pays">Whoever caused it, or their insurance</td></tr></tbody>',
- w_n:'Italian Civil Code, articles 1576 and 1609. Your lease or the building rules may say otherwise. This is not legal advice.',
+ wp_t:'<thead><tr><th>Job</th><th>Examples</th><th>Usually paid by</th></tr></thead><tbody><tr><td data-l="Job"><b>Minor upkeep</b></td><td data-l="Examples">Blocked trap, a washer, the washing machine filter, condensation mould, the yearly boiler check</td><td data-l="Pays">Whoever lives there, renters too</td></tr><tr><td data-l="Job"><b>Major repairs</b></td><td data-l="Examples">A broken pipe in the wall, replacing the boiler, mould from faulty walls</td><td data-l="Pays">The landlord</td></tr><tr><td data-l="Job"><b>Shared parts</b></td><td data-l="Examples">Roof, facade, drain stacks</td><td data-l="Pays">The building (condominio)</td></tr><tr><td data-l="Job"><b>Damage to a neighbour</b></td><td data-l="Examples">Your leak wets the ceiling below</td><td data-l="Pays">Whoever caused it, or their insurance</td></tr></tbody>',
+ wp_n:'Italian Civil Code, articles 1576 and 1609. Your lease or the building rules may say otherwise. This is not legal advice.',
  g_h:'Why is it free?<span>We\'ll tell you straight</span>',g_p:'Mama sells home insurance. We pay for this tool the way others pay for adverts: it is how we get known. If it helps you, you may ask us for a quote one day. That is all: we don\'t sell your data, we take no commission from repairers, and it stays free even if you never buy anything. One honest thing: no policy covers damage that already happened.',md:'A problem at home? Mould, a water leak, a locked-out boiler, a blocked sink: we tell you what to do now, what you can fix yourself and who has to pay. Free, in 3 minutes, no account.',
  f_p:'Mama Aiuto Casa is a prototype made for the BDD4 case with Mama Insurance. Advice is general: for gas, electrics and structural work always call a professional. Emergencies: 112.',f_priv:'Privacy notice',f_fun:'Funnel data',dash:{n:{arrive:'Arrivals',problem:'Problem chosen',safe:'Safety check passed',diag:'Diagnosis done',activated:'Activated',end:'Summary seen',quote_click:'Quote clicks',who_pays:'Situation given',verdict:'Verdict seen',message:'Message ready',solved:'Solved: nobody pays',emergency:'Emergency shown',diy_ok:'Fixed it alone',cause_found:'Cause found',pro:'Needs a professional',msg_copied:'Message copied',msg_sent:'Message sent',photos:'Photos added',report_copied:'Report copied',score_start:'Score started',score_done:'Score completed',share_score:'Score shared',share_tool:'Guide shared',share_arrival:'Arrivals from a share',ad_arrival:'Arrivals from an ad',tour_problem:'Problem from the tour',tour_quote:'Quote from the tour',consent_reminder:'Reminders asked',consent_marketing:'Yes to offers',consent_confirmed:'Reminders confirmed',unsubscribed:'Unsubscribed',video:'Videos opened',map:'Map opened',privacy_open:'Privacy notice opened'},srv:d=>d?'All visitors, counted on the server since '+d+'. Each step counts once per visit. No cookies.':'Server connected: no data yet.',dev:'Server not reachable: these are the counts of this device only.',week:'Last 7 days',all:'Since the start',ofA:'of arrivals',ofB:'of activated',asked:'asked',shares:'Shares',h1:'Path',h2:'Other steps',h3:'Problems chosen'},f_def:'Activated: saw who pays and, when there is someone to write to, the ready message. Fixing it alone counts: the answer is “nobody pays”.',f_pn:'Quote links carry utm_source=mama_tools, utm_medium=aiuto_casa and a different utm_content for each button.',
  tap:'Tap to continue',close:'Close',searched:'You searched',safety:'Safety',now_t:'Do this now',s_t:'Then a quick question',s_q:'Is any of this happening?',yes1:'Yes, at least one',no1:'No, none',
@@ -731,7 +734,7 @@ const T={it:{
  sc_l:(i)=>'Home check · '+i+' of 5',sc_y:'Your score',lab:p=>p>=80?'Great':p>=50?'Needs work':'At risk',pri:'What to do<span>most urgent first</span>',okh:'Home in order<span>keep it up</span>',calbtn:'Your calendar',
  cal_h:'Your home calendar',cal:[['October','Boiler check'],['November','Bleed the radiators'],['Every month','Test the circuit breaker'],['Spring','Check the sealant around shower and sinks']],cal_n:'With a Mama policy the calendar becomes personal, with reminders all year.',
  gap_h:'Your biggest gap',gap_p:'If a leak wets your neighbour, or a fire ruins your things, today you pay. A Home policy with Liability cover starts at €9.90 a month.',share:'Share your score',share_t:p=>'My home scored '+p+'/100 on Mama\'s check. Try it too, it\'s free.',shared:'Copied: paste it in a chat.',sh_tool:'Know someone with the same problem? Send them this guide',sh_txt:n=>n+'? This free guide from Mama says what to do and who pays.',
- tr_go:'Or step into the home and find it there ↓',tr_h:'Step inside.<span>Find your problem.</span>',tr_skip:'Skip the tour',tr_hint:'Scroll to step inside ↓',tr_k:'Virtual tour',tr_spec:['One-bed flat','66 m²','4 rooms','6 faults to find'],tr_p:'We show you round like an estate agent would. Except here you also see what usually stays hidden: six typical faults, what to do, who pays and how to be covered.',tr_ai:'Illustrative images made with AI, not photos of real claims.',tr_room:'Room {a} of {b}',tr_prob:'Fault {a} of {b}',tr_cost:'If you need a professional:',tr_cov:'How to be covered',tr_exit:'Exit the tour ✕',tr_cta:'Fix it now, free',tr_q:'Get your price',tr_disc:'General guidance, not advice: cover and limits depend on the policy terms.',tr_rooms:['Living room','Kitchen','Bathroom','Bedroom'],
+ tr_go:'Or step into the home and find it there ↓',tr_h:'Step inside.<br><span>Find your problem.</span>',tr_skip:'Skip the tour',tr_hint:'Scroll to step inside ↓',tr_k:'Virtual tour',tr_spec:['One-bed flat','66 m²','4 rooms','6 faults to find'],tr_p:'We show you round like an estate agent would. Except here you also see what usually stays hidden: six typical faults, what to do, who pays and how to be covered.',tr_ai:'Illustrative images made with AI, not photos of real claims.',tr_room:'Room {a} of {b}',tr_prob:'Fault {a} of {b}',tr_cost:'If you need a professional:',tr_cov:'How to be covered',tr_exit:'Exit the tour ✕',tr_cta:'Fix it now, free',tr_q:'Get your price',tr_disc:'General guidance, not advice: cover and limits depend on the policy terms.',tr_rooms:['Living room','Kitchen','Bathroom','Bedroom'],
  priv:'<h2>Privacy notice</h2><p class="note" style="margin:0 0 10px">Version of 10 December 2026. Draft for the prototype: a lawyer must approve it before any public launch.</p><h3>Who handles the data</h3><p>This is a prototype made by a team of Albert School students for the BDD4 case with Mama Insurance. Today the student team runs it, not Mama. At launch the controller will be Tomorrow Labs S.r.l., the company behind the Mama Insurance brand.</p><h3>To use the tool</h3><p>We ask for nothing: no account, no name. Evidence photos, notes and messages stay on your device and never reach us.</p><h3>What stays on your device</h3><p>Your language, the count of steps done on this device and the fact that you asked for the reminder. No cookies.</p><h3>Statistics</h3><p>At each step (arrival, problem chosen, the answer on who pays, quote click) we add one to a daily total on our server. We store no IP address, identifier or cookie: we see totals, not people.</p><h3>If you ask for the reminder</h3><p>We store your email, your language, the date and the exact wording of each box you ticked. We send a confirmation email: without your click you are not added to the list and the address is deleted after 30 days. The reminder and Mama’s offers are two separate choices: you can say yes to the first and no to the second. Basis: your consent.</p><h3>Who else sees the data</h3><p>Cloudflare hosts the site and the database and, as with any website, sees your IP address to show you the page. Emails are sent through Brevo. Fonts come from Google Fonts: your browser asks Google for them. Videos, maps, WhatsApp and mamainsurance.it open only if you tap them, and their own notices apply there. We sell data to no one.</p><h3>For how long</h3><p>Confirmed email: until you unsubscribe. Unconfirmed email: 30 days. Statistical totals: no end date, since they are about no one in particular.</p><h3>Your rights</h3><p>You can see, correct or delete your data, withdraw consent and complain to the Italian data protection authority (Garante per la protezione dei dati personali). To delete everything at once, use the “delete my email” link at the bottom of any email from us.</p>'+(PRIV_MAIL?'<p>For anything else write to '+PRIV_MAIL+'.</p>':'')+'<h3>The quote</h3><p>Once you are on mamainsurance.it, Mama’s own notice applies.</p><button class="btn" data-a="pvclose" style="margin-top:14px;width:100%">Got it</button>'
 }};
 let L='it';try{L=localStorage.getItem('mamaLang')||'it'}catch(e){}

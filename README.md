@@ -2,21 +2,9 @@
 
 Outil gratuit (IT/EN) pour Mama Insurance : la personne qui a un problème à la maison le résout grâce à des cartes plein écran façon « stories » : sécurité, diagnostic, réparation soi-même ou appel à un pro, qui paie, message prêt à envoyer, preuves, puis la proposition de polizza.
 
-## Nouveau : reconnaissance par photo
-
-Sur l'accueil, **« Fotografa il problema »** ouvre l'appareil photo (ou la galerie). La photo est :
-
-1. réduite dans le navigateur (JPEG ≤ 1280 px, ~100 à 300 Ko) ;
-2. envoyée à `POST /api/identify`, une Cloudflare Pages Function qui la fait analyser par le modèle de vision Mistral Small 3.1 hébergé par Cloudflare (Workers AI, `@cf/mistralai/mistral-small-3.1-24b-instruct`, sans clé ni compte tiers) ; en secours seulement, si Workers AI est saturé ou en panne, par l'API de Mistral (`mistral-medium-latest` puis `mistral-small-latest`) ;
-3. classée dans l'un des 6 problèmes connus (`muffa`, `lavatrice`, `caldaia`, `lavandino`, `perdita`, `soffitto`) ou `altro`, avec l'option de diagnostic la plus probable, un niveau de confiance et un drapeau « danger visible ».
-
-Ensuite l'outil fonctionne **exactement comme avant** : la personne confirme (ou choisit elle-même dans la liste), passe la question de sécurité, et à l'étape diagnostic l'option reconnue est mise en avant (« Dalla tua foto »). La photo est ajoutée automatiquement aux preuves, avec sa date et son heure.
-
-Si la photo n'est pas reconnue, si la confiance est faible ou si le réseau échoue, la liste des 6 problèmes s'affiche : on ne bloque jamais la personne.
-
 ## Visite de la maison au scroll
 
-L'accueil et la visite forment un seul bloc : le premier écran (titre, bouton photo, six problèmes) est posé sur la première image de l'appartement, déjà épinglée derrière lui. Quand on scrolle, ce premier écran s'en va comme une page normale et la visite « Entra in casa » commence sur la même image ; elle fait avancer le visiteur dans un appartement à mesure qu'il scrolle : séjour, cuisine, salle de bain, chambre. La caméra s'arrête devant chacun des six problèmes ; une fiche ouvre alors le parcours habituel. La photo et la liste restent en haut de page : la visite est un chemin de plus, pas un passage obligé.
+L'accueil et la visite forment un seul bloc : le premier écran (titre, six problèmes) est posé sur la première image de l'appartement, déjà épinglée derrière lui. Quand on scrolle, ce premier écran s'en va comme une page normale et la visite « Entra in casa » commence sur la même image ; elle fait avancer le visiteur dans un appartement à mesure qu'il scrolle : séjour, cuisine, salle de bain, chambre. La caméra s'arrête devant chacun des six problèmes ; une fiche ouvre alors le parcours habituel. La photo et la liste restent en haut de page : la visite est un chemin de plus, pas un passage obligé.
 
 - À chaque arrêt, une fiche façon agence : le problème, ce qu'on peut faire soi-même, le coût indicatif d'un professionnel, ce qu'une police Mama couvre et ne couvre pas, puis deux boutons séparés : « Risolvilo ora, gratis » (le parcours gratuit) et « Calcola il tuo prezzo » (lien tagué `utm_content=visita_<problème>_<langue>`). La mention « facoltativo » et l'avertissement « indicazioni generali » sont sur chaque fiche.
 - Juste après la visite, un bloc « Il calcolatore di Mama » (`#calcolatore`) présente le calculateur officiel comme une offre séparée et facultative : les étapes telles qu'elles s'affichent sur mamainsurance.it, les prix de départ publiés par Mama, et un bouton qui ouvre directement `https://www.mamainsurance.it/it/quote` avec le tag source (`utm_content=home_calcolatore_<langue>`). Les autres boutons « Calcola il tuo prezzo » pointent toujours vers la page d'accueil de Mama.
@@ -38,7 +26,6 @@ L'accueil et la visite forment un seul bloc : le premier écran (titre, bouton p
 
 ```
 public/index.html            l'outil (page unique, aucun build)
-functions/api/identify.js    reconnaissance photo (Cloudflare Pages Function)
 wrangler.toml                config Pages (dossier de sortie : public)
 ```
 
@@ -46,29 +33,27 @@ wrangler.toml                config Pages (dossier de sortie : public)
 
 1. Workers & Pages → Create → Pages → Connect to Git → ce repo.
 2. Build command : `npm install` · Build output directory : `public`.
-3. Rien à régler pour la photo : le binding Workers AI (`AI`) est déclaré dans `wrangler.toml` et suit le déploiement.
-4. Facultatif : Settings → Variables and secrets → **`MISTRAL_API_KEY`** (type *Secret*), utilisée seulement en secours. Le compte Mistral doit avoir un plan actif (le gratuit « Experiment » suffit), sinon l'API répond 402 et le secours ne sert à rien.
-5. Conseillé : Security → WAF → Rate limiting rules, par exemple 10 requêtes par minute et par IP sur `/api/identify`, pour qu'un robot ne vide pas l'allocation gratuite du jour.
 
-**Coût** : rien. Workers AI offre 10 000 « neurons » par jour (remise à zéro à minuit UTC) ; une photo en consomme environ 70, soit à peu près 140 photos par jour. Au-delà, sur le plan Workers gratuit, les appels échouent sans rien facturer : l'outil affiche « riprova tra un minuto » et propose la liste manuelle.
+**Coût** : rien. Le site est statique, sans serveur ni service d'IA.
 
 ## En local
 
 ```bash
 npm install
-npx wrangler pages dev   # la photo appelle Workers AI sur le compte Cloudflare connecté (wrangler login)
+npx wrangler pages dev
 ```
 
 ## Données personnelles
 
-La photo de reconnaissance passe par la Function puis par Workers AI (Cloudflare, qui héberge déjà le site, avec un modèle de Mistral ; la fiche du modèle indique « zero data retention ») et, seulement si ce service ne répond pas, par l'API de Mistral AI (France) ; elle n'est stockée nulle part par le site. Les photos ajoutées à l'étape « preuves », les notes et les messages restent sur l'appareil. L'informativa privacy dans la page est à jour sur ce point. C'est une ébauche, à faire valider par Mama avant le lancement.
+L'outil ne demande rien et n'envoie rien : les photos ajoutées à l'étape « preuves », les notes et les messages restent sur l'appareil. L'informativa privacy dans la page est à jour sur ce point. C'est une ébauche, à faire valider par Mama avant le lancement.
 
 ## Funnel
 
-`#squadra` en fin d'URL affiche les compteurs (stockés sur l'appareil), dont les nouvelles étapes : `Foto scattata`, `Foto riconosciuta`, `Foto non riconosciuta`, `Foto corretta`, `Foto errore`, `Problema dalla foto`, `Problema dalla visita`, `Preventivo dalla visita`.
+`#squadra` en fin d'URL affiche les compteurs (stockés sur l'appareil), dont les étapes de la visite : `Problema dalla visita`, `Preventivo dalla visita`.
 
 ## Qualité (audit du 10 décembre 2026)
 
 - Référencement et partage : description, aperçu de partage (`og.jpg`), données structurées, `robots.txt`, `sitemap.xml`, jeu d'icônes (`favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `android-chrome-*.png`, `site.webmanifest`) et page `404.html` (sans elle, toute adresse inconnue renvoyait l'accueil).
 - Accessibilité : repère `<main>`, lien « Vai al contenuto », gris de texte assombri (`--n`, contraste 5,3:1), cibles tactiles de 44 px partout, fiche de la visite jamais coupée sur petit téléphone. Quand une fiche ou l'informativa est ouverte, la page derrière est inerte (clavier et lecteur d'écran), Échap ferme, et le focus revient au bouton d'origine.
 - Vérifications rejouables dans Chrome (dossier `.claude/perf/`, non versionné) : toutes les fiches des six problèmes et du punteggio dans les deux langues (1 902 fiches, aucun texte manquant, tous les liens Mama tracés), tailles tactiles et débordements à 320, 375 et 768 px, défilement de la visite.
+- Reconnaissance par photo retirée le 10 décembre 2026 à la demande de l'équipe : le plan marketing ne prévoit pas d'IA intégrée. L'entrée se fait par les six problèmes ou par la visite ; les photos de l'étape « preuves » restent, sur l'appareil.

@@ -2,7 +2,7 @@
   "name": "mama-aiuto-casa",
   "private": true,
   "version": "1.1.0",
-  "description": "Mama Aiuto Casa — outil gratuit de résolution des problèmes de maison, avec reconnaissance par photo.",
+  "description": "Mama Aiuto Casa — outil gratuit de résolution des problèmes de maison.",
   "type": "module",
   "scripts": {
     "dev": "wrangler pages dev"

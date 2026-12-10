@@ -2,7 +2,3 @@ name = "mama-aiuto-casa"
 pages_build_output_dir = "public"
 compatibility_date = "2026-12-01"
 compatibility_flags = ["nodejs_compat"]
-
-# Workers AI : la reconnaissance photo (functions/api/identify.js) tourne sur le compte Cloudflare du projet
-[ai]
-binding = "AI"

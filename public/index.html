@@ -129,7 +129,7 @@ body.in-tour header{transform:translateY(-100%)}
 .tour-view{position:absolute;inset:0;overflow:hidden}
 .tour-view canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .tour-hi{position:absolute;max-width:none;opacity:0;transition:opacity .12s;pointer-events:none}
-.tour-hi.on{opacity:1;transition:opacity .35s}
+.tour-hi.on{opacity:1;transition:opacity .16s}.tour-hi.cut{transition:none}
 .tour-stage::before{content:"";position:absolute;z-index:1;inset:0 0 auto 0;height:130px;background:linear-gradient(to bottom,rgba(0,0,0,.5),rgba(0,0,0,0));pointer-events:none}
 .tour-top,.tour-exit,.tour-dots{transition:opacity .3s,visibility .3s}
 .tour-stage.pre .tour-top,.tour-stage.pre .tour-exit,.tour-stage.pre .tour-dots,.tour-stage.pre .tour-card{opacity:0;visibility:hidden}
@@ -843,53 +843,72 @@ addEventListener('keydown',e=>{if(!$('app').classList.contains('open'))return;if
  /* where each problem sits in its picture (0–1): the pin goes there, and a screen that is not 16:9 crops around it */
  const FOC={soffitto:[.53,.22],lavandino:[.51,.57],caldaia:[.535,.46],lavatrice:[.48,.68],perdita:[.49,.49],muffa:[.56,.31]};
  /* the camera rests at frame 0 and at every stop; a sharp still (h_0.webp …) is faded in there */
+ /* PAUSE: frames that also exist as a sharp photo (q_NNN.webp). Wherever the scroll rests, the camera settles on the nearest one */
+ const PAUSE=[7,16,20,30,47,61,70,80,95,103,112,135,151,166,180,190,207,222,253,269,283,307,323,338];
  const REST=[0].concat(STOPS.map(s=>s[1])),RF=[[.45,.5]].concat(STOPS.map(s=>FOC[s[0]]));
  /* scroll maps to frames with no dead zone: the camera only slows down near a resting place (EASE), and settles on it when the scroll rests within NEAR frames */
- const SPAN=N-1,NEAR=7,EASE=.55;
+ const SPAN=N-1,NEAR=7,SNAP=9,EASE=.55,SHARP=REST.concat(PAUSE);
  /* floor plan (viewBox 208x124): rooms [x,y,w,h], door openings [x1,y1,x2,y2], one marker per problem, and the camera's route between two resting places */
  const ROOMS=[[4,4,92,116],[96,4,54,62],[150,4,54,62],[96,84,108,36]],HALL=[96,66,108,18],DOORS=[[96,30,96,44],[96,69,96,81],[122,66,136,66],[160,66,174,66],[150,84,164,84]],MARK=[[84,10],[118,10],[142,10],[160,10],[194,12],[198,90]],
   ROUTE=[[[40,92],[70,30]],[[70,30],[96,37],[118,24]],[[118,24],[138,24]],[[138,24],[129,66],[150,75],[167,66],[164,30]],[[164,30],[188,30]],[[188,30],[167,66],[157,84],[180,104]]];
  const sec=$('visita'),track=$('tourTrack'),stage=$('tourStage'),intro=$('tourIntro'),cv=$('tourCv'),ctx=cv.getContext('2d'),card=$('tourCard'),dots=$('tourDots'),room=$('tourRoom'),bar=$('tourBar'),plan=$('tourPlan'),pin=$('tourPin'),hiEl=$('tourHi');
  const still=matchMedia('(prefers-reduced-motion: reduce)').matches,tallMq=matchMedia('(max-aspect-ratio:4/5)');
- const im=new Array(N),hi=[],queue=[];let cur=0,tgt=0,shown='',active,cardFor=-2,started=false,raf=0,W=0,H=0,K=1,pr=0,moved=0,last=0,box=null,pend=0,top0=0,len0=1,stale=true,bias=0,biasAt=0,hiFor=-1,hiTok=0,roomFor=-1,preFor,inFor,posEl;
+ const im=new Array(N),hi={},queue=[];let cur=0,tgt=0,shown='',active,cardFor=-2,started=false,raf=0,W=0,H=0,K=1,pr=0,moved=0,last=0,box=null,pend=0,top0=0,len0=1,stale=true,bias=0,biasAt=0,hiFor=-1,hiTok=0,hiRdy=false,sp=0,mLast=0,rest=true,roomFor=-1,preFor,inFor,posEl;
  const src=i=>DIR+'t_'+String(i).padStart(3,'0')+'.webp';
  /* small screens and data-saver load every other frame; the cross-fade in draw() hides the gap */
  const SMALL=matchMedia('(max-width:700px)').matches,MIN=SMALL||(navigator.connection&&navigator.connection.saveData)?2:1;
  /* small screens keep fewer decoded frames in memory */
- const BMP=!!(window.createImageBitmap&&window.fetch),bm=new Array(N),AHEAD=SMALL?16:24,BACK=SMALL?6:10;let bp=0;
+ const BMP=!!(window.createImageBitmap&&window.fetch),bm=new Array(N);let bp=0;
+ /* on a large screen the 720p frames would be stretched more than twice: there the tour uses the 1080p frames (u_NNN.webp, see
+    scripts/build-sharp.py). A quarter of the small frames comes first, as a scaffold, then the large ones, nearest to the camera first */
+ const HDQ=/[?&]hd=([01])/.exec(location.search),DPR=devicePixelRatio||1;  /* ?hd=1 / ?hd=0 forces the choice, for tests */
+ const BIG=BMP&&(HDQ?HDQ[1]==='1':!SMALL&&!(navigator.connection&&navigator.connection.saveData)&&(innerWidth*DPR>=1500||innerHeight*DPR>=1000)),FW=BIG?1920:1280,FH=BIG?1080:720;
+ const hd=new Array(N),bu=new Array(N),up=new Array(N),AHEAD=BIG?(SMALL?8:14):SMALL?16:24,BACK=BIG?(SMALL?3:5):SMALL?6:10;
  /* frames are fetched a few at a time, nearest to the camera first; far ones come coarse (every 16th, 8th…) before fine */
- const lv=i=>REST.includes(i)?-60:i%16===0?0:i%8===0?6:i%4===0?14:i%2===0?26:40;
- function pump(){while(pend<8&&queue.length){let b=0,bs=1e9;for(let k=0;k<queue.length;k++){const i=queue[k],sc=Math.abs(i-cur)*(i<cur?1.6:1)+lv(i);if(sc<bs){bs=sc;b=k}}
-   const i=queue.splice(b,1)[0],done=()=>{pend--;if(Math.abs(i-cur)<AHEAD){warm();if(!BMP)draw(true)}pump()};pend++;
-   if(BMP){const o=im[i]={};fetch(src(i)).then(r=>r.ok?r.blob():Promise.reject()).then(x=>{o.blob=x;o.ok=true}).catch(()=>{}).then(done)}
+ const lv=i=>REST.includes(i)?-60:PAUSE.includes(i)?-4:i%16===0?0:i%8===0?6:i%4===0?14:i%2===0?26:40;
+ function pump(){while(pend<8&&queue.length){let b=0,bs=1e9;for(let k=0;k<queue.length;k++){const q=queue[k],i=q%N,sc=Math.abs(i-cur)*(i<cur?1.6:1)+(q<N?lv(i):12);if(sc<bs){bs=sc;b=k}}
+   const q=queue.splice(b,1)[0],i=q%N,done=()=>{pend--;if(Math.abs(i-cur)<AHEAD){warm();if(!BMP)draw(true)}pump()};pend++;
+   if(BMP){const o=(q<N?im:hd)[i]={};fetch(q<N?src(i):DIR+'u_'+String(i).padStart(3,'0')+'.webp').then(r=>r.ok?r.blob():Promise.reject()).then(x=>{o.blob=x;o.ok=true}).catch(()=>{}).then(done)}
    else{const g=im[i]=new Image();g.decoding='async';g.onload=()=>{g.ok=true;done()};g.onerror=done;g.src=src(i)}}}
- function loadAll(){if(started)return;started=true;for(let i=0;i<N;i++)if(i%MIN===0||REST.includes(i))queue.push(i);pump()}
+ function loadAll(){if(started)return;started=true;for(let i=0;i<N;i++){if(BIG){if(i%4===0||REST.includes(i))queue.push(i);queue.push(i+N)}else if(i%MIN===0||SHARP.includes(i))queue.push(i)}pump()}
  /* decoding a picture at the moment it is drawn is what makes a scroll stutter. The frames around the camera are decoded
     ahead of time, off the main thread, into bitmaps that draw instantly; the ones left behind are freed */
  function warm(){if(!BMP)return;const c=Math.round(cur),dir=tgt<cur?-1:1;
-  for(let i=0;i<N;i++){const g=bm[i];if(g&&g!==1){const d=(i-c)*dir;if(d>AHEAD+6||d<-BACK-6){g.close();bm[i]=0}}}
-  for(let o=0;o<=AHEAD&&bp<6;o++)for(const i of(o&&o<=BACK?[c+dir*o,c-dir*o]:[c+dir*o])){if(i<0||i>=N||bm[i]||!ok(i)||bp>=6)continue;bm[i]=1;bp++;
-   createImageBitmap(im[i].blob).then(g=>{bp--;if(Math.abs(i-cur)>AHEAD+6){g.close();bm[i]=0}else{bm[i]=g;if(Math.abs(i-cur)<3)draw(true)}warm()},()=>{bp--;bm[i]=0})}}
- /* the sharp stills are only fetched for the resting places the camera is close to */
- function loadHi(){REST.forEach((f,j)=>{if(!hi[j]&&Math.abs(f-cur)<70){const g=new Image();g.decoding='async';g.onload=()=>{g.ok=true;kick()};g.src=DIR+'h_'+j+'.webp';hi[j]=g}})}
- const ok=i=>im[i]&&im[i].ok,rdy=i=>BMP?bm[i]&&bm[i]!==1:ok(i),pic=i=>BMP?bm[i]:im[i];
+  for(let i=0;i<N;i++){const g=bm[i];if(g&&g!==1){const d=(i-c)*dir;if(d>AHEAD+6||d<-BACK-6){g.close();bm[i]=0;bu[i]=0}}}
+  for(let o=0;o<=AHEAD&&bp<6;o++)for(const i of(o&&o<=BACK?[c+dir*o,c-dir*o]:[c+dir*o])){if(i<0||i>=N||bp>=6||bm[i]===1||up[i])continue;
+   const big=hd[i]&&hd[i].ok,g0=bm[i];if(g0?bu[i]||!big:!ok(i))continue;
+   /* a small frame already on screen is replaced by the large one as soon as it has arrived */
+   if(g0)up[i]=1;else bm[i]=1;bp++;
+   createImageBitmap((big?hd:im)[i].blob).then(g=>{bp--;up[i]=0;const old=bm[i];if(Math.abs(i-cur)>AHEAD+6){g.close();if(old===1)bm[i]=0}else{if(old&&old!==1)old.close();bm[i]=g;bu[i]=big;if(Math.abs(i-cur)<3)draw(true)}warm()},()=>{bp--;up[i]=0;if(bm[i]===1)bm[i]=0})}}
+ /* sharp photos: the ones of the problems are fetched as the camera comes near, the others when the scroll slows down near them */
+ function getHi(f){if(hi[f])return;const j=REST.indexOf(f),g=new Image();g.decoding='async';g.onload=()=>{g.ok=true;kick()};g.src=j<0?DIR+'q_'+String(f).padStart(3,'0')+'.webp':DIR+'h_'+j+'.webp';hi[f]=g}
+ function loadHi(){for(const f of REST)if(Math.abs(f-cur)<70)getHi(f);if(sp<.04)for(const f of PAUSE)if(Math.abs(f-cur)<SNAP+5)getHi(f)}
+ const ok=i=>(im[i]&&im[i].ok)||(hd[i]&&hd[i].ok),rdy=i=>BMP?bm[i]&&bm[i]!==1:ok(i),pic=i=>BMP?bm[i]:im[i];
  function nearest(i){for(let d=0;d<N;d++){if(rdy(i-d))return i-d;if(rdy(i+d))return i+d}return -1}
- /* the frames are 1280x720: a bigger drawing surface would only cost time, the browser scales the canvas up */
- function size(){const r=cv.getBoundingClientRect();K=Math.max(.5,Math.min(devicePixelRatio||1,1/Math.max(r.width/1280,r.height/720)));W=cv.width=Math.round(r.width*K);H=cv.height=Math.round(r.height*K);stale=true;cardFor=-2;draw(true);place()}
+ /* the drawing surface is never bigger than the frames (1280x720, 1920x1080 on a large screen): more would only cost time, the browser scales the canvas up */
+ function size(){const r=cv.getBoundingClientRect();K=Math.max(.5,Math.min(devicePixelRatio||1,1/Math.max(r.width/FW,r.height/FH)));W=cv.width=Math.round(r.width*K);H=cv.height=Math.round(r.height*K);stale=true;cardFor=-2;draw(true);place()}
  function geo(){const r=track.getBoundingClientRect();top0=r.top+scrollY;len0=Math.max(1,r.height-innerHeight);stale=false}
  function place(){if(box){hiEl.style.left=(box[0]/K)+'px';hiEl.style.top=(box[1]/K)+'px';hiEl.style.width=(box[2]/K)+'px';hiEl.style.height=(box[3]/K)+'px'}}
- /* at a resting place the photo itself, in high definition, is laid over the canvas */
- function showHi(j){if(j===hiFor)return;if(j<0){hiFor=-1;hiTok++;hiEl.classList.remove('on');return}const g=hi[j];if(!(g&&g.ok))return;hiFor=j;const tok=++hiTok;place();hiEl.src=g.src;
-  (hiEl.decode?hiEl.decode():Promise.resolve()).catch(()=>{}).then(()=>{if(tok===hiTok)hiEl.classList.add('on')})}
+ /* the photo of the view where the camera is going to rest, in high definition, laid over the canvas. It is made ready while
+    the camera is still gliding there (near=false) and shown the moment the canvas shows that same frame */
+ function showHi(j,near){
+  if(j!==hiFor&&hiFor>=0){hiFor=-1;hiTok++;hiRdy=false;if(j>=0)hiEl.classList.add('cut');hiEl.classList.remove('on');if(j>=0){void hiEl.offsetWidth;hiEl.classList.remove('cut')}}
+  if(j<0)return;
+  if(j!==hiFor){getHi(j);const g=hi[j];if(!g.ok)return;hiFor=j;hiRdy=false;const tok=++hiTok;hiEl.src=g.src;(hiEl.decode?hiEl.decode():Promise.resolve()).catch(()=>{}).then(()=>{if(tok===hiTok){hiRdy=true;kick()}})}
+  if(hiRdy&&near){place();hiEl.classList.add('on')}}
  function focus(c){let j=0;while(j<REST.length-2&&c>REST[j+1])j++;const a=RF[j],b=RF[j+1];let t=Math.min(1,Math.max(0,(c-REST[j])/(REST[j+1]-REST[j])));t=t*t*(3-2*t);return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]}
  /* cover the canvas, keeping the focus point in view when the sides or the top have to be cut */
  function put(g,al,f){const gw=g.naturalWidth||g.width,gh=g.naturalHeight||g.height,s=Math.max(W/gw,H/gh),w=gw*s,h=gh*s,x=Math.min(0,Math.max(W-w,W*(tallMq.matches?.5:.4)-f[0]*w)),y=Math.min(0,Math.max(H-h,H*.45-f[1]*h));ctx.globalAlpha=al;ctx.drawImage(g,x,y,w,h);box=[x,y,w,h]}
- /* between two loaded neighbours the next frame is faded over the current one: motion stays smooth at any scroll speed */
+ /* between two loaded neighbours the next frame is faded over the current one: motion stays smooth at any scroll speed.
+    Two sharp frames laid half over each other show every edge twice, so between direct neighbours the fade is kept short,
+    around the halfway point: most of the time one frame is shown alone */
  function draw(force){const f=focus(cur);let a=Math.floor(cur),b=a+1,t=0;while(a>=0&&!rdy(a))a--;while(b<N&&!rdy(b))b++;
-  if(a>=0&&b<N&&b-a<=4)t=Math.round((cur-a)/(b-a)*16)/16;else{a=nearest(Math.round(cur));if(a<0)return}
+  if(a>=0&&b<N&&b-a<=4){let x=(cur-a)/(b-a);if(b-a===1){x=Math.min(1,Math.max(0,(x-.32)/.36));x=x*x*(3-2*x)}t=Math.round(x*16)/16}else{a=nearest(Math.round(cur));if(a<0)return}
   const key=a+'/'+t+'/'+f[0].toFixed(3);
   if(key===shown&&!force)return;shown=key;
-  put(pic(a),1,f);if(t>.03)put(pic(b),t,f);ctx.globalAlpha=1}
+  put(pic(a),1,f);if(t>.03)put(pic(b),t,f);ctx.globalAlpha=1;
+  /* for the tests: says whether the frame on screen is a large one */
+  if(BIG){const q=bu[t>.5?b:a]?'hd':'sd';if(cv.dataset.q!==q)cv.dataset.q=q}}
  function toFrame(u){let j=0;while(j<REST.length-2&&u>REST[j+1])j++;const a=REST[j],b=REST[j+1],x=Math.min(1,Math.max(0,(u-a)/(b-a)));return a+(b-a)*(x*(1-EASE)+EASE*x*x*(3-2*x))}
  function planXY(c){let j=0;while(j<ROUTE.length-1&&c>REST[j+1])j++;const pts=ROUTE[j],t=Math.min(1,Math.max(0,(c-REST[j])/(REST[j+1]-REST[j])));
   const len=pts.slice(1).map((q,i)=>Math.hypot(q[0]-pts[i][0],q[1]-pts[i][1]));let d=t*len.reduce((x,y)=>x+y,0);
@@ -909,19 +928,22 @@ addEventListener('keydown',e=>{if(!$('app').classList.contains('open'))return;if
   if(pre!==preFor){preFor=pre;intro.classList.toggle('off',!pre);stage.classList.toggle('pre',pre)}
   const inT=scrollY>=top0-1&&scrollY<=top0+len0+1;if(inT!==inFor){inFor=inT;document.body.classList.toggle('in-tour',inT)}
   if(!posEl)posEl=$('tourPos');if(posEl){const q=planXY(cur);posEl.setAttribute('cx',q[0].toFixed(1));posEl.setAttribute('cy',q[1].toFixed(1))}
-  const there=at>=0&&cur===STOPS[at][1]&&box;if(there){const f=FOC[STOPS[at][0]];pin.style.left=((box[0]+f[0]*box[2])/K)+'px';pin.style.top=((box[1]+f[1]*box[3])/K)+'px'}pin.classList.toggle('on',!!there);
+  const there=at>=0&&rest&&tgt===STOPS[at][1]&&Math.abs(cur-tgt)<.6&&box;if(there){const f=FOC[STOPS[at][0]];pin.style.left=((box[0]+f[0]*box[2])/K)+'px';pin.style.top=((box[1]+f[1]*box[3])/K)+'px'}pin.classList.toggle('on',!!there);
   if(at!==active){active=at;dots.querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',+b.dataset.i===at));plan.querySelectorAll('.pm').forEach(e=>e.classList.toggle('on',+e.dataset.i===at))}
   if(show!==cardFor){cardFor=show;if(show>=0){card.innerHTML=sheet(show,!tall);card.scrollTop=0}}
   card.classList.toggle('on',show>=0&&!pre)}
  function prog(){if(stale)geo();return Math.min(1,Math.max(0,(scrollY-top0)/len0))}
  /* while the scroll moves the camera follows it closely; once it rests, the camera settles on a whole frame, or on the
-    resting place if one is near. bias carries that small offset back into the next scroll so the camera never steps backwards */
- function tick(){raf=0;const now=performance.now(),dt=Math.min(250,now-last);last=now;pr=prog();const m=toFrame(pr*SPAN),idle=now-moved>170;
-  if(idle){let to=REST.find(f=>Math.abs(f-m)<NEAR);if(to===undefined){to=nearest(Math.round(m));if(to<0)to=m}tgt=to;bias=to-m;biasAt=m}
-  else tgt=Math.min(N-1,Math.max(0,m+bias*Math.max(0,1-Math.abs(m-biasAt)/NEAR)));
-  const d=tgt-cur;cur=Math.abs(d)<.01?tgt:cur+d*(1-Math.exp(-dt/55));
-  warm();draw();ui();loadHi();if(queue.length&&!pend)pump();showHi(cur===tgt&&idle?REST.indexOf(cur):-1);
-  if(cur!==tgt||!idle)raf=requestAnimationFrame(tick)}
+    resting place if one is near. bias carries that small offset back into the next scroll so the camera never steps backwards.
+    The scroll "rests" as soon as it is nearly still (under 3 frames a second, sp is frames per millisecond), without waiting for the
+    last crumbs of a momentum scroll: the sharp photo is on screen about a quarter of a second after the picture stops moving */
+ function tick(){raf=0;const now=performance.now(),dt=Math.min(250,now-last);last=now;pr=prog();const m=toFrame(pr*SPAN);
+  sp+=(Math.abs(m-mLast)/Math.max(4,dt)-sp)*(1-Math.exp(-dt/45));mLast=m;rest=now-moved>70||sp<(rest?.008:.003);
+  if(rest){let to=REST.find(f=>Math.abs(f-m)<NEAR);if(to===undefined){let bd=SNAP;for(const f of PAUSE){const d=Math.abs(f-m);if(d<bd){bd=d;to=f}}}if(to===undefined){to=nearest(Math.round(m));if(to<0)to=m}else getHi(to);tgt=to;bias=to-m;biasAt=m}
+  else tgt=Math.min(N-1,Math.max(0,m+bias*Math.max(0,1-Math.abs(m-biasAt)/(NEAR+SNAP))));
+  const d=tgt-cur;cur=Math.abs(d)<.01?tgt:cur+d*(1-Math.exp(-dt/(rest?40:55)));
+  warm();draw();ui();loadHi();if(queue.length&&!pend)pump();showHi(rest&&SHARP.includes(tgt)?tgt:-1,Math.abs(cur-tgt)<.6);
+  if(cur!==tgt||!rest)raf=requestAnimationFrame(tick)}
  function kick(){if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}}
  window.tourText=function(){active=undefined;cardFor=-2;roomFor=-1;stale=true;
   $('tourSpec').innerHTML=t('tr_spec').map(x=>'<li>'+x+'</li>').join('');

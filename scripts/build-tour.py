@@ -16,7 +16,7 @@ Needs ffmpeg and cwebp.
 Frames are not taken at a fixed step: each clip starts and ends slowly, so frames are picked at
 equal amounts of picture change. The same scroll distance then always moves the camera about as far.
 """
-import glob, os, subprocess, sys, tempfile
+import glob, os, shutil, subprocess, sys, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC, OUT = os.path.join(ROOT, "blender/seedance/v2"), os.path.join(ROOT, "public/tour")
@@ -88,6 +88,7 @@ def pick(diffs):
     return sorted(set(out))
 
 os.makedirs(OUT, exist_ok=True)
+RAW = os.path.join(SRC, "frames"); os.makedirs(RAW, exist_ok=True)
 for f in glob.glob(os.path.join(OUT, "t_*.webp")) + glob.glob(os.path.join(OUT, "h_*.webp")):
     os.remove(f)
 
@@ -115,6 +116,7 @@ with tempfile.TemporaryDirectory() as tmp:
         first = n
         for i in keep:
             run("cwebp", "-quiet", "-q", QUALITY, "-m", "6", frames[i], "-o", os.path.join(OUT, "t_%03d.webp" % n))
+            shutil.copy(frames[i], os.path.join(RAW, "t_%03d.png" % n))   # lossless copy, source of the pause photos
             n += 1
         still(s, fh, os.path.join(OUT, "t_%03d.webp" % n), QUALITY); n += 1  # and each clip ends on its photo
         if r != room:                              # the doorway is crossed about halfway through the clip

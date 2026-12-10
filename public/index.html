@@ -245,11 +245,42 @@ body.in-tour header{transform:translateY(-100%)}
 .tier h3{font-size:24px;margin-bottom:6px}.tier.on h3{color:var(--o)}
 .tp{margin:0 0 14px;color:var(--ink)}.tp b{color:var(--o);font-size:20px}
 .tier ul{margin:0 0 20px;padding-left:20px}.tier li{margin:7px 0}
+/* Mama's own price calculator, shown as what it is: a separate, optional offer that opens on the official site */
+.calc .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,76px);align-items:center}
+.calc .lbl{color:#6B6B6B}
+.calc h2{margin-bottom:16px}
+.calc-t>p.calc-p{font-size:18px;max-width:30em;margin:0 0 24px}
+.calc .note{color:#6B6B6B;max-width:36em}
+.calc-c{border:2px solid var(--o);border-radius:24px;padding:24px 26px 26px;background:#fff;box-shadow:0 28px 60px -34px rgba(215,62,23,.5);transform:rotate(1.2deg)}
+.calc-s{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#6B6B6B;margin:0 0 10px}
+.calc-s::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--o)}
+.calc-c ol{list-style:none;margin:0 0 18px;padding:0;counter-reset:k}
+.calc-c li{counter-increment:k;display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--l);font-size:16px;line-height:1.3}
+.calc-c li::before{content:counter(k);flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--o);color:#fff;font-size:13px;font-weight:700}
+.calc-c li b{flex:none;color:var(--ink)}
+.calc-c li span{color:#6B6B6B;font-size:14px}
+.calc-c li.off b{color:#6B6B6B;font-weight:500}.calc-c li.off::before{background:var(--l);color:#6B6B6B}
+.calc-pr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.calc-pr div{background:#FFF1EC;border-radius:16px;padding:12px 14px;font-size:14px;color:var(--ink)}
+.calc-pr b{display:block;color:var(--o);font-size:22px;line-height:1.2}
+@media(max-width:860px){.calc .wrap{grid-template-columns:minmax(0,1fr)}.calc-c{transform:none}}
+@media(max-width:420px){.calc-c{padding:20px 18px}.calc-c li{flex-wrap:wrap}.calc-c li span{flex-basis:100%;padding-left:38px;margin-top:-6px}}
 table{width:100%;border-collapse:collapse;font-size:16px}
 th,td{text-align:left;padding:14px 12px 14px 0;border-bottom:1px solid var(--l);vertical-align:top}
 th{color:var(--ink);font-size:15px}
 @media(max-width:600px){table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--l)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:500;color:var(--n)}}
 </style>
+<section class="band calc" id="calcolatore" aria-labelledby="calc-h"><div class="wrap">
+  <div class="calc-t">
+    <p class="lbl" data-t="k_k">Offerta Mama · facoltativa</p>
+    <h2 id="calc-h" data-t="k_h">Quanto costa proteggerla?<span>Il calcolatore di Mama</span></h2>
+    <p class="calc-p" data-t="k_p">Hai visto cosa può succedere in casa. Il calcolatore ufficiale di Mama ti dice in un minuto quanto costa una polizza per la tua: qualche domanda, e il prezzo arriva prima di qualsiasi pagamento.</p>
+    <a class="btn" data-cta="calcolatore" data-q="1" href="#" data-t="k_cta">Apri il calcolatore di Mama</a>
+    <p class="note" data-t="k_n">Si apre su mamainsurance.it, il sito ufficiale di Mama. È un'offerta separata: questa guida resta gratis anche se non lo apri. Prezzi di partenza indicati da Mama: quello finale dipende dalla tua casa e dalle tue scelte.</p>
+  </div>
+  <div class="calc-c" data-t="k_c"><p class="calc-s">mamainsurance.it</p><ol><li><b>Chi sei</b><span>nome e cognome</span></li><li><b>La tua casa</b></li><li><b>Ultimi dettagli</b></li><li><b>Il tuo piano</b></li><li class="off"><b>Termini</b><span>solo se decidi di comprare</span></li><li class="off"><b>Pagamento</b></li></ol><div class="calc-pr"><div>Casa<b>da 9,90 €</b>al mese</div><div>Contenuto<b>da 4,90 €</b>al mese</div></div></div>
+</div></section>
+
 <section class="band" id="cosa"><div class="wrap">
   <h2 data-t="c_h">Più di una guida<span>quello che nessuno ti dice</span></h2>
   <div class="feat" data-t="c_f">
@@ -602,7 +633,7 @@ en:[
  {q:'Does someone live below you?',o:[['Yes',0],['No',15]],tip:'You live above someone: if your leak wets their ceiling, you pay for the damage.'},
  {q:'Do you have insurance that pays for damage you cause to others?',o:[['Yes',30],['No',0],['I think the landlord\'s or building\'s covers me',0]],tip:'The landlord\'s or building\'s policy usually covers the building, not your things or the damage you cause.'}]};
 
-const BASE='https://www.mamainsurance.it/?utm_source=mama_tools&utm_medium=aiuto_casa&utm_campaign=albert_bdd';
+const TAG='utm_source=mama_tools&utm_medium=aiuto_casa&utm_campaign=albert_bdd',BASE='https://www.mamainsurance.it/?'+TAG,QUOTE='https://www.mamainsurance.it/it/quote?'+TAG;
 const T={it:{
  n1:'Cosa ottieni',n2:'Gratis e con la polizza',n3:'Chi paga cosa',n4:'Calcola il tuo prezzo',cta:'Calcola il tuo prezzo in 1 minuto',
  h1:'Un problema in casa?<span>Risolto in 3 minuti</span>',lead:'Ti diciamo cosa fare adesso, cosa sistemi da solo e chi deve pagare. Poi scriviamo noi il messaggio per il proprietario, il vicino o l\'amministratore.',
@@ -610,6 +641,7 @@ const T={it:{
  eh:'Cosa succede in casa?',sb:'<b>Quanto è al sicuro la tua casa?</b><small>Cinque domande, un punteggio e le tre cose da fare prima dell\'inverno</small>',
  c_h:'Più di una guida<span>quello che nessuno ti dice</span>',
  c_f:'<div><b>Chi paga, detto chiaro</b><p>Inquilino, proprietario, condominio o vicino. Ci dici la tua situazione e ti diamo una sola risposta, con il motivo.</p></div><div><b>Il messaggio è già scritto</b><p>Al proprietario, al vicino di sopra, all\'amministratore. Lo copi, lo mandi su WhatsApp o per email.</p></div><div><b>Le prove, con data e ora</b><p>Foto e note in un rapporto ordinato. Ti serve se il danno lo deve pagare qualcun altro.</p></div><div><b>Il punteggio della tua casa</b><p>Cinque domande per scoprire i rischi che non vedi, prima che diventino un problema.</p></div>',
+ k_k:'Offerta Mama · facoltativa', k_h:'Quanto costa proteggerla?<span>Il calcolatore di Mama</span>', k_p:'Hai visto cosa può succedere in casa. Il calcolatore ufficiale di Mama ti dice in un minuto quanto costa una polizza per la tua: qualche domanda, e il prezzo arriva prima di qualsiasi pagamento.', k_cta:'Apri il calcolatore di Mama', k_n:'Si apre su mamainsurance.it, il sito ufficiale di Mama. È un\'offerta separata: questa guida resta gratis anche se non lo apri. Prezzi di partenza indicati da Mama: quello finale dipende dalla tua casa e dalle tue scelte.', k_c:'<p class="calc-s">mamainsurance.it</p><ol><li><b>Chi sei</b><span>nome e cognome</span></li><li><b>La tua casa</b></li><li><b>Ultimi dettagli</b></li><li><b>Il tuo piano</b></li><li class="off"><b>Termini</b><span>solo se decidi di comprare</span></li><li class="off"><b>Pagamento</b></li></ol><div class="calc-pr"><div>Casa<b>da 9,90 €</b>al mese</div><div>Contenuto<b>da 4,90 €</b>al mese</div></div>',
  p_h:'Cosa è gratis<span>e cosa arriva con la polizza</span>',
  p_t:'<div class="tier"><h3>Gratis, per tutti</h3><p class="tp"><b>0 €</b> senza account e senza comprare niente</p><ul><li>Guida ai problemi di casa, passo per passo</li><li>Chi paga, con il messaggio già scritto</li><li>Rapporto con foto, data e ora</li><li>Punteggio della casa</li><li>Promemoria prima dell\'inverno, se ci dai il consenso</li></ul></div><div class="tier on"><h3>Con una polizza Mama</h3><p class="tp">Polizza a pagamento, Casa <b>da 9,90 €</b> al mese</p><p>Tutto quello gratis, più:</p><ul><li>Calendario di casa personale, con promemoria tutto l\'anno</li><li>Il rapporto diventa la denuncia di sinistro in un tocco</li><li>Il tecnico lo mandiamo noi: idraulico, elettricista, fabbro</li><li>La copertura dei danni, la prossima volta</li></ul><a class="btn" data-cta="piano" href="#">Calcola il tuo prezzo in 1 minuto</a></div>',
  p_n:'Le funzioni in più non si comprano a parte: sono incluse nella polizza. Sono una proposta del progetto Mama Tools.',
@@ -653,6 +685,7 @@ const T={it:{
  eh:'What\'s going on at home?',sb:'<b>How safe is your home?</b><small>Five questions, a score and the three things to do before winter</small>',
  c_h:'More than a guide<span>what nobody tells you</span>',
  c_f:'<div><b>Who pays, said plainly</b><p>Tenant, landlord, building or neighbour. Tell us your situation and you get one answer, with the reason.</p></div><div><b>The message is written for you</b><p>To your landlord, the neighbour upstairs or the building manager. Copy it, send it on WhatsApp or by email.</p></div><div><b>Evidence, with date and time</b><p>Photos and notes in a tidy report. You need it if someone else should pay for the damage.</p></div><div><b>Your home\'s score</b><p>Five questions to find the risks you can\'t see, before they become a problem.</p></div>',
+ k_k:'Mama offer · optional', k_h:'What does protecting it cost?<span>Mama\'s calculator</span>', k_p:'You have seen what can go wrong at home. Mama\'s official calculator tells you in a minute what a policy for yours costs: a few questions, and the price comes before any payment.', k_cta:'Open Mama\'s calculator', k_n:'It opens on mamainsurance.it, Mama\'s official site, in Italian. It is a separate offer: this guide stays free even if you never open it. Starting prices as published by Mama: the final one depends on your home and your choices.', k_c:'<p class="calc-s">mamainsurance.it</p><ol><li><b>Who you are</b><span>first and last name</span></li><li><b>Your home</b></li><li><b>Last details</b></li><li><b>Your plan</b></li><li class="off"><b>Terms</b><span>only if you decide to buy</span></li><li class="off"><b>Payment</b></li></ol><div class="calc-pr"><div>Home<b>from €9.90</b>a month</div><div>Contents<b>from €4.90</b>a month</div></div>',
  p_h:'What\'s free<span>and what comes with a policy</span>',
  p_t:'<div class="tier"><h3>Free, for everyone</h3><p class="tp"><b>€0</b> no account and nothing to buy</p><ul><li>Step by step guide to home problems</li><li>Who pays, with the message written for you</li><li>Report with photos, date and time</li><li>Home score</li><li>A reminder before winter, if you agree</li></ul></div><div class="tier on"><h3>With a Mama policy</h3><p class="tp">Paid policy, Home <b>from €9.90</b> a month</p><p>Everything free, plus:</p><ul><li>Your own home calendar, with reminders all year</li><li>Your report becomes a claim in one tap</li><li>We send the technician: plumber, electrician, locksmith</li><li>Cover for the damage, next time</li></ul><a class="btn" data-cta="piano" href="#">Get your price in 1 minute</a></div>',
  p_n:'The extras can\'t be bought separately: they come with the policy. They are a proposal of the Mama Tools project.',
@@ -955,6 +988,9 @@ addEventListener('keydown',e=>{if(!$('app').classList.contains('open'))return;if
  const CUM=(()=>{const n=N-1,m=i=>Math.max(1,MOT[i]||1),c=[0];for(let i=0;i<n;i++){let q=0,k=0;for(let j=Math.max(0,i-6);j<=Math.min(n-1,i+6);j++){q+=m(j);k++}c.push(c[i]+m(i)/Math.sqrt(q/k))}return c})();
  function toFrame(u){let j=0;while(j<REST.length-2&&u>REST[j+1])j++;const a=REST[j],b=REST[j+1],x=Math.min(1,Math.max(0,(u-a)/(b-a))),q=CUM[a]+(CUM[b]-CUM[a])*(x*(1-EASE)+EASE*x*x*(3-2*x));
   let f=a;while(f<b-1&&CUM[f+1]<=q)f++;return f+Math.min(1,(q-CUM[f])/(CUM[f+1]-CUM[f]))}
+ /* the other way round: where the page is scrolled to when the camera is on frame c, so a walk and a free scroll agree on every pixel */
+ function toU(c){let j=0;while(j<REST.length-2&&c>REST[j+1])j++;const a=REST[j],b=REST[j+1],g=(f2c(c)-CUM[a])/(CUM[b]-CUM[a]);if(g<=0)return a;if(g>=1)return b;
+  let lo=0,hi=1;for(let k=0;k<22;k++){const x=(lo+hi)/2;if(x*(1-EASE)+EASE*x*x*(3-2*x)<g)lo=x;else hi=x}return a+(lo+hi)/2*(b-a)}
  function f2c(x){const i=Math.min(N-2,Math.max(0,Math.floor(x)));return CUM[i]+(x-i)*(CUM[i+1]-CUM[i])}
  function c2f(q){if(q<=0)return 0;if(q>=CUM[N-1])return N-1;let lo=0,hi=N-1;while(hi-lo>1){const m=(lo+hi)>>1;if(CUM[m]<=q)lo=m;else hi=m}return lo+(q-CUM[lo])/(CUM[hi]-CUM[lo])}
  function planXY(c){let j=0;while(j<ROUTE.length-1&&c>REST[j+1])j++;const pts=ROUTE[j],t=Math.min(1,Math.max(0,(c-REST[j])/(REST[j+1]-REST[j])));
@@ -980,14 +1016,14 @@ addEventListener('keydown',e=>{if(!$('app').classList.contains('open'))return;if
   if(show!==cardFor){cardFor=show;if(show>=0){card.innerHTML=sheet(show,!tall);card.scrollTop=0}}
   card.classList.toggle('on',show>=0&&!pre)}
  function prog(){if(stale)geo();return Math.min(1,Math.max(0,(scrollY-top0)/len0))}
- /* One gesture, one walk. A wheel turn, a swipe or an arrow key sends the camera to the next problem (or back to the one before);
+ /* One gesture, one walk. A wheel turn or a swipe downwards, or an arrow key, sends the camera to the next problem (an arrow key also back to the one before);
     it gets there by itself, through the rooms, at its own pace, and stops nowhere else: the page always knows which sheet and which
     sharp photo to show. A point (drv.q) runs ahead towards the stop at V_DRV, faster when several stops are to be crossed, and the
     camera follows it as a weight on a critically damped spring: its speed changes smoothly, it leaves gently and comes to rest gently,
     and a new gesture on the way simply moves the goal. The page scrolls along with the camera, so the scroll bar, the progress
     line and the way out of the tour stay true. All of it is measured on the re-timed scale (f2c), where equal steps are equal travel of the picture. */
  const STILL=140,W_MOVE=16,W_REST=10,V_DRV=112,W_DRV=8;
- let lastY=scrollY,drv=null,selfY=-1,selfP=-1,selfT=-1e9;
+ let lastY=scrollY,dirS=1,from=-1,drv=null,selfY=-1,selfP=-1,selfT=-1e9;
  const yOf=j=>top0+len0*REST[j]/SPAN;
  /* the resting place the page is on, or -1 between two */
  function stopAt(){if(stale)geo();return REST.findIndex((f,j)=>Math.abs(scrollY-yOf(j))<2)}
@@ -1000,11 +1036,12 @@ addEventListener('keydown',e=>{if(!$('app').classList.contains('open'))return;if
    const v=V_DRV*Math.min(3,1+.8*(legs-1))*dt;drv.q+=Math.min(v,Math.max(-v,T-drv.q));
    const A=f2c(cur)-drv.q,B=vel+W_DRV*A,e=Math.exp(-W_DRV*dt);cur=c2f(drv.q+(A+B*dt)*e);vel=(B-W_DRV*(A+B*dt))*e;tgt=drv.to;rest=false;
    if(drv.q===T&&Math.abs(cur-tgt)<.02&&Math.abs(vel)<.6){cur=tgt;vel=0;drv=null;rest=true}
-   selfP=selfY;selfY=top0+len0*cur/SPAN;if(Math.abs(scrollY-selfY)>.5){selfT=now;scrollTo({top:selfY,behavior:'instant'})}pr=cur/SPAN}
+   const u=toU(cur);selfP=selfY;selfY=top0+len0*u/SPAN;if(Math.abs(scrollY-selfY)>.5){selfT=now;scrollTo({top:selfY,behavior:'instant'})}pr=u/SPAN}
   else{pr=prog();const j=stopAt(),m=j>=0?REST[j]:toFrame(pr*SPAN),r=now-moved>STILL;tgt=m;rest=r;
-   /* the page was moved some other way (scroll bar, a thrown finger, a key) and has come to rest between two stops: the camera
-      walks on to the one ahead, or back to the one it had barely left */
-   if(r&&j<0&&scrollY>top0&&scrollY<top0+len0){let a=0;while(a<LAST-1&&pr*SPAN>=REST[a+1])a++;const x=(pr*SPAN-REST[a])/(REST[a+1]-REST[a]);go(dirL>0?(x<.15?a:a+1):(x>.85?a+1:a))}
+   /* the page was scrolled freely (upwards, with the scroll bar, a thrown finger) and has come to rest between two stops: the camera
+      walks on to the next one that way. Leaving a stop, the smallest move counts; passing one on the way, the camera comes back to it
+      if it was only just overshot */
+   if(r&&j<0&&scrollY>top0&&scrollY<top0+len0&&Math.abs(cur-m)<1.5){let a=0;while(a<LAST-1&&pr*SPAN>=REST[a+1])a++;const x=(pr*SPAN-REST[a])/(REST[a+1]-REST[a]);go(dirS>0?(x<(from===a?.02:.15)?a:a+1):(x>(from===a+1?.98:.85)?a+1:a))}
    /* at rest the spring is soft, but never so soft that the speed the camera still has carries it past its target and back */
    const T=f2c(tgt),A=f2c(cur)-T,w=rest?Math.min(W_MOVE*1.5,Math.max(W_REST,Math.abs(A)>1e-4?-vel/A:0)):W_MOVE,B=vel+w*A,e=Math.exp(-w*dt);cur=c2f(T+(A+B*dt)*e);vel=(B-w*(A+B*dt))*e;
    if(Math.abs(cur-tgt)<.003&&Math.abs(vel)<.03){cur=tgt;vel=0}}
@@ -1032,26 +1069,33 @@ addEventListener('keydown',e=>{if(!$('app').classList.contains('open'))return;if
  new IntersectionObserver((es,o)=>{if(es.some(x=>x.isIntersecting)){loadAll();size();o.disconnect()}},{rootMargin:'120% 0px'}).observe(sec);
  /* the large frames weigh about 23 MB: on a big screen they start coming as soon as the page itself is in, before the visitor reaches the tour */
  if(BIG){const early=()=>setTimeout(loadAll,400);if(document.readyState==='complete')early();else addEventListener('load',early)}
- /* Gestures. A wheel sends a stream of events, and a trackpad goes on sending them for a second after the fingers have left:
-    events less than 180 ms apart are one gesture (unless one is suddenly much stronger than the fading ones before it), and a
-    gesture moves the camera by one stop, once. At the first stop a gesture upwards, at the last one a gesture downwards, is left to
-    the page: that is the way out. */
+ /* Gestures. Only the way down is taken over: a wheel turn or a swipe downwards sends the camera to the next problem, once.
+    Upwards the page is never held: it scrolls as any page does, the camera walks back with it, and whoever comes back up from the
+    rest of the page goes through the tour and out of it at their own speed. A wheel sends a stream of events, and a trackpad goes on
+    sending them for a second after the fingers have left: events less than 180 ms apart and in the same direction are one gesture,
+    unless they pick up again out of a fading tail (a new push), or still come 400 px after the camera has arrived (a wheel that is
+    simply kept turning). At the last stop a gesture downwards is left to the page: that is the way out. */
  const inCard=e=>{const c=e.target.closest&&e.target.closest('.tour-card');return !!c&&c.scrollHeight>c.clientHeight+1};
  const edge=d=>{if(drv)return false;const i=stopAt();return d<0?i===0:i===LAST};
- let wLast=-1e9,wEma=0,wAcc=0,wDone=false,wNat=false,wFire=-1e9,hold=null;
+ let wLast=-1e9,wDir=0,wEma=0,wPk=0,wLo=0,wAcc=0,wPost=0,wDone=false,wNat=false,wFire=-1e9,hold=null;
  addEventListener('wheel',e=>{if(e.ctrlKey)return;const d=e.deltaY*(e.deltaMode===1?32:e.deltaMode===2?innerHeight:1);if(!d||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
-  const now=performance.now(),a=Math.abs(d),fresh=now-wLast>180||(a>4*wEma&&a>50&&now-wFire>500);
-  wEma=fresh?a:wEma+(a-wEma)*.3;wLast=now;if(fresh){wAcc=0;wDone=false;wNat=false;hold=null}
+  const now=performance.now(),a=Math.abs(d),s=d>0?1:-1,ema=wEma+(a-wEma)*.3;
+  let fresh=now-wLast>180||s!==wDir||(wLo<.6*wPk&&ema>Math.max(2*wLo,wLo+20)&&now-wFire>300);
+  wLast=now;wDir=s;
+  if(fresh){wEma=wPk=wLo=a;wAcc=0;wPost=0;wDone=false;wNat=false;hold=null}else{wEma=ema;if(ema>wPk)wPk=wLo=ema;else if(ema<wLo)wLo=ema}
+  /* upwards: the page's own scroll. A walk in progress lets go at once, or it would keep pulling the page back under the wheel */
+  if(s<0){if(drv&&a>=2&&!inCard(e)){drv=null;from=-1;moved=now;kick()}return}
   if(!sec.contains(e.target)||!zone()||inCard(e))return;
-  if(fresh&&edge(d>0?1:-1))wNat=true;if(wNat)return;
+  if(wDone&&!drv&&!wNat){wPost+=a;if(wPost>=400){wPost=0;wAcc=0;wDone=false;fresh=true}}
+  if(fresh&&edge(1))wNat=true;if(wNat)return;
   e.preventDefault();if(wDone||hold!==null)return;
-  wAcc+=d;if(Math.abs(wAcc)>=8){wDone=true;wFire=now;step(wAcc>0?1:-1)}},{passive:false});
- /* a finger: decided on its first move. Ours if the tour is pinned and there is a stop that way; then one swipe is one stop */
+  wAcc+=d;if(wAcc>=8){wDone=true;wFire=now;wPost=0;step(1)}},{passive:false});
+ /* a finger: decided on its first move. Ours if the tour is pinned, the finger goes up (the page down) and there is a stop that way; then one swipe is one stop */
  let tS=null;
  addEventListener('touchstart',e=>{tS=e.touches.length===1?{y:e.touches[0].clientY,x:e.touches[0].clientX,m:0,f:false}:null},{passive:true});
  addEventListener('touchmove',e=>{if(!tS||tS.m===2||e.touches.length!==1)return;const dy=e.touches[0].clientY-tS.y,dx=e.touches[0].clientX-tS.x;
-  if(!tS.m){tS.m=!e.cancelable||!sec.contains(e.target)||!zone()||inCard(e)||Math.abs(dx)>Math.abs(dy)||edge(dy<0?1:-1)?2:1;if(tS.m===2)return}
-  if(e.cancelable)e.preventDefault();if(!tS.f&&Math.abs(dy)>32){tS.f=true;step(dy<0?1:-1)}},{passive:false});
+  if(!tS.m){tS.m=!e.cancelable||!sec.contains(e.target)||!zone()||inCard(e)||Math.abs(dx)>Math.abs(dy)||dy>0||edge(1)?2:1;if(tS.m===2)return}
+  if(e.cancelable)e.preventDefault();if(!tS.f&&dy<-32){tS.f=true;step(1)}},{passive:false});
  addEventListener('touchend',()=>{tS=null},{passive:true});addEventListener('touchcancel',()=>{tS=null},{passive:true});
  addEventListener('keydown',e=>{if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||document.body.classList.contains('lock')||$('pv').classList.contains('open')||!zone())return;
   const g=e.target,k=e.key;if(g.closest&&g.closest('input,textarea,select,[contenteditable]'))return;
@@ -1061,10 +1105,12 @@ addEventListener('keydown',e=>{if(!$('app').classList.contains('open'))return;if
   /* the page following the camera: not news */
   if(now-selfT<250&&(Math.abs(y-selfY)<2||Math.abs(y-selfP)<2)){lastY=y;return}
   if(stale)geo();
-  /* a wheel that carries the page into the tour stops at its door (the stage is pinned there, so nothing is seen to jump), and what is
-     left of that gesture is dropped: the walk starts with the next one */
-  if(!drv&&now-wLast<400){if(hold===null&&!wNat){if(lastY<top0&&y>top0)hold=top0;else if(lastY>top0+len0&&y<top0+len0)hold=top0+len0}
+  /* a wheel that carries the page down into the tour stops at its door (the stage is pinned there, so nothing is seen to jump), and
+     what is left of that gesture is dropped: the walk starts with the next one. Coming up from below, nothing stops the page */
+  if(!drv&&wDir>0&&now-wLast<400){if(hold===null&&!wNat&&lastY<top0&&y>top0)hold=top0;
    if(hold!==null&&Math.abs(y-hold)>.5){scrollTo({top:hold,behavior:'instant'});y=hold}}
+  if(y!==lastY)dirS=y>lastY?1:-1;
+  if(now-moved>STILL)from=REST.findIndex((f,j)=>Math.abs(lastY-yOf(j))<2);
   /* anything else that scrolls the page while the camera walks takes over from it */
   drv=null;moved=now;lastY=y;kick()},{passive:true});addEventListener('resize',()=>{size();kick()});addEventListener('load',()=>{stale=true;kick()});
  if(window.ResizeObserver)new ResizeObserver(()=>{stale=true}).observe(document.body);
@@ -1076,7 +1122,7 @@ function setLang(l){L=l;try{localStorage.setItem('mamaLang',l)}catch(e){}ILL=mkI
  $('x').setAttribute('aria-label',t('close'));
  if(window.tourText)tourText();
  $('picks').innerHTML=Object.keys(P).map(k=>'<button class="pick" data-p="'+k+'"><b>'+P[k][l].name+'</b><small>'+P[k][l].sub+'</small></button>').join('');
- document.querySelectorAll('a[data-cta]').forEach(a=>{a.href=BASE+'&utm_content=home_'+a.dataset.cta+'_'+l;a.target='_blank';a.rel='noopener'});
+ document.querySelectorAll('a[data-cta]').forEach(a=>{a.href=(a.dataset.q?QUOTE:BASE)+'&utm_content=home_'+a.dataset.cta+'_'+l;a.target='_blank';a.rel='noopener'});
  if($('pv').classList.contains('open'))$('pvb').innerHTML=t('priv');
  if($('app').classList.contains('open'))draw();
 }

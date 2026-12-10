@@ -2,3 +2,10 @@ name = "mama-aiuto-casa"
 pages_build_output_dir = "public"
 compatibility_date = "2026-12-01"
 compatibility_flags = ["nodejs_compat"]
+
+# One D1 database holds the step counters and the reminder consents.
+# Hosted in Western Europe. Tables are created on the first call (server/lib.js).
+[[d1_databases]]
+binding = "DB"
+database_name = "mama-aiuto-casa"
+database_id = "4bbb990c-b2e4-40c8-b7b3-bf0ce0e3cc2c"

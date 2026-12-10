@@ -4,7 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mama Aiuto Casa</title>
+<meta name="description" content="Un problema in casa? Muffa, perdita d'acqua, caldaia in blocco, lavandino intasato: ti diciamo cosa fare adesso, cosa sistemi da solo e chi deve pagare. Gratis, in 3 minuti, senza account.">
+<link rel="canonical" href="https://mama-insurance.pages.dev/">
+<meta name="theme-color" content="#D73E17">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mama Aiuto Casa">
+<meta property="og:title" content="Un problema in casa? Risolto in 3 minuti">
+<meta property="og:description" content="Cosa fare adesso, cosa sistemi da solo e chi deve pagare. Gratis, senza account.">
+<meta property="og:url" content="https://mama-insurance.pages.dev/">
+<meta property="og:image" content="https://mama-insurance.pages.dev/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="it_IT"><meta property="og:locale:alternate" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Mama Aiuto Casa","url":"https://mama-insurance.pages.dev/","description":"Strumento gratuito che aiuta a risolvere i problemi di casa: cosa fare subito, cosa sistemare da soli, chi deve pagare e il messaggio già scritto.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":["it","en"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
 <meta name="claude:search" content="Prototipo di un sito gratuito per Mama Insurance in italiano e inglese. Chi ha un problema in casa lo risolve con schede a tutto schermo in stile storie: sicurezza, fai da te con disegni e video, chi paga, messaggio già scritto, prove con foto, punteggio della casa. Bianco e arancione Mama, DM Sans, grande m del marchio, pulsante Calcola il tuo prezzo in 1 minuto.">
+<link rel="preload" as="image" href="tour/h_0.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
 <style>
@@ -13,7 +31,7 @@
    PICTURE: each card leads with one big drawing, number or verdict; the orange m backdrop frames the card.
    COLOUR and TYPE: Mama orange #D73E17, white, ink #212121, greys; DM Sans, two line titles with orange second line.
    LAYOUT: landing page; the tool opens as a phone sized story deck centred on orange, full screen on phones. */
-:root{color-scheme:light;--o:#D73E17;--ink:#212121;--k:#000;--g:#BFBFBF;--l:#E6E6E6;--n:#8A8A8A}
+:root{color-scheme:light;--o:#D73E17;--ink:#212121;--k:#000;--g:#BFBFBF;--l:#E6E6E6;--n:#6B6B6B}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{margin:0;background:#fff;color:var(--k);font:17px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
@@ -26,13 +44,16 @@ a{color:var(--k)}
 .btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--g)}
 button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,label:focus-within{outline:3px solid var(--o);outline-offset:3px}
 .lg{display:inline-flex;border:1.5px solid var(--g);border-radius:999px;overflow:hidden;flex:none}
-.lg button{background:#fff;border:0;font:700 13px "DM Sans",sans-serif;padding:0 12px;min-height:36px;min-width:44px;cursor:pointer;color:var(--ink)}
+.skip{position:absolute;left:12px;top:-80px;z-index:100;background:#fff;color:var(--ink);font-weight:700;padding:12px 18px;border-radius:12px;min-height:44px}.skip:focus{top:12px}
+#main:focus{outline:0}
+.lg button{background:#fff;border:0;font:700 13px "DM Sans",sans-serif;padding:0 12px;min-height:44px;min-width:44px;cursor:pointer;color:var(--ink)}
 .lg button[aria-pressed=true]{background:var(--ink);color:#fff}
 .note{font-size:13px;color:var(--n);margin-top:10px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
+<a class="skip" href="#main" data-t="skip">Vai al contenuto</a>
 
 <style>
 header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--l)}
@@ -40,7 +61,8 @@ header .wrap{display:flex;align-items:center;gap:18px;min-height:72px}
 header img{height:30px;width:auto;display:block}
 header nav{display:flex;gap:22px;margin-left:auto;align-items:center}
 header nav a{text-decoration:none;font-weight:500;font-size:15px}
-header nav .btn{min-height:42px;padding:8px 20px;font-size:15px}
+header>.wrap>a{display:inline-flex;align-items:center;min-height:44px}
+header nav .btn{min-height:44px;padding:8px 20px;font-size:15px}
 @media(max-width:900px){header nav a:not(.btn){display:none}}
 @media(max-width:520px){header img{height:24px}header nav .btn{display:none}}
 </style>
@@ -52,14 +74,17 @@ header nav .btn{min-height:42px;padding:8px 20px;font-size:15px}
 </div></header>
 
 <style>
-.hero{position:relative;padding:clamp(28px,5vw,64px) 0 clamp(40px,6vw,80px);overflow:hidden}
-.hero>svg{position:absolute;right:-16vw;top:-30px;width:min(1000px,92vw);fill:var(--o);opacity:.05;pointer-events:none}
+/* The first screen is the home itself: title and entry panel lie over the opening picture of the tour (see .tour-cover) */
 .hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px);align-items:center}
-.hero h1{font-size:clamp(36px,5vw,56px)}
-.lead{font-size:19px;color:var(--ink);margin:18px 0 0;max-width:30em}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px;font-size:15px;color:var(--ink);max-width:30em}
-.facts b{display:block;font-size:22px;color:var(--o)}
+.hero h1{font-size:clamp(36px,5vw,56px);color:#fff}.hero h1 span{color:#FF7B52}
+.lead{font-size:19px;color:#f2f2f2;margin:18px 0 0;max-width:30em}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px;font-size:15px;color:#ececec;max-width:30em}
+.facts b{display:block;font-size:22px;color:#FF9C7C}
+.hero .btn.ghost{margin-top:26px;background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.75);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.hero .btn.ghost:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.entry{background:#fff;color:var(--ink);border-radius:28px;padding:clamp(18px,2.2vw,28px);box-shadow:0 30px 80px rgba(0,0,0,.5)}
 @media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.facts{gap:12px;margin-top:22px}.facts b{font-size:19px}.lead{font-size:17px;margin-top:14px}}
 .entry h2{font-size:22px;margin-bottom:14px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 @media(max-width:520px){.grid{grid-template-columns:minmax(0,1fr)}}
@@ -84,36 +109,19 @@ header nav .btn{min-height:42px;padding:8px 20px;font-size:15px}
 .orl{display:flex;align-items:center;gap:12px;margin:6px 0 12px;font-size:14px;font-weight:500;color:var(--n)}
 .orl::before,.orl::after{content:"";flex:1;height:1px;background:var(--l)}
 </style>
-<section class="hero" id="top">
-  <svg viewBox="-10 -30 1640 1300" aria-hidden="true"><use href="#mpath"/></svg>
-  <div class="wrap">
-    <div>
-      <h1 data-t="h1">Un problema in casa?<span>Risolto in 3 minuti</span></h1>
-      <p class="lead" data-t="lead">Ti diciamo cosa fare adesso, cosa sistemi da solo e chi deve pagare. Poi scriviamo noi il messaggio per il proprietario, il vicino o l'amministratore.</p>
-      <div class="facts" data-t="facts"><div><b>0 €</b>sempre, senza account</div><div><b>3 minuti</b>dal problema alla soluzione</div><div><b>1 verdetto</b>chiaro su chi paga</div></div>
-      <a class="btn ghost" href="#visita" data-t="tr_go" style="margin-top:22px">Oppure visita la casa e trova il problema ↓</a>
-    </div>
-    <div class="entry">
-      <h2 data-t="eh">Cosa succede in casa?</h2>
-      <label class="photobtn"><span class="cam" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><span data-t="ph_b"><b>Fotografa il problema</b><small>Lo riconosciamo dalla foto e ti guidiamo passo per passo</small></span><input class="vh" type="file" id="snap" accept="image/*" capture="environment"></label>
-      <label class="gal"><span data-t="ph_g">oppure carica una foto dalla galleria</span><input class="vh" type="file" id="snap2" accept="image/*"></label>
-      <p class="note" data-t="ph_inf" style="margin:0 0 4px">La foto la analizza un'intelligenza artificiale solo per riconoscere il problema. Non la conserviamo.</p>
-      <p class="orl" data-t="ph_or">oppure scegli tu</p>
-      <div class="grid" id="picks"></div>
-      <button class="pick scorebtn" data-score="1"><span class="big">?/100</span><span data-t="sb"><b>Quanto è al sicuro la tua casa?</b><small>Cinque domande, un punteggio e le tre cose da fare prima dell'inverno</small></span></button>
-    </div>
-  </div>
-</section>
-
 <style>
 header{transition:transform .3s}
 body.in-tour header{transform:translateY(-100%)}
-.tour{position:relative;border-top:1px solid var(--l);background:#0b0b0b;color:#fff;scroll-margin-top:-80px}
+/* One block: the stage with the picture is pinned from the very top of the page. The cover (title and entry panel) scrolls
+   away over it like any page; where it ends the walk begins (row 2, the track). */
+.tour{position:relative;background:#0b0b0b;color:#fff;display:grid;grid-template-columns:minmax(0,1fr)}
+.tour-cover{grid-area:1/1/2/2;position:relative;z-index:5;min-height:calc(100vh - 73px);min-height:calc(100dvh - 73px);display:grid;align-items:center;padding:clamp(24px,4vw,56px) 0 clamp(72px,10vw,120px);background:linear-gradient(to bottom,rgba(10,10,10,.68),rgba(10,10,10,.62) 58%,rgba(10,10,10,0))}
+.tour.static .tour-cover{min-height:0;padding-bottom:clamp(32px,5vw,56px);background:linear-gradient(rgba(10,10,10,.66),rgba(10,10,10,.8)),url(tour/h_0.webp) center/cover}.tour.static .tour-cover .btn.ghost{display:none}
 /* opening shot: the title lies over the first picture and fades as soon as the walk starts */
-.tour-intro{position:sticky;top:0;z-index:4;height:100vh;height:100dvh;margin-bottom:-100vh;margin-bottom:-100dvh;display:grid;align-items:end;background:linear-gradient(to top,rgba(0,0,0,.86),rgba(0,0,0,.42) 50%,rgba(0,0,0,.08) 82%);transition:opacity .4s,visibility .4s}
+.tour-intro{grid-area:2/1/3/2;align-self:start;position:sticky;top:0;z-index:4;height:100vh;height:100dvh;display:grid;align-items:end;background:linear-gradient(to top,rgba(0,0,0,.86),rgba(0,0,0,.42) 50%,rgba(0,0,0,.08) 82%,rgba(0,0,0,0));transition:opacity .4s,visibility .4s}
 .tour-intro.off{opacity:0;visibility:hidden}
 .tour-intro .wrap{width:100%;display:grid;gap:12px;justify-items:start;padding-bottom:clamp(88px,13vh,128px)}
-.tour-intro h2{color:#fff;font-size:clamp(36px,5.4vw,72px);margin:0}
+.tour-intro h2{color:#fff;font-size:clamp(28px,3.4vw,46px);margin:0}.tour-intro h2 span{color:#FF7B52}
 .tour-intro p{margin:0;max-width:56ch;color:#ececec}
 .tour-intro a{color:#fff;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
 .tour-k{font:700 13px "DM Sans",sans-serif!important;letter-spacing:.1em;text-transform:uppercase;color:#ffb8a3!important}
@@ -124,8 +132,8 @@ body.in-tour header{transform:translateY(-100%)}
 @keyframes tourBob{50%{transform:translateY(6px)}}
 .tour-ai{font-size:13px!important;color:#bdbdbd!important}
 /* the stage fills the whole screen while the page scrolls through the track */
-.tour-track{height:900vh;position:relative}
-.tour-stage{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;background:#000}
+.tour-track{grid-area:2/1/3/2;height:900vh;scroll-margin-top:-80px}
+.tour-stage{grid-area:1/1/3/2;align-self:start;z-index:0;position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;background:#000}
 .tour-view{position:absolute;inset:0;overflow:hidden}
 .tour-view canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .tour-hi{position:absolute;max-width:none;opacity:0;transition:opacity .14s ease-out;pointer-events:none}
@@ -167,7 +175,7 @@ body.in-tour header{transform:translateY(-100%)}
 .ts .tc-c strong{color:var(--ink);font-size:16px}
 .ts .tc-c small{flex-basis:100%;font-size:12.5px;color:#666}
 .ts .tc-v{background:#f6f3ee;border-radius:14px;padding:4px 12px;margin-top:2px}
-.ts .tc-v summary{font:700 14px "DM Sans",sans-serif;color:var(--ink);min-height:40px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;list-style:none}
+.ts .tc-v summary{font:700 14px "DM Sans",sans-serif;color:var(--ink);min-height:44px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;list-style:none}
 .ts .tc-v summary::-webkit-details-marker{display:none}
 .ts .tc-v summary::after{content:"+";font-size:20px;font-weight:500}
 .ts .tc-v[open] summary::after{content:"–"}
@@ -187,26 +195,46 @@ body.in-tour header{transform:translateY(-100%)}
 @media(max-aspect-ratio:4/5){
  .tour-view{inset:0 0 auto 0;height:58%}
  .tour-card{overflow:hidden}.tour-card:has(details[open]){overflow:auto}
- .tour-card{left:0;right:0;bottom:0;width:auto;height:45%;max-height:none;border-radius:22px 22px 0 0;padding:16px 18px 12px;box-shadow:0 -10px 30px rgba(0,0,0,.35);align-content:start;gap:5px}
+ .tour-card{left:0;right:0;bottom:0;width:auto;height:auto;min-height:45%;max-height:62%;border-radius:22px 22px 0 0;padding:16px 18px 18px;box-shadow:0 -10px 30px rgba(0,0,0,.35);align-content:start;gap:5px}
  .tour-card.ts>b{font-size:21px}.tour-card .tc-d,.tour-card .tc-c small{display:none}
  .tour-card .tc-a{flex-wrap:nowrap;gap:12px}.tour-card .tc-a .btn{padding-inline:16px;font-size:15px;white-space:nowrap}.tour-card .tc-q{font-size:14px}
  .tour-plan{display:none}
- .tour-top{left:10px;top:12px}.tour-exit{right:10px;top:12px;font-size:13px;padding:0 12px}.tour-room span{display:none}.tour-room{font-size:11.5px;letter-spacing:.06em;padding:0 12px;min-height:44px;display:flex;align-items:center}
+ .tour-top{left:10px;top:12px}.tour-exit{right:10px;top:12px;font-size:13px;padding:0 12px}.tour-room span{display:none}.tour-room{font-size:12px;letter-spacing:.06em;padding:0 12px;min-height:44px;display:flex;align-items:center}
  .tour-dots{left:0;right:0;top:auto;bottom:45%;transform:none;display:flex;justify-content:center;margin-bottom:10px}
  .tour-intro{background:linear-gradient(to top,rgba(0,0,0,.94),rgba(0,0,0,.9) 40%,rgba(0,0,0,.1) 78%)}
 }
 /* reduced motion: no walk, six fixed sheets instead */
-.tour-static{display:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding-bottom:48px}
+.tour-static{grid-area:3/1/4/2;display:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding-bottom:48px}
 .tour-static figure{margin:0;background:#fff;color:var(--ink);border-radius:20px;overflow:hidden;display:grid}
 .tour-static img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
 .tour-static figcaption{padding:14px 16px 18px}
 .tour-static .btn{padding:8px 18px}
-.tour.static .tour-track,.tour.static .tour-hint{display:none}.tour.static .tour-static{display:grid}
+.tour.static .tour-track,.tour.static .tour-stage,.tour.static .tour-hint{display:none}.tour.static .tour-static{display:grid}
 .tour.static .tour-intro{position:static;height:auto;margin:0;background:none;display:block}.tour.static .tour-intro .wrap{padding-block:clamp(36px,5vw,64px) 24px}
 @media(max-width:900px){.tour-static{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.tour-static{grid-template-columns:minmax(0,1fr)}}
 </style>
+<main id="main" tabindex="-1">
 <section class="tour" id="visita" aria-labelledby="tour-h">
+  <div class="tour-cover hero" id="top">
+  <div class="wrap">
+      <div>
+        <h1 data-t="h1">Un problema in casa?<span>Risolto in 3 minuti</span></h1>
+        <p class="lead" data-t="lead">Ti diciamo cosa fare adesso, cosa sistemi da solo e chi deve pagare. Poi scriviamo noi il messaggio per il proprietario, il vicino o l'amministratore.</p>
+        <div class="facts" data-t="facts"><div><b>0 €</b>sempre, senza account</div><div><b>3 minuti</b>dal problema alla soluzione</div><div><b>1 verdetto</b>chiaro su chi paga</div></div>
+        <a class="btn ghost" href="#tourTrack" data-t="tr_go">Oppure entra nella casa e trovalo lì ↓</a>
+      </div>
+      <div class="entry">
+        <h2 data-t="eh">Cosa succede in casa?</h2>
+        <label class="photobtn"><span class="cam" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><span data-t="ph_b"><b>Fotografa il problema</b><small>Lo riconosciamo dalla foto e ti guidiamo passo per passo</small></span><input class="vh" type="file" id="snap" accept="image/*" capture="environment"></label>
+        <label class="gal"><span data-t="ph_g">oppure carica una foto dalla galleria</span><input class="vh" type="file" id="snap2" accept="image/*"></label>
+        <p class="note" data-t="ph_inf" style="margin:0 0 4px">La foto la analizza un'intelligenza artificiale solo per riconoscere il problema. Non la conserviamo.</p>
+        <p class="orl" data-t="ph_or">oppure scegli tu</p>
+        <div class="grid" id="picks"></div>
+        <button class="pick scorebtn" data-score="1"><span class="big">?/100</span><span data-t="sb"><b>Quanto è al sicuro la tua casa?</b><small>Cinque domande, un punteggio e le tre cose da fare prima dell'inverno</small></span></button>
+      </div>
+    </div>
+  </div>
   <div class="tour-intro" id="tourIntro"><div class="wrap">
     <p class="tour-k" data-t="tr_k">Visita virtuale</p>
     <h2 id="tour-h" data-t="tr_h">Entra in casa.<span>Trova il tuo problema.</span></h2>
@@ -216,17 +244,16 @@ body.in-tour header{transform:translateY(-100%)}
     <a href="#cosa" data-t="tr_skip">Salta la visita</a>
     <p class="tour-ai" data-t="tr_ai"></p>
   </div></div>
-  <div class="tour-track" id="tourTrack">
-    <div class="tour-stage pre" id="tourStage">
-      <div class="tour-view"><canvas id="tourCv" aria-hidden="true"></canvas><img class="tour-hi" id="tourHi" alt="" aria-hidden="true" decoding="async"></div>
-      <div class="tour-pin" id="tourPin" aria-hidden="true"></div>
-      <div class="tour-top"><div class="tour-room" id="tourRoom" aria-hidden="true"></div><div class="tour-plan" id="tourPlan" aria-hidden="true"></div></div>
-      <a class="tour-exit" href="#cosa" data-t="tr_exit">Esci dalla visita ✕</a>
-      <div class="tour-card ts" id="tourCard" aria-live="polite"></div>
-      <ol class="tour-dots" id="tourDots"></ol>
-      <div class="tour-bar" id="tourBar" aria-hidden="true"></div>
-    </div>
+  <div class="tour-stage pre" id="tourStage">
+    <div class="tour-view"><canvas id="tourCv" aria-hidden="true"></canvas><img class="tour-hi" id="tourHi" alt="" aria-hidden="true" decoding="async"></div>
+    <div class="tour-pin" id="tourPin" aria-hidden="true"></div>
+    <div class="tour-top"><div class="tour-room" id="tourRoom" aria-hidden="true"></div><div class="tour-plan" id="tourPlan" aria-hidden="true"></div></div>
+    <a class="tour-exit" href="#cosa" data-t="tr_exit">Esci dalla visita ✕</a>
+    <div class="tour-card ts" id="tourCard" aria-live="polite"></div>
+    <ol class="tour-dots" id="tourDots"></ol>
+    <div class="tour-bar" id="tourBar" aria-hidden="true"></div>
   </div>
+  <div class="tour-track" id="tourTrack" aria-hidden="true"></div>
   <div class="wrap tour-static" id="tourStatic"></div>
 </section>
 
@@ -323,6 +350,7 @@ footer{padding:40px 0 48px;font-size:14px;color:var(--ink)}
 footer .wrap{display:flex;gap:24px 48px;flex-wrap:wrap}
 footer p{margin:0 0 6px}
 .linkb{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
+footer .linkb,footer p a{display:inline-flex;align-items:center;min-height:44px}
 #panel{display:none;margin-top:28px;border-top:1px solid var(--l);padding-top:20px}
 #panel.show{display:block}
 .bars2 div{display:grid;grid-template-columns:12em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14px;margin:6px 0}
@@ -337,6 +365,8 @@ footer p{margin:0 0 6px}
   <p data-t="g_p">Mama è un'assicurazione per la casa. Questo strumento resta gratis anche se non compri niente. Una cosa onesta: nessuna polizza copre un danno già successo. Per questo conviene pensarci prima.</p>
   <a class="btn" data-cta="footer" href="#" data-t="cta">Calcola il tuo prezzo in 1 minuto</a>
 </div></section>
+</main>
+
 <footer><div class="wrap">
   <div><img src="data:image/png;base64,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" alt="mama" style="height:26px;width:auto"><p style="margin-top:10px"><b>Insurance,</b> made simple</p><p>mamainsurance.it</p></div>
   <div style="max-width:38em"><p data-t="f_p">Prototipo realizzato per il caso BDD4 con Mama Insurance. Le indicazioni sono generali: per gas, elettricità e lavori strutturali chiama sempre un professionista. Emergenze: 112.</p><p><button class="linkb" data-a="priv" data-t="f_priv">Informativa privacy</button> · <a href="#squadra" data-t="f_fun">Dati del funnel</a></p></div>
@@ -359,6 +389,7 @@ footer p{margin:0 0 6px}
 .stop .lg{margin-left:auto}
 .xb{background:none;border:0;min-width:44px;min-height:44px;font:700 24px/1 "DM Sans",sans-serif;color:var(--ink);cursor:pointer}
 .card{flex:1;display:flex;flex-direction:column;min-height:0;animation:in .25s ease-out}
+.card:focus,#scr h2:focus{outline:0}
 @keyframes in{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
 .card.bk{animation-name:inb}@keyframes inb{from{opacity:0;transform:translateX(-18px)}}
 .vis{flex:none;height:clamp(150px,30dvh,250px);position:relative;display:grid;place-items:center;background:#F6F6F6;overflow:hidden;cursor:pointer;user-select:none}
@@ -405,7 +436,7 @@ details pre{white-space:pre-wrap;font:15px/1.5 "DM Sans",sans-serif;background:#
 .price{font-size:15px;color:var(--ink)}.price b{font-size:22px;color:var(--o)}
 .box{border-top:1px solid var(--l);margin-top:18px;padding-top:16px}
 .box h3{font-size:19px;margin-bottom:6px}
-.consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin-top:10px;color:var(--ink);cursor:pointer}
+.consent{display:flex;gap:10px;align-items:center;min-height:44px;font-size:14px;margin-top:6px;color:var(--ink);cursor:pointer}
 .consent input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--o)}
 .or h3,.or h2{color:#fff}.or .btn{background:#fff;color:var(--o)}.or .note{color:#fff;opacity:.9}
 .meter{height:12px;border-radius:6px;background:var(--l);margin:6px 0 16px}.meter i{display:block;height:100%;border-radius:6px;background:var(--o)}
@@ -440,7 +471,7 @@ details pre{white-space:pre-wrap;font:15px/1.5 "DM Sans",sans-serif;background:#
     <div id="scr" style="flex:1;display:flex;min-height:0"></div>
   </div>
 </div>
-<div id="pv" role="dialog" aria-modal="true"><div class="sh" id="pvb"></div></div>
+<div id="pv" role="dialog" aria-modal="true" aria-label="Privacy"><div class="sh" id="pvb"></div></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="mpath" d="M1351.84 1263.53C1282.51 1226.67 1213.17 1189.81 1143.84 1152.7C1207.66 1029.72 1270.67 905.514 1315.5 775.399C1349.37 677.375 1381.870 575.638 1382.37 471.991C1382.81 395.502 1362.66 310.167 1299.6 257.501C1228.29 198.007 1135.66 206.165 1043.640 277.092C852.863 423.804 813.985 665.665 715.297 861.028C696.069 899.245 674.131 976.125 620.723 979.337C537.203 984.091 482.806 932.512 481.955 856.295C481.055 806.485 518.71 612.977 518.069 562.913C517.272 518.833 509.223 464.917 476.891 430.626C438.155 389.973 368.358 399.960 328.622 434.563C297.658 461.532 280.525 499.711 268.371 537.799C239.588 627.509 234.471 721.523 237.457 814.393C237.795 833.072 255.715 1041.77 253.366 1042.31L14.3624 1087C0.26013 1089.75 -5.72456 874.362 6.92587 689.528C16.0082 553.838 58.6867 406.327 160.076 302.594C238.047 222.704 342.959 183.431 463.881 188.959C599.492 195.218 672.484 275.109 711.219 373.808C807.212 159.809 945.824 41.9469 1142.52 5.74137C1299.77 -23.2709 1465.88 60.6608 1545.26 190.013C1629.52 327.497 1622.91 498.269 1590.35 654.815C1546.23 867.626 1459.23 1071.49 1351.58 1263.78L1351.83 1263.78L1351.84 1263.53Z"/></defs></svg>
 
@@ -635,7 +666,7 @@ en:[
 
 const TAG='utm_source=mama_tools&utm_medium=aiuto_casa&utm_campaign=albert_bdd',BASE='https://www.mamainsurance.it/?'+TAG,QUOTE='https://www.mamainsurance.it/it/quote?'+TAG;
 const T={it:{
- n1:'Cosa ottieni',n2:'Gratis e con la polizza',n3:'Chi paga cosa',n4:'Calcola il tuo prezzo',cta:'Calcola il tuo prezzo in 1 minuto',
+ skip:'Vai al contenuto',n1:'Cosa ottieni',n2:'Gratis e con la polizza',n3:'Chi paga cosa',n4:'Calcola il tuo prezzo',cta:'Calcola il tuo prezzo in 1 minuto',
  h1:'Un problema in casa?<span>Risolto in 3 minuti</span>',lead:'Ti diciamo cosa fare adesso, cosa sistemi da solo e chi deve pagare. Poi scriviamo noi il messaggio per il proprietario, il vicino o l\'amministratore.',
  facts:'<div><b>0 €</b>sempre, senza account</div><div><b>3 minuti</b>dal problema alla soluzione</div><div><b>1 verdetto</b>chiaro su chi paga</div>',
  eh:'Cosa succede in casa?',sb:'<b>Quanto è al sicuro la tua casa?</b><small>Cinque domande, un punteggio e le tre cose da fare prima dell\'inverno</small>',
@@ -669,7 +700,7 @@ const T={it:{
  cal_h:'Il tuo calendario di casa',cal:[['Ottobre','Controllo della caldaia'],['Novembre','Sfiata i termosifoni'],['Ogni mese','Prova il salvavita'],['Primavera','Controlla il silicone di doccia e lavandini']],cal_n:'Con una polizza Mama il calendario diventa personale, con i promemoria tutto l\'anno.',
  gap_h:'Il punto più scoperto',gap_p:'Se una perdita bagna il vicino, o un incendio rovina le tue cose, oggi paghi tu. Una polizza Casa con Responsabilità Civile parte da 9,90 € al mese.',share:'Condividi il punteggio',share_t:p=>'La mia casa ha fatto '+p+'/100 al controllo di Mama. Prova anche tu, è gratis.',shared:'Copiato: incollalo in chat a chi vuoi.',
  ph_b:'<b>Fotografa il problema</b><small>Lo riconosciamo dalla foto e ti guidiamo passo per passo</small>',ph_g:'oppure carica una foto dalla galleria',ph_or:'oppure scegli tu',
- tr_go:'Oppure visita la casa e trova il problema ↓',tr_h:'Entra in casa.<span>Trova il tuo problema.</span>',tr_skip:'Salta la visita',tr_hint:'Scorri per entrare ↓',tr_k:'Visita virtuale',tr_spec:['Bilocale','66 m²','4 stanze','6 guasti da scoprire'],tr_p:'Ti facciamo fare il giro come in agenzia. Solo che qui ti mostriamo anche quello che di solito non si vede: sei guasti tipici, cosa fare, chi paga e come essere coperto.',tr_ai:'Immagini illustrative create con l\'AI, non foto di sinistri reali.',tr_room:'Stanza {a} di {b}',tr_prob:'Guasto {a} di {b}',tr_cost:'Se serve un professionista:',tr_cov:'Come essere coperto',tr_exit:'Esci dalla visita ✕',tr_cta:'Risolvilo ora, gratis',tr_q:'Calcola il tuo prezzo',tr_disc:'Indicazioni generali, non una consulenza: coperture e limiti dipendono dalle condizioni di polizza.',tr_rooms:['Soggiorno','Cucina','Bagno','Camera da letto'],
+ tr_go:'Oppure entra nella casa e trovalo lì ↓',tr_h:'Entra in casa.<span>Trova il tuo problema.</span>',tr_skip:'Salta la visita',tr_hint:'Scorri per entrare ↓',tr_k:'Visita virtuale',tr_spec:['Bilocale','66 m²','4 stanze','6 guasti da scoprire'],tr_p:'Ti facciamo fare il giro come in agenzia. Solo che qui ti mostriamo anche quello che di solito non si vede: sei guasti tipici, cosa fare, chi paga e come essere coperto.',tr_ai:'Immagini illustrative create con l\'AI, non foto di sinistri reali.',tr_room:'Stanza {a} di {b}',tr_prob:'Guasto {a} di {b}',tr_cost:'Se serve un professionista:',tr_cov:'Come essere coperto',tr_exit:'Esci dalla visita ✕',tr_cta:'Risolvilo ora, gratis',tr_q:'Calcola il tuo prezzo',tr_disc:'Indicazioni generali, non una consulenza: coperture e limiti dipendono dalle condizioni di polizza.',tr_rooms:['Soggiorno','Cucina','Bagno','Camera da letto'],
  ph_inf:'La foto la analizza un\'intelligenza artificiale solo per riconoscere il problema. Non la conserviamo.',ph_ai:'Riconoscimento automatico: può sbagliare e non sostituisce un tecnico. Per gas ed elettricità chiama sempre un professionista.',
  ph_lbl:'La tua foto',ph_wait:'Sto guardando la foto',ph_wait_p:'Ci vogliono pochi secondi.',ph_priv:'La foto serve solo a riconoscere il problema: la analizza un servizio di intelligenza artificiale e noi non la conserviamo.',
  ph_got:'Riconosciuto dalla foto',ph_conf:{alta:'Ne siamo abbastanza sicuri. Nelle prossime schede controlli tu.',media:'È probabile, ma controlla tu nelle prossime schede.'},
@@ -677,9 +708,9 @@ const T={it:{
  ph_unk:'Non riesco a riconoscerlo',ph_unk_p:'Dalla foto non capiamo con sicurezza di quale problema si tratta. Scegli tu dalla lista: la foto resta tra le prove.',
  ph_err:'La foto non è passata',ph_err_p:'Controlla la connessione e riprova, oppure scegli tu dalla lista.',ph_busy:'In questo momento siamo molto richiesti. Riprova tra un minuto, oppure scegli tu dalla lista.',ph_retry:'Riprova',ph_bad:'Non riusciamo ad aprire questa foto. Prova con un\'altra.',
  ph_warn:'Nella foto vediamo un possibile pericolo. Alla prossima domanda rispondi con attenzione.',sug:'Dalla tua foto',
- priv:'<h2>Informativa privacy</h2><p class="note" style="margin:0 0 10px">Bozza per il prototipo, da far approvare a Mama prima del lancio.</p><h3>Chi tratta i dati</h3><p>Tomorrow Labs S.r.l., la società del marchio Mama Insurance.</p><h3>Per usare lo strumento</h3><p>Non ti chiediamo niente. Le foto delle prove, le note e i messaggi restano sul tuo dispositivo e non li riceviamo.</p><h3>Se fotografi il problema</h3><p>La foto passa dal nostro server a Mistral AI (Francia), che fornisce il modello di intelligenza artificiale che la analizza, solo per riconoscere il problema. Non la salviamo e non la usiamo per altro. Evita di inquadrare persone o documenti.</p><h3>Statistiche</h3><p>Contiamo in forma anonima quante persone arrivano a ogni passaggio, per migliorare lo strumento. Niente cookie di profilazione.</p><h3>Se chiedi il promemoria</h3><p>Usiamo la tua email solo per mandarti il promemoria d\'inverno. Base: il tuo consenso. Se spunti anche la seconda casella, ti mandiamo consigli e offerte di Mama. Sono due scelte separate: puoi dire sì alla prima e no alla seconda.</p><h3>Per quanto tempo</h3><p>Fino a quando ritiri il consenso, con il link in ogni email o scrivendoci.</p><h3>I tuoi diritti</h3><p>Puoi chiedere di vedere, correggere o cancellare i tuoi dati, opporti al loro uso e fare reclamo al Garante per la protezione dei dati personali. Scrivi a support@mamainsurance.it.</p><h3>Il preventivo</h3><p>Quando vai su mamainsurance.it vale l\'informativa del sito di Mama.</p><button class="btn" data-a="pvclose" style="margin-top:14px;width:100%">Ho capito</button>'
+ priv:'<h2>Informativa privacy</h2><p class="note" style="margin:0 0 10px">Bozza per il prototipo, da far approvare a Mama prima del lancio.</p><h3>Chi tratta i dati</h3><p>Tomorrow Labs S.r.l., la società del marchio Mama Insurance.</p><h3>Per usare lo strumento</h3><p>Non ti chiediamo niente. Le foto delle prove, le note e i messaggi restano sul tuo dispositivo e non li riceviamo.</p><h3>Se fotografi il problema</h3><p>La foto passa dal nostro server a Cloudflare, la società che ospita questo sito, dove la analizza un modello di intelligenza artificiale di Mistral, solo per riconoscere il problema. Se quel servizio non risponde, la analizza direttamente Mistral AI (Francia). Non la salviamo e non la usiamo per altro. Evita di inquadrare persone o documenti.</p><h3>Statistiche</h3><p>Contiamo in forma anonima quante persone arrivano a ogni passaggio, per migliorare lo strumento. Niente cookie di profilazione.</p><h3>Se chiedi il promemoria</h3><p>Usiamo la tua email solo per mandarti il promemoria d\'inverno. Base: il tuo consenso. Se spunti anche la seconda casella, ti mandiamo consigli e offerte di Mama. Sono due scelte separate: puoi dire sì alla prima e no alla seconda.</p><h3>Per quanto tempo</h3><p>Fino a quando ritiri il consenso, con il link in ogni email o scrivendoci.</p><h3>I tuoi diritti</h3><p>Puoi chiedere di vedere, correggere o cancellare i tuoi dati, opporti al loro uso e fare reclamo al Garante per la protezione dei dati personali. Scrivi a support@mamainsurance.it.</p><h3>Il preventivo</h3><p>Quando vai su mamainsurance.it vale l\'informativa del sito di Mama.</p><button class="btn" data-a="pvclose" style="margin-top:14px;width:100%">Ho capito</button>'
 },en:{
- n1:'What you get',n2:'Free and with a policy',n3:'Who pays for what',n4:'Get your price',cta:'Get your price in 1 minute',
+ skip:'Skip to content',n1:'What you get',n2:'Free and with a policy',n3:'Who pays for what',n4:'Get your price',cta:'Get your price in 1 minute',
  h1:'A problem at home?<span>Sorted in 3 minutes</span>',lead:'We tell you what to do now, what you can fix yourself and who should pay. Then we write the message to your landlord, neighbour or building manager.',
  facts:'<div><b>€0</b>always, no account</div><div><b>3 minutes</b>from problem to fix</div><div><b>1 verdict</b>on who pays</div>',
  eh:'What\'s going on at home?',sb:'<b>How safe is your home?</b><small>Five questions, a score and the three things to do before winter</small>',
@@ -713,7 +744,7 @@ const T={it:{
  cal_h:'Your home calendar',cal:[['October','Boiler check'],['November','Bleed the radiators'],['Every month','Test the circuit breaker'],['Spring','Check the sealant around shower and sinks']],cal_n:'With a Mama policy the calendar becomes personal, with reminders all year.',
  gap_h:'Your biggest gap',gap_p:'If a leak wets your neighbour, or a fire ruins your things, today you pay. A Home policy with Liability cover starts at €9.90 a month.',share:'Share your score',share_t:p=>'My home scored '+p+'/100 on Mama\'s check. Try it too, it\'s free.',shared:'Copied: paste it in a chat.',
  ph_b:'<b>Take a photo of the problem</b><small>We recognise it from the photo and guide you step by step</small>',ph_g:'or upload a photo from your gallery',ph_or:'or choose yourself',
- tr_go:'Or walk through the home and find your problem ↓',tr_h:'Step inside.<span>Find your problem.</span>',tr_skip:'Skip the tour',tr_hint:'Scroll to step inside ↓',tr_k:'Virtual tour',tr_spec:['One-bed flat','66 m²','4 rooms','6 faults to find'],tr_p:'We show you round like an estate agent would. Except here you also see what usually stays hidden: six typical faults, what to do, who pays and how to be covered.',tr_ai:'Illustrative images made with AI, not photos of real claims.',tr_room:'Room {a} of {b}',tr_prob:'Fault {a} of {b}',tr_cost:'If you need a professional:',tr_cov:'How to be covered',tr_exit:'Exit the tour ✕',tr_cta:'Fix it now, free',tr_q:'Get your price',tr_disc:'General guidance, not advice: cover and limits depend on the policy terms.',tr_rooms:['Living room','Kitchen','Bathroom','Bedroom'],
+ tr_go:'Or step into the home and find it there ↓',tr_h:'Step inside.<span>Find your problem.</span>',tr_skip:'Skip the tour',tr_hint:'Scroll to step inside ↓',tr_k:'Virtual tour',tr_spec:['One-bed flat','66 m²','4 rooms','6 faults to find'],tr_p:'We show you round like an estate agent would. Except here you also see what usually stays hidden: six typical faults, what to do, who pays and how to be covered.',tr_ai:'Illustrative images made with AI, not photos of real claims.',tr_room:'Room {a} of {b}',tr_prob:'Fault {a} of {b}',tr_cost:'If you need a professional:',tr_cov:'How to be covered',tr_exit:'Exit the tour ✕',tr_cta:'Fix it now, free',tr_q:'Get your price',tr_disc:'General guidance, not advice: cover and limits depend on the policy terms.',tr_rooms:['Living room','Kitchen','Bathroom','Bedroom'],
  ph_inf:'An AI analyses the photo only to recognise the problem. We don\'t keep it.',ph_ai:'Automatic recognition: it can be wrong and doesn\'t replace a technician. For gas and electrics always call a professional.',
  ph_lbl:'Your photo',ph_wait:'Looking at your photo',ph_wait_p:'It takes a few seconds.',ph_priv:'The photo is only used to recognise the problem: an AI service analyses it and we don\'t keep it.',
  ph_got:'Recognised from your photo',ph_conf:{alta:'We\'re fairly sure. You\'ll check the details on the next cards.',media:'It\'s likely, but check it yourself on the next cards.'},
@@ -721,7 +752,7 @@ const T={it:{
  ph_unk:'We can\'t recognise it',ph_unk_p:'From the photo we can\'t tell for sure which problem it is. Choose from the list: the photo stays with your evidence.',
  ph_err:'The photo didn\'t go through',ph_err_p:'Check your connection and try again, or choose from the list.',ph_busy:'We\'re very busy right now. Try again in a minute, or choose from the list.',ph_retry:'Try again',ph_bad:'We can\'t open this photo. Try another one.',
  ph_warn:'We can see a possible hazard in the photo. Answer the next question carefully.',sug:'From your photo',
- priv:'<h2>Privacy notice</h2><p class="note" style="margin:0 0 10px">Draft for the prototype, to be approved by Mama before launch.</p><h3>Who handles the data</h3><p>Tomorrow Labs S.r.l., the company behind the Mama Insurance brand.</p><h3>To use the tool</h3><p>We ask for nothing. Evidence photos, notes and messages stay on your device and never reach us.</p><h3>If you take a photo of the problem</h3><p>The photo goes through our server to Mistral AI (France), which provides the AI model that analyses it, only to recognise the problem. We don\'t store it or use it for anything else. Avoid framing people or documents.</p><h3>Statistics</h3><p>We count anonymously how many people reach each step, to improve the tool. No profiling cookies.</p><h3>If you ask for the reminder</h3><p>We use your email only to send the winter reminder. Legal basis: your consent. If you also tick the second box, we send you tips and offers from Mama. These are two separate choices: you can say yes to the first and no to the second.</p><h3>How long</h3><p>Until you withdraw consent, with the link in every email or by writing to us.</p><h3>Your rights</h3><p>You can ask to see, correct or delete your data, object to its use, and complain to the Italian Data Protection Authority (Garante). Write to support@mamainsurance.it.</p><h3>The quote</h3><p>On mamainsurance.it, Mama\'s own privacy notice applies.</p><button class="btn" data-a="pvclose" style="margin-top:14px;width:100%">Got it</button>'
+ priv:'<h2>Privacy notice</h2><p class="note" style="margin:0 0 10px">Draft for the prototype, to be approved by Mama before launch.</p><h3>Who handles the data</h3><p>Tomorrow Labs S.r.l., the company behind the Mama Insurance brand.</p><h3>To use the tool</h3><p>We ask for nothing. Evidence photos, notes and messages stay on your device and never reach us.</p><h3>If you take a photo of the problem</h3><p>The photo goes through our server to Cloudflare, the company that hosts this site, where an AI model made by Mistral analyses it, only to recognise the problem. If that service does not answer, Mistral AI (France) analyses it directly. We don\'t store it or use it for anything else. Avoid framing people or documents.</p><h3>Statistics</h3><p>We count anonymously how many people reach each step, to improve the tool. No profiling cookies.</p><h3>If you ask for the reminder</h3><p>We use your email only to send the winter reminder. Legal basis: your consent. If you also tick the second box, we send you tips and offers from Mama. These are two separate choices: you can say yes to the first and no to the second.</p><h3>How long</h3><p>Until you withdraw consent, with the link in every email or by writing to us.</p><h3>Your rights</h3><p>You can ask to see, correct or delete your data, object to its use, and complain to the Italian Data Protection Authority (Garante). Write to support@mamainsurance.it.</p><h3>The quote</h3><p>On mamainsurance.it, Mama\'s own privacy notice applies.</p><button class="btn" data-a="pvclose" style="margin-top:14px;width:100%">Got it</button>'
 }};
 let L='it';try{L=localStorage.getItem('mamaLang')||'it'}catch(e){}
 if(!T[L])L='it';
@@ -752,8 +783,12 @@ function seq(){
 function open(mode,p,ad){const fromPhoto=S.mode==='photo'&&mode==='fix',rec=fromPhoto?S.rec:null;
  Object.assign(S,{mode,p,ad,i:0,dir:1,hint:false,path:null,oi:null,worked:undefined,role:null,photos:fromPhoto||(S.photos&&S.p===p)?S.photos:[],ans:[],note:'',nm:'',adr:'',le:0,ls:0,
   viaFoto:fromPhoto,sug:rec&&rec.problem===p&&rec.option>=0?rec.option:null,warn:!!(rec&&rec.problem===p&&rec.danger)});
- document.body.classList.add('lock');$('app').classList.add('open');log(mode==='score'?'Punteggio iniziato':mode==='photo'?'Foto scattata':'2 Problema scelto');if(S.sug!=null||S.warn||(rec&&rec.problem===p))log('Problema dalla foto');draw()}
-function close(){$('app').classList.remove('open');document.body.classList.remove('lock');if(location.hash)history.replaceState(null,'',location.pathname+location.search)}
+ if(!$('app').classList.contains('open')){const ae=document.activeElement;opener=ae&&ae!==document.body?ae:null}hush(true);document.body.classList.add('lock');$('app').classList.add('open');log(mode==='score'?'Punteggio iniziato':mode==='photo'?'Foto scattata':'2 Problema scelto');if(S.sug!=null||S.warn||(rec&&rec.problem===p))log('Problema dalla foto');draw()}
+let opener=null;
+/* while a dialog is open the page behind it is out of reach of Tab and of screen readers; focus goes back to where it was */
+function hush(on){document.querySelectorAll('header,main,footer,.skip').forEach(e=>{e.inert=on})}
+function refocus(el){if(el&&el.isConnected&&el.focus)el.focus({preventScroll:true})}
+function close(){$('app').classList.remove('open');document.body.classList.remove('lock');hush(false);refocus(opener);opener=null;if(location.hash)history.replaceState(null,'',location.pathname+location.search)}
 function go(i,dir){const q=seq();if(i<0)return close();if(i>=q.length)return;S.i=i;S.dir=dir;draw()}
 const next=()=>go(S.i+1,1),back=()=>go(S.i-1,-1);
 
@@ -806,7 +841,7 @@ function draw(){
  $('scr').innerHTML='<div class="card'+(S.dir<0?' bk':'')+'">'+vis+'<div class="bd '+(c.bc||'')+'">'+c.b+'</div>'+(c.a?'<div class="ac">'+c.a+'</div>':'')+'</div>';
  S.tap=!!c.tap;
  if(id==='msg')syncMsg();
- const h=$('scr').querySelector('h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}
+ const h=$('scr').querySelector('h2')||$('scr').querySelector('.card');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}
 }
 function msgText(l){const d=P[S.p][l],pb=d.name.toLowerCase(),dt=fmtDate(l),n=S.nm,a=S.adr,v=P[S.p][l].v[ep()][S.role],px=S.oi!=null&&d.proX&&d.proX[S.oi];
  const why=ep()==='pro'?(px||d.proT)+'\n':'';
@@ -830,11 +865,11 @@ const acts={back,next,
  copyrep(){copy((L==='en'?'Damage report: ':'Rapporto danno: ')+D(S.p).name+'\n'+fmtDate(L)+'\n'+S.photos.map(f=>f.t).join(', ')+'\n'+S.note,'cp2',t('pr_ok'));log('Rapporto copiato')},
  copyscore(){const pts=S.ans.reduce((s,a,i)=>s+SQ[L][i].o[a][1],0);copy(t('share_t')(pts),'cp3',t('shared'))},
  score(){open('score')},recno(){S.choose=true;log('Foto corretta');draw()},retry(){identify()},home(){close();scrollTo(0,0)},
- priv(){$('pvb').innerHTML=t('priv');$('pv').classList.add('open');log('Informativa aperta')},pvclose(){$('pv').classList.remove('open')}
+ priv(){pvFrom=document.activeElement;$('pvb').innerHTML=t('priv');$('pv').classList.add('open');hush(true);$('app').inert=true;const b=$('pvb').querySelector('button,a');if(b)b.focus();log('Informativa aperta')},pvclose(){$('pv').classList.remove('open');$('app').inert=false;if(!$('app').classList.contains('open'))hush(false);refocus(pvFrom);pvFrom=null}
 };
 document.addEventListener('click',e=>{
  const lb=e.target.closest('[data-l]');if(lb&&lb.tagName==='BUTTON'){setLang(lb.dataset.l);return}
- if(e.target.id==='pv'){$('pv').classList.remove('open');return}
+ if(e.target.id==='pv'){acts.pvclose();return}
  const b=e.target.closest('[data-a],[data-o],[data-r],[data-s],[data-p],[data-score]');if(!b)return;
  if(b.dataset.p){open('fix',b.dataset.p);return}
  if(b.dataset.score){open('score');return}
@@ -867,7 +902,8 @@ $('scr').addEventListener('submit',e=>{e.preventDefault();try{localStorage.setIt
 let tx0=null,ty0=0;
 $('story').addEventListener('touchstart',e=>{if(e.target.closest('input,textarea,.mopts'))return tx0=null;tx0=e.touches[0].clientX;ty0=e.touches[0].clientY},{passive:true});
 $('story').addEventListener('touchend',e=>{if(tx0==null)return;const dx=e.changedTouches[0].clientX-tx0,dy=e.changedTouches[0].clientY-ty0;tx0=null;if(Math.abs(dx)<60||Math.abs(dy)>Math.abs(dx))return;if(dx<0){if(S.tap)next()}else back()});
-addEventListener('keydown',e=>{if(!$('app').classList.contains('open'))return;if(e.target.closest('input,textarea'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight'&&S.tap)next();if(e.key==='ArrowLeft')back()});
+let pvFrom=null;
+addEventListener('keydown',e=>{if($('pv').classList.contains('open')){if(e.key==='Escape')acts.pvclose();return}if(!$('app').classList.contains('open'))return;if(e.target.closest('input,textarea'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight'&&S.tap)next();if(e.key==='ArrowLeft')back()});
 
 /* ---- Visita della casa: scroll-driven walkthrough ---- */
 (function(){

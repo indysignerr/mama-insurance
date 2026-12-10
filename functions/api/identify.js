@@ -1,6 +1,9 @@
 // POST /api/identify — reconnaît un problème de maison à partir d'une photo.
-// Cloudflare Pages Function. Secret requis : MISTRAL_API_KEY (Settings → Variables and secrets).
-// L'analyse est faite par Mistral (La Plateforme, api.mistral.ai), appelée en HTTP direct : aucune dépendance à installer.
+// Cloudflare Pages Function. Aucune dépendance à installer.
+// 1) Workers AI (binding `AI`, déclaré dans wrangler.toml) : le modèle de vision Mistral Small 3.1 hébergé par Cloudflare,
+//    sans clé ni compte tiers, dans la limite de l'allocation gratuite quotidienne.
+// 2) En secours seulement, si Workers AI est absent, saturé ou en panne : l'API de Mistral (api.mistral.ai), avec le secret
+//    facultatif MISTRAL_API_KEY (il faut un plan actif sur le compte Mistral, sinon elle répond 402).
 
 const PROBLEMS = ["muffa", "lavatrice", "caldaia", "lavandino", "perdita", "soffitto", "altro"];
 
@@ -77,7 +80,13 @@ export async function onRequest(context) {
 
   // Même origine uniquement : la page et la fonction sont servies par le même projet Pages.
   const origin = request.headers.get("Origin");
-  if (origin && new URL(origin).host !== new URL(request.url).host) return json({ error: "forbidden" }, 403);
+  if (origin) {
+    let host = "";
+    try {
+      host = new URL(origin).host; // « null » (page isolée) ou une valeur invalide : refusé, pas d'erreur 500
+    } catch {}
+    if (host !== new URL(request.url).host) return json({ error: "forbidden" }, 403);
+  }
 
   if (Number(request.headers.get("Content-Length") || 0) > MAX_B64 + 1000) return json({ error: "too_large" }, 413);
 
@@ -92,46 +101,94 @@ export async function onRequest(context) {
     return json({ error: "bad_image" }, 400);
   }
 
-  const apiKey = env.MISTRAL_API_KEY;
-  if (!apiKey) return json({ error: "not_configured" }, 503);
+  const QUESTION = "Which home problem does this photo show?";
+  const KEYS =
+    ' Answer with one JSON object only, no other text, with exactly these keys: "problem" (one of ' +
+    PROBLEMS.join(", ") +
+    '), "option" (integer), "confidence" ("alta", "media" or "bassa"), "danger" (boolean), "seen_it" (string), "seen_en" (string).';
 
-  // Le modèle moyen voit mieux ; s'il est saturé ou indisponible, le petit prend le relais.
-  const ask = (model) =>
-    fetch("https://api.mistral.ai/v1/chat/completions", {
-      method: "POST",
-      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({
-        model,
+  // Renvoie le texte de la réponse, ou { status } si le fournisseur n'a pas pu répondre.
+  const viaCloudflare = async () => {
+    if (!env.AI) return { status: 503 };
+    try {
+      const out = await env.AI.run("@cf/mistralai/mistral-small-3.1-24b-instruct", {
         max_tokens: 400,
         temperature: 0,
-        response_format: { type: "json_schema", json_schema: { name: "home_problem", strict: true, schema: SCHEMA } },
+        guided_json: SCHEMA,
         messages: [
           { role: "system", content: SYSTEM },
           {
             role: "user",
             content: [
-              { type: "image_url", image_url: `data:image/jpeg;base64,${image}` },
-              { type: "text", text: "Which home problem does this photo show?" },
+              { type: "text", text: QUESTION + KEYS },
+              { type: "image_url", image_url: { url: `data:image/jpeg;base64,${image}` } },
             ],
           },
         ],
-      }),
-    });
+      });
+      const choice = out && out.choices && out.choices[0];
+      const text = choice ? choice.message && choice.message.content : out && out.response;
+      if (choice && choice.finish_reason === "length") return { text: "" };
+      return { text: typeof text === "string" ? text : text ? JSON.stringify(text) : "" };
+    } catch (err) {
+      // allocation gratuite du jour épuisée, ou modèle saturé : « riprova tra un minuto »
+      return { status: /neurons|allocation|limit|capacity|429|3040|4006/i.test(String((err && err.message) || err)) ? 429 : 502 };
+    }
+  };
 
-  try {
+  const viaMistral = async () => {
+    const apiKey = env.MISTRAL_API_KEY;
+    if (!apiKey) return { status: 503 };
+    const ask = (model) =>
+      fetch("https://api.mistral.ai/v1/chat/completions", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          model,
+          max_tokens: 400,
+          temperature: 0,
+          response_format: { type: "json_schema", json_schema: { name: "home_problem", strict: true, schema: SCHEMA } },
+          messages: [
+            { role: "system", content: SYSTEM },
+            {
+              role: "user",
+              content: [
+                { type: "image_url", image_url: `data:image/jpeg;base64,${image}` },
+                { type: "text", text: QUESTION },
+              ],
+            },
+          ],
+        }),
+      });
     let res = await ask("mistral-medium-latest");
     if (res.status === 429 || res.status >= 500) res = await ask("mistral-small-latest");
-    if (res.status === 429) return json({ error: "busy" }, 429);
-    if (res.status === 400 || res.status === 422) return json({ error: "bad_image" }, 400);
-    if (!res.ok) return json({ error: "upstream", status: res.status }, 502);
-
+    if (!res.ok) return { status: res.status };
     const data = await res.json();
     const choice = data && data.choices && data.choices[0];
     const content = choice && choice.message && choice.message.content;
-    const text = typeof content === "string" ? content : Array.isArray(content) ? content.map((c) => c.text || "").join("") : "";
-    if (!text || choice.finish_reason === "length") return json(UNKNOWN);
+    if (!choice || choice.finish_reason === "length") return { text: "" };
+    return { text: typeof content === "string" ? content : Array.isArray(content) ? content.map((c) => c.text || "").join("") : "" };
+  };
 
-    const r = JSON.parse(text);
+  try {
+    let got = await viaCloudflare();
+    if (got.status) {
+      const first = got.status;
+      got = await viaMistral().catch(() => ({ status: 502 }));
+      if (got.status) {
+        if (first === 503 && got.status === 503) return json({ error: "not_configured" }, 503);
+        if (first === 429 || got.status === 429) return json({ error: "busy" }, 429);
+        if (got.status === 400 || got.status === 422) return json({ error: "bad_image" }, 400);
+        return json({ error: "upstream", status: got.status === 503 ? first : got.status }, 502);
+      }
+    }
+    if (!got.text) return json(UNKNOWN);
+
+    // le modèle peut entourer le JSON de texte ou de balises de code : on prend l'objet lui-même
+    const a = got.text.indexOf("{"), b = got.text.lastIndexOf("}");
+    if (a < 0 || b <= a) return json(UNKNOWN);
+    const r = JSON.parse(got.text.slice(a, b + 1));
+    if (!r || typeof r !== "object") return json(UNKNOWN);
     const problem = PROBLEMS.includes(r.problem) ? r.problem : "altro";
     const option = Number.isInteger(r.option) && r.option >= 0 && r.option < OPTION_COUNT[problem] ? r.option : -1;
     return json({

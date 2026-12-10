@@ -1,6 +1,6 @@
 // POST /api/identify — reconnaît un problème de maison à partir d'une photo.
-// Cloudflare Pages Function. Secret requis : ANTHROPIC_API_KEY (Settings → Variables and secrets).
-import Anthropic from "@anthropic-ai/sdk";
+// Cloudflare Pages Function. Secret requis : MISTRAL_API_KEY (Settings → Variables and secrets).
+// L'analyse est faite par Mistral (La Plateforme, api.mistral.ai), appelée en HTTP direct : aucune dépendance à installer.
 
 const PROBLEMS = ["muffa", "lavatrice", "caldaia", "lavandino", "perdita", "soffitto", "altro"];
 
@@ -92,35 +92,46 @@ export async function onRequest(context) {
     return json({ error: "bad_image" }, 400);
   }
 
-  const apiKey = env.ANTHROPIC_API_KEY;
+  const apiKey = env.MISTRAL_API_KEY;
   if (!apiKey) return json({ error: "not_configured" }, 503);
-  const client = new Anthropic({ apiKey });
 
-  try {
-    const response = await client.beta.messages.create({
-      model: "claude-opus-5-5",
-      max_tokens: 4000,
-      // Si le modèle refuse pour une raison de sécurité, l'API relance la même requête sur un modèle de secours.
-      betas: ["server-side-fallback-2026-07-01"],
-      fallbacks: "default",
-      output_config: { effort: "low", format: { type: "json_schema", schema: SCHEMA } },
-      system: SYSTEM,
-      messages: [
-        {
-          role: "user",
-          content: [
-            { type: "image", source: { type: "base64", media_type: "image/jpeg", data: image } },
-            { type: "text", text: "Which home problem does this photo show?" },
-          ],
-        },
-      ],
+  // Le modèle moyen voit mieux ; s'il est saturé ou indisponible, le petit prend le relais.
+  const ask = (model) =>
+    fetch("https://api.mistral.ai/v1/chat/completions", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        model,
+        max_tokens: 400,
+        temperature: 0,
+        response_format: { type: "json_schema", json_schema: { name: "home_problem", strict: true, schema: SCHEMA } },
+        messages: [
+          { role: "system", content: SYSTEM },
+          {
+            role: "user",
+            content: [
+              { type: "image_url", image_url: `data:image/jpeg;base64,${image}` },
+              { type: "text", text: "Which home problem does this photo show?" },
+            ],
+          },
+        ],
+      }),
     });
 
-    if (response.stop_reason === "refusal" || response.stop_reason === "max_tokens") return json(UNKNOWN);
-    const text = response.content.find((b) => b.type === "text");
-    if (!text) return json(UNKNOWN);
+  try {
+    let res = await ask("mistral-medium-latest");
+    if (res.status === 429 || res.status >= 500) res = await ask("mistral-small-latest");
+    if (res.status === 429) return json({ error: "busy" }, 429);
+    if (res.status === 400 || res.status === 422) return json({ error: "bad_image" }, 400);
+    if (!res.ok) return json({ error: "upstream", status: res.status }, 502);
 
-    const r = JSON.parse(text.text);
+    const data = await res.json();
+    const choice = data && data.choices && data.choices[0];
+    const content = choice && choice.message && choice.message.content;
+    const text = typeof content === "string" ? content : Array.isArray(content) ? content.map((c) => c.text || "").join("") : "";
+    if (!text || choice.finish_reason === "length") return json(UNKNOWN);
+
+    const r = JSON.parse(text);
     const problem = PROBLEMS.includes(r.problem) ? r.problem : "altro";
     const option = Number.isInteger(r.option) && r.option >= 0 && r.option < OPTION_COUNT[problem] ? r.option : -1;
     return json({
@@ -132,9 +143,6 @@ export async function onRequest(context) {
       seen_en: String(r.seen_en || "").slice(0, 200),
     });
   } catch (err) {
-    if (err instanceof Anthropic.RateLimitError) return json({ error: "busy" }, 429);
-    if (err instanceof Anthropic.BadRequestError) return json({ error: "bad_image" }, 400);
-    if (err instanceof Anthropic.APIError) return json({ error: "upstream", status: err.status }, 502);
     if (err instanceof SyntaxError) return json(UNKNOWN);
     return json({ error: "server" }, 500);
   }

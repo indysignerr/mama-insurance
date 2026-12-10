@@ -7,9 +7,6 @@
   "scripts": {
     "dev": "wrangler pages dev"
   },
-  "dependencies": {
-    "@anthropic-ai/sdk": "^1.18.0"
-  },
   "devDependencies": {
     "wrangler": "^4.172.1"
   }

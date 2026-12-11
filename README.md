@@ -69,11 +69,12 @@ L'informativa privacy de la page décrit exactement cela. Elle reste une ébauch
 
 Tous les boutons de devis ouvrent la page de devis de Mama (`/it/quote` ou `/en/quote`) avec `utm_source=mama_tools`, `utm_medium=aiuto_casa`, `utm_campaign=albert_bdd` et un `utm_content` propre à chaque bouton. Sans JavaScript, les liens portent `utm_content=home_<bouton>_noscript`. Un seul bouton plein par écran ; les autres sont en contour. Il reste à faire confirmer par Mama que ces paramètres sont bien gardés jusqu'à la police.
 
-Partage : le résultat du punteggio et la fiche d'un problème se partagent (menu de partage du téléphone, sinon copie) ; chaque partage est compté, et une arrivée par un lien partagé (`?da=`) aussi.
+Partage : la fiche d'un problème se partage (menu de partage du téléphone, sinon copie) ; chaque partage est compté, et une arrivée par un lien partagé (`?da=`) aussi.
 
 ## Qualité (audit du 10 décembre 2026)
 
 - Référencement et partage : description, aperçu de partage (`og.jpg`), données structurées, `robots.txt`, `sitemap.xml`, jeu d'icônes (`favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `android-chrome-*.png`, `site.webmanifest`) et page `404.html` (sans elle, toute adresse inconnue renvoyait l'accueil).
 - Accessibilité : repère `<main>`, lien « Vai al contenuto », gris de texte assombri (`--n`, contraste 5,3:1), cibles tactiles de 44 px partout, fiche de la visite jamais coupée sur petit téléphone. Quand une fiche ou l'informativa est ouverte, la page derrière est inerte (clavier et lecteur d'écran), Échap ferme, et le focus revient au bouton d'origine.
-- Vérifications rejouables dans Chrome (dossier `.claude/perf/`, non versionné) : toutes les fiches des six problèmes et du punteggio dans les deux langues (1 902 fiches, aucun texte manquant, tous les liens Mama tracés), tailles tactiles et débordements à 320, 375 et 768 px, défilement de la visite.
+- Vérifications rejouables dans Chrome (dossier `.claude/perf/`, non versionné) : toutes les fiches des six problèmes dans les deux langues (aucun texte manquant, tous les liens Mama tracés), tailles tactiles et débordements à 320, 375 et 768 px, défilement de la visite.
+- Score « How safe is your home » (punteggio) retiré le 11 décembre 2026 à la demande de l'équipe.
 - Reconnaissance par photo retirée le 10 décembre 2026 à la demande de l'équipe : le plan marketing ne prévoit pas d'IA intégrée. L'entrée se fait par les six problèmes ou par la visite ; les photos de l'étape « preuves » restent, sur l'appareil.

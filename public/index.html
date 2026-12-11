@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mama Aiuto Casa</title>
-<meta name="description" content="Un problema in casa? Muffa, perdita d'acqua, caldaia in blocco, lavandino intasato: ti diciamo cosa fare adesso, cosa sistemi da solo e chi deve pagare. Gratis, in 3 minuti, senza account.">
+<meta name="description" content="Un problema in casa? Muffa, perdita d'acqua, caldaia in blocco, lavandino intasato: ti diciamo cosa fare adesso, cosa sistemi da solo e chi deve pagare. Gratis, in circa 3 minuti, senza account.">
 <link rel="canonical" href="https://mama-insurance.pages.dev/">
 <meta name="theme-color" content="#D73E17">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -13,7 +13,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mama Aiuto Casa">
-<meta property="og:title" content="Un problema in casa? Risolto in 3 minuti">
+<meta property="og:title" content="Un problema in casa? Scopri cosa fare in circa 3 minuti">
 <meta property="og:description" content="Cosa fare adesso, cosa sistemi da solo e chi deve pagare. Gratis, senza account.">
 <meta property="og:url" content="https://mama-insurance.pages.dev/">
 <meta property="og:image" content="https://mama-insurance.pages.dev/og.jpg">
@@ -21,7 +21,7 @@
 <meta property="og:locale" content="it_IT"><meta property="og:locale:alternate" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Mama Aiuto Casa","url":"https://mama-insurance.pages.dev/","description":"Strumento gratuito che aiuta a risolvere i problemi di casa: cosa fare subito, cosa sistemare da soli, chi deve pagare e il messaggio già scritto.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":["it","en"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
-<meta name="claude:search" content="Prototipo di un sito gratuito per Mama Insurance in italiano e inglese. Chi ha un problema in casa lo risolve con schede a tutto schermo in stile storie: sicurezza, fai da te con disegni e video, chi paga, messaggio già scritto, prove con foto, punteggio della casa. Bianco e arancione Mama, DM Sans, grande m del marchio, pulsante Calcola il tuo prezzo in 1 minuto.">
+<meta name="claude:search" content="Prototipo di un sito gratuito per Mama Insurance in italiano e inglese. Chi ha un problema in casa lo risolve con schede a tutto schermo in stile storie: sicurezza, fai da te con disegni e video, chi paga, messaggio già scritto, prove con foto. Bianco e arancione Mama, DM Sans, grande m del marchio, pulsante Calcola il tuo prezzo in 1 minuto.">
 <link rel="preload" as="image" href="tour/h_0.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
@@ -79,13 +79,13 @@ header nav .btn{min-height:44px;padding:8px 20px;font-size:15px}
 .hero h1{font-size:clamp(36px,5vw,56px);color:#fff}/* on the photo the second line is white on Mama orange: the brand's own pairing, readable on any picture */
 .hero h1 span{display:inline;background:var(--o);color:#fff;padding:.02em .2em .08em;border-radius:.14em;-webkit-box-decoration-break:clone;box-decoration-break:clone;line-height:1.3}
 .lead{font-size:19px;color:#fff;margin:18px 0 0;max-width:30em}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px;font-size:15px;color:#fff;max-width:30em}
-.facts b{display:block;font-size:22px;color:#fff}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(min-content,auto));justify-content:start;gap:18px 20px;margin-top:30px;font-size:15px;color:#fff;max-width:31em}
+.facts b{display:block;font-size:18px;line-height:1.3;color:#fff;white-space:nowrap}
 .hero .btn.ghost{margin-top:26px;background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.75);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .hero .btn.ghost:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .entry{background:#fff;color:var(--ink);border-radius:28px;padding:clamp(18px,2.2vw,28px)}
 @media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:520px){.facts{gap:12px;margin-top:22px}.facts b{font-size:19px}.lead{font-size:17px;margin-top:14px}}
+@media(max-width:520px){.facts{grid-template-columns:minmax(0,1fr);gap:6px;margin-top:22px}.facts b{display:inline;font-size:18px;margin-right:8px}.lead{font-size:17px;margin-top:14px}}
 .entry h2{font-size:22px;margin-bottom:14px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 @media(max-width:520px){.grid{grid-template-columns:minmax(0,1fr)}}
@@ -94,9 +94,6 @@ header nav .btn{min-height:44px;padding:8px 20px;font-size:15px}
 .pick:active{transform:scale(.98)}
 .pick b{display:block;font-size:18px;line-height:1.25}
 .pick small{color:var(--n);font-size:14px}
-.scorebtn{margin-top:14px;display:flex;align-items:center;gap:18px;background:var(--o);border:0}
-.scorebtn b{color:#fff}.scorebtn small{color:#fff;opacity:.9}
-.scorebtn .big{font-size:34px;font-weight:700;line-height:1;white-space:nowrap;color:#fff}
 </style>
 <style>
 header{transition:transform .3s}
@@ -148,6 +145,9 @@ body.in-tour header{transform:translateY(-100%)}
 .tour-dots button::before{content:"";width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.7);outline:1px solid rgba(0,0,0,.45);transition:transform .2s,background .2s}
 .tour-dots button[aria-current=true]::before{background:var(--o);transform:scale(1.7)}
 .tour-dots button:focus-visible{outline:3px solid #fff;outline-offset:-6px}
+/* the walk goes down the page, so its dots run down the side on every screen; on the first problem a small cue says how to go on */
+.tour-cue{position:absolute;z-index:2;left:max(3vw,60px);bottom:clamp(20px,4vh,36px);margin:0;max-width:calc(100% - 28px);font:700 13px "DM Sans",sans-serif;color:#fff;background:rgba(0,0,0,.62);padding:10px 14px;border-radius:999px;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;animation:tourBob 1.8s ease-in-out infinite}
+.tour-cue.on{opacity:1;visibility:visible}
 /* the pin marks the problem in the picture */
 .tour-pin{position:absolute;z-index:1;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:3px solid #fff;background:var(--o);outline:1px solid rgba(0,0,0,.4);opacity:0;transition:opacity .3s;pointer-events:none}
 .tour-pin::after{content:"";position:absolute;inset:-11px;border-radius:50%;border:2px solid #fff;animation:tourPing 1.6s ease-out infinite}
@@ -190,7 +190,10 @@ body.in-tour header{transform:translateY(-100%)}
  .tour-card .tc-a{flex-wrap:nowrap;gap:12px}.tour-card .tc-a .btn{padding-inline:16px;font-size:15px;white-space:nowrap}.tour-card .tc-q{font-size:14px}
  .tour-plan{display:none}
  .tour-top{left:10px;top:12px}.tour-exit{right:10px;top:12px;font-size:13px;padding:0 12px}.tour-room span{display:none}.tour-room{font-size:12px;letter-spacing:.06em;padding:0 12px;min-height:44px;display:flex;align-items:center}
- .tour-dots{left:0;right:0;top:auto;bottom:45%;transform:none;display:flex;justify-content:center;margin-bottom:10px}
+ .tour-dots{left:0;top:58px;transform:none}
+ /* --dh and --ch come from ui(): the room left above the sheet, shared by the six dots, and the sheet's height */
+ .tour-dots button{height:clamp(28px,var(--dh,44px),44px)}
+ .tour-cue{left:0;right:0;bottom:calc(var(--ch,45%) + 12px);width:max-content;margin-inline:auto}
  .tour-intro{background:linear-gradient(to top,rgba(0,0,0,.94),rgba(0,0,0,.9) 40%,rgba(0,0,0,.1) 78%)}
 }
 /* reduced motion: no walk, six fixed sheets instead */
@@ -209,15 +212,14 @@ body.in-tour header{transform:translateY(-100%)}
   <div class="tour-cover hero" id="top">
   <div class="wrap">
       <div>
-        <h1 data-t="h1">Un problema in casa?<br><span>Risolto in 3 minuti</span></h1>
+        <h1 data-t="h1">Un problema in casa?<br><span>Scopri cosa fare in circa 3 minuti</span></h1>
         <p class="lead" data-t="lead">Ti diciamo cosa fare adesso, cosa sistemi da solo e chi deve pagare. Poi scriviamo noi il messaggio per il proprietario, il vicino o l'amministratore.</p>
-        <div class="facts" data-t="facts"><div><b>0 €</b>sempre, senza account</div><div><b>3 minuti</b>dal problema alla soluzione</div><div><b>1 verdetto</b>chiaro su chi paga</div></div>
-        <a class="btn ghost" href="#tourTrack" data-t="tr_go">Oppure entra nella casa e trovalo lì ↓</a>
+        <div class="facts" data-t="facts"><div><b>Gratis</b>senza account</div><div><b>Circa 3 minuti</b>per sapere cosa fare</div><div><b>Chi contattare</b>scoprilo per il tuo caso</div></div>
+        <a class="btn ghost" href="#tourTrack" data-t="tr_go">Esplora la casa virtuale ↓</a>
       </div>
       <div class="entry">
         <h2 data-t="eh">Cosa succede in casa?</h2>
         <div class="grid" id="picks"></div>
-        <button class="pick scorebtn" data-score="1"><span class="big">?/100</span><span data-t="sb"><b>Quanto è al sicuro la tua casa?</b><small>Cinque domande, un punteggio e le tre cose da fare prima dell'inverno</small></span></button>
       </div>
     </div>
   </div>
@@ -226,7 +228,7 @@ body.in-tour header{transform:translateY(-100%)}
     <h2 id="tour-h" data-t="tr_h">Entra in casa.<br><span>Trova il tuo problema.</span></h2>
     <ul class="tour-spec" id="tourSpec"></ul>
     <p data-t="tr_p"></p>
-    <p class="tour-hint" data-t="tr_hint">Scorri per entrare ↓</p>
+    <p class="tour-hint" data-t="tr_hint">Scorri verso il basso per continuare ↓</p>
     <a href="#cosa" data-t="tr_skip">Salta la visita</a>
     <p class="tour-ai" data-t="tr_ai"></p>
   </div></div>
@@ -237,6 +239,7 @@ body.in-tour header{transform:translateY(-100%)}
     <a class="tour-exit" href="#cosa" data-t="tr_exit">Esci dalla visita ✕</a>
     <div class="tour-card ts" id="tourCard" aria-live="polite"></div>
     <ol class="tour-dots" id="tourDots"></ol>
+    <p class="tour-cue" id="tourCue" data-t="tr_hint">Scorri verso il basso per continuare ↓</p>
     <div class="tour-bar" id="tourBar" aria-hidden="true"></div>
   </div>
   <div class="tour-track" id="tourTrack" aria-hidden="true"></div>
@@ -248,11 +251,10 @@ body.in-tour header{transform:translateY(-100%)}
 .band h2{font-size:clamp(32px,4vw,46px);margin-bottom:30px}
 /* brand kit: the m, big, bleeding off the edge, almost invisible behind content on white */
 .band.mm{position:relative;overflow:hidden}.band.mm>svg{position:absolute;right:-13vw;top:-18%;width:min(860px,92vw);fill:var(--o);opacity:.05;pointer-events:none}.band.mm.l>svg{right:auto;left:-15vw;top:auto;bottom:-32%}.band.mm>.wrap{position:relative}
-.feat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
 .feat b{display:block;color:var(--o);font-size:21px;line-height:1.2;margin-bottom:8px}
 .feat p{margin:0;font-size:16px}
-@media(max-width:900px){.feat{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.feat{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.feat{grid-template-columns:minmax(0,1fr);gap:24px}}
 .tiers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 @media(max-width:760px){.tiers{grid-template-columns:minmax(0,1fr)}}
 .tier{border:1.5px solid var(--l);border-radius:24px;padding:26px 28px}
@@ -302,14 +304,14 @@ th{color:var(--ink);font-size:15px}
     <div><b>Chi paga, detto chiaro</b><p>Inquilino, proprietario, condominio o vicino. Ci dici la tua situazione e ti diamo una sola risposta, con il motivo.</p></div>
     <div><b>Il messaggio è già scritto</b><p>Al proprietario, al vicino di sopra, all'amministratore. Lo copi, lo mandi su WhatsApp o per email.</p></div>
     <div><b>Le prove, con data e ora</b><p>Foto e note in un rapporto ordinato. Ti serve se il danno lo deve pagare qualcun altro.</p></div>
-    <div><b>Il punteggio della tua casa</b><p>Cinque domande per scoprire i rischi che non vedi, prima che diventino un problema.</p></div>
+    
   </div>
 </div></section>
 
 <section class="band" id="piano"><div class="wrap">
   <h2 data-t="p_h">Cosa è gratis<span>e cosa arriva con la polizza</span></h2>
   <div class="tiers" data-t="p_t">
-    <div class="tier"><h3>Gratis, per tutti</h3><p class="tp"><b>0 €</b> senza account e senza comprare niente</p><ul><li>Guida ai problemi di casa, passo per passo</li><li>Chi paga, con il messaggio già scritto</li><li>Rapporto con foto, data e ora</li><li>Punteggio della casa</li><li>Promemoria prima dell'inverno, se ci dai il consenso</li></ul></div>
+    <div class="tier"><h3>Gratis, per tutti</h3><p class="tp"><b>Gratis</b> · Senza account</p><ul><li>Guida ai problemi di casa, passo per passo</li><li>Chi paga, con il messaggio già scritto</li><li>Rapporto con foto, data e ora</li><li>Promemoria prima dell'inverno, se ci dai il consenso</li></ul></div>
     <div class="tier on"><h3>Con una polizza Mama</h3><p class="tp">Polizza a pagamento, Casa <b>da 9,90 €</b> al mese</p><p>Tutto quello gratis, più:</p><ul><li>Calendario di casa personale, con promemoria tutto l'anno</li><li>Il rapporto diventa la denuncia di sinistro in un tocco</li><li>Il tecnico lo mandiamo noi: idraulico, elettricista, fabbro</li><li>La copertura dei danni, la prossima volta</li></ul><a class="btn ghost" data-cta="piano" href="https://www.mamainsurance.it/it/quote?utm_source=mama_tools&amp;utm_medium=aiuto_casa&amp;utm_campaign=albert_bdd&amp;utm_content=home_piano_noscript">Calcola il tuo prezzo in 1 minuto</a></div>
   </div>
   <p class="note" data-t="p_n">Le funzioni in più non si comprano a parte: sono incluse nella polizza. Sono una proposta di questo prototipo.</p>
@@ -415,6 +417,12 @@ footer .linkb,footer p a{display:inline-flex;align-items:center;min-height:44px}
 .ac .btn{width:100%}
 .ac .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .vid{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--o)}
+/* above every do-it-yourself step: what this guidance is, when to stop, and the way to a professional */
+.care{background:#fff;border:1.5px solid var(--l);border-left:4px solid var(--o);border-radius:4px 14px 14px 4px;padding:8px 12px 2px;margin:0 0 12px}
+.bd .care p{font-size:14px;line-height:1.4;color:var(--ink);margin:0}
+.care .linkc{color:var(--ink);font-weight:700;padding:0;text-align:left}
+/* short screens: the picture gives way so the notice never pushes the step itself out of sight */
+@media (max-height:700px){.card:has([data-a="topro"]) .vis{height:clamp(104px,19dvh,150px)}.care{padding:6px 10px 0;margin-bottom:8px}.bd .care p{font-size:13px;line-height:1.35}.card:has(.gate) .ac{grid-template-columns:1fr 1fr;gap:8px}.card:has(.gate) .ac .btn{padding:10px 8px;font-size:15px;line-height:1.2}}
 .fld{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
 input[type=text],input[type=email],textarea{width:100%;min-height:48px;border:1.5px solid var(--g);border-radius:14px;padding:11px 14px;font:16px/1.45 "DM Sans",sans-serif;color:var(--k);background:#fff}
 textarea{min-height:170px;resize:vertical}
@@ -437,10 +445,6 @@ details pre{white-space:pre-wrap;font:15px/1.5 "DM Sans",sans-serif;background:#
 .consent{display:flex;gap:10px;align-items:center;min-height:44px;font-size:14px;margin-top:6px;color:var(--ink);cursor:pointer}
 .consent input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--o)}
 .or h3,.or h2{color:#fff}.or .btn{background:#fff;color:var(--o)}.or .note{color:#fff;opacity:.9}
-.meter{height:12px;border-radius:6px;background:var(--l);margin:6px 0 16px}.meter i{display:block;height:100%;border-radius:6px;background:var(--o)}
-.cal{list-style:none;margin:0!important;padding:0!important}
-.cal li{display:grid;grid-template-columns:7em minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid var(--l);margin:0!important}
-.cal b{color:var(--o)}
 .ok{color:var(--o);font-weight:700}
 .linkc{background:none;border:0;font:500 15px "DM Sans",sans-serif;color:var(--n);text-decoration:underline;cursor:pointer;min-height:44px}
 /* privacy sheet */
@@ -562,6 +566,7 @@ caldaia:{img:'boiler',paths:['diy','reset','pro'],diagImg:'gauge',
   ask:'Guarda il manometro, il piccolo orologio sotto la caldaia.',opts:['La lancetta è sotto 1','È tra 1 e 2, ma la spia rossa è accesa','Non lo trovo o non capisco'],
   diyT:'Manca pressione. Si ricarica in due minuti.',
   diy:['Spegni la caldaia.','Trova il rubinetto di carico sotto la caldaia: una manopola o una levetta.','Aprilo piano e guarda il manometro.','Chiudilo quando la lancetta arriva tra 1 e 1,5.','Riaccendi e premi reset una volta.'],
+  gate:['Hai un dubbio? Chiama prima un tecnico','Un blocco della caldaia può avere cause che non puoi controllare da solo. I passi che seguono non aprono mai la caldaia: fermati subito se senti odore di gas o se qualcosa non ti torna.'],
   resetT:'Prova un reset. Uno solo.',reset:['Tieni premuto il tasto reset per tre secondi.','Se riparte, controlla che arrivi l\'acqua calda.','Se si blocca di nuovo, non insistere: scrivi il codice di errore.','Non aprire mai il pannello della caldaia.'],
   proT:'Serve un tecnico abilitato. Solo lui può mettere le mani dentro la caldaia.',who:'Tecnico caldaie',map:'assistenza caldaie',cost:'da 80 a 180 €',costN:'uscita e diagnosi, pezzi esclusi',
   v:{diy:{a:['Tu','Ricaricare la pressione è piccola manutenzione, come il controllo annuale.',''],c:['Tu','La caldaia autonoma è tua.',''],i:['Tu','La caldaia è tua.','']},
@@ -574,6 +579,7 @@ caldaia:{img:'boiler',paths:['diy','reset','pro'],diagImg:'gauge',
   ask:'Look at the pressure gauge, the small dial under the boiler.',opts:['The needle is below 1','It\'s between 1 and 2, but the red light is on','I can\'t find it or don\'t get it'],
   diyT:'Pressure is low. Topping up takes two minutes.',
   diy:['Switch the boiler off.','Find the filling valve under the boiler: a knob or a small lever.','Open it slowly and watch the gauge.','Close it when the needle reaches 1 to 1.5.','Switch it back on and press reset once.'],
+  gate:['Not sure? Call a technician first','A boiler lockout can have causes you can\'t check yourself. The steps that follow never open the boiler: stop at once if you smell gas or anything looks wrong.'],
   resetT:'Try a reset. Just one.',reset:['Hold the reset button for three seconds.','If it restarts, check the hot water comes through.','If it locks again, stop: write down the error code.','Never open the boiler panel.'],
   proT:'You need a certified technician. Only they may work inside the boiler.',who:'Boiler technician',map:'boiler repair',cost:'€80 to €180',costN:'call out and diagnosis, parts not included',
   v:{diy:{a:['You','Topping up the pressure is minor upkeep, like the yearly check.',''],c:['You','Your own boiler is yours.',''],i:['You','The boiler is yours.','']},
@@ -649,41 +655,30 @@ soffitto:{img:'ceil',paths:['diy','pro'],
      pro:{a:['The building','The roof is a shared part. Tell your landlord: they deal with the building manager.','prop'],c:['The building','The roof and shared terraces belong to all owners.','amm'],i:['You','The roof of a detached house is yours.','']}},
   yes:['Water damage to your home','Damage you cause to the neighbour, with Liability cover'],no:['Slow leaks known for a long time','Repainting for wear']}}
 };
-const SQ={it:[
- {q:'Sai dov\'è il rubinetto generale dell\'acqua?',o:[['Sì',20],['No',0]],tip:'Trova il rubinetto generale, di solito vicino al contatore. In una perdita, chiuderlo in un minuto cambia tutto.'},
- {q:'La caldaia ha fatto il controllo negli ultimi 12 mesi?',o:[['Sì',20],['No',0],['Non lo so',0]],tip:'Prenota il controllo della caldaia prima dell\'inverno. È previsto per legge e tocca a chi abita la casa.'},
- {q:'Se premi il tasto di prova del salvavita, scatta?',o:[['Sì',15],['No',0],['Non l\'ho mai provato',0]],tip:'Premi il tasto di prova del salvavita una volta al mese. Se non scatta, chiama un elettricista.'},
- {q:'Sotto casa tua abita qualcuno?',o:[['Sì',0],['No',15]],tip:'Abiti sopra qualcuno: se una tua perdita gli bagna il soffitto, il danno lo paghi tu.'},
- {q:'Hai un\'assicurazione che paga i danni che causi agli altri?',o:[['Sì',30],['No',0],['Credo copra quella del proprietario o del condominio',0]],tip:'La polizza del proprietario o del condominio di solito copre l\'edificio, non le tue cose né i danni che causi tu.'}],
-en:[
- {q:'Do you know where the main water valve is?',o:[['Yes',20],['No',0]],tip:'Find the main water valve, usually near the meter. In a leak, closing it within a minute changes everything.'},
- {q:'Has the boiler been serviced in the last 12 months?',o:[['Yes',20],['No',0],['I don\'t know',0]],tip:'Book the boiler check before winter. It\'s required by law and it\'s on whoever lives in the home.'},
- {q:'If you press the test button on your circuit breaker, does it trip?',o:[['Yes',15],['No',0],['I\'ve never tried',0]],tip:'Press the circuit breaker test button once a month. If it doesn\'t trip, call an electrician.'},
- {q:'Does someone live below you?',o:[['Yes',0],['No',15]],tip:'You live above someone: if your leak wets their ceiling, you pay for the damage.'},
- {q:'Do you have insurance that pays for damage you cause to others?',o:[['Yes',30],['No',0],['I think the landlord\'s or building\'s covers me',0]],tip:'The landlord\'s or building\'s policy usually covers the building, not your things or the damage you cause.'}]};
-
 const TAG='utm_source=mama_tools&utm_medium=aiuto_casa&utm_campaign=albert_bdd',Q=l=>'https://www.mamainsurance.it/'+(l==='en'?'en':'it')+'/quote?'+TAG,PRIV_MAIL='';
 const HOME=SERVED_HOST();function SERVED_HOST(){return /^https?:$/.test(location.protocol)&&!/^(localhost|127\.|\[::1\])/.test(location.host)?location.origin+'/':'https://mama-insurance.pages.dev/'}
 const T={it:{
  sk_c:'Vai al contenuto',n1:'Cosa ottieni',n2:'Gratis e con la polizza',n3:'Chi paga cosa',n4:'Calcola il tuo prezzo',cta:'Calcola il tuo prezzo in 1 minuto',
- h1:'Un problema in casa?<br><span>Risolto in 3 minuti</span>',lead:'Ti diciamo cosa fare adesso, cosa sistemi da solo e chi deve pagare. Poi scriviamo noi il messaggio per il proprietario, il vicino o l\'amministratore.',
- facts:'<div><b>0 €</b>sempre, senza account</div><div><b>3 minuti</b>dal problema alla soluzione</div><div><b>1 verdetto</b>chiaro su chi paga</div>',
- eh:'Cosa succede in casa?',sb:'<b>Quanto è al sicuro la tua casa?</b><small>Cinque domande, un punteggio e le tre cose da fare prima dell\'inverno</small>',
+ h1:'Un problema in casa?<br><span>Scopri cosa fare in circa 3 minuti</span>',lead:'Ti diciamo cosa fare adesso, cosa sistemi da solo e chi deve pagare. Poi scriviamo noi il messaggio per il proprietario, il vicino o l\'amministratore.',
+ facts:'<div><b>Gratis</b>senza account</div><div><b>Circa 3 minuti</b>per sapere cosa fare</div><div><b>Chi contattare</b>scoprilo per il tuo caso</div>',
+ eh:'Cosa succede in casa?',
  c_h:'Più di una guida<span>quello che nessuno ti dice</span>',
- c_f:'<div><b>Chi paga, detto chiaro</b><p>Inquilino, proprietario, condominio o vicino. Ci dici la tua situazione e ti diamo una sola risposta, con il motivo.</p></div><div><b>Il messaggio è già scritto</b><p>Al proprietario, al vicino di sopra, all\'amministratore. Lo copi, lo mandi su WhatsApp o per email.</p></div><div><b>Le prove, con data e ora</b><p>Foto e note in un rapporto ordinato. Ti serve se il danno lo deve pagare qualcun altro.</p></div><div><b>Il punteggio della tua casa</b><p>Cinque domande per scoprire i rischi che non vedi, prima che diventino un problema.</p></div>',
+ c_f:'<div><b>Chi paga, detto chiaro</b><p>Inquilino, proprietario, condominio o vicino. Ci dici la tua situazione e ti diamo una sola risposta, con il motivo.</p></div><div><b>Il messaggio è già scritto</b><p>Al proprietario, al vicino di sopra, all\'amministratore. Lo copi, lo mandi su WhatsApp o per email.</p></div><div><b>Le prove, con data e ora</b><p>Foto e note in un rapporto ordinato. Ti serve se il danno lo deve pagare qualcun altro.</p></div>',
  k_k:'Offerta Mama · facoltativa', k_h:'Quanto costa proteggerla?<span>Il calcolatore di Mama</span>', k_p:'Hai visto cosa può succedere in casa. Il calcolatore ufficiale di Mama ti dice in un minuto quanto costa una polizza per la tua: qualche domanda, e il prezzo arriva prima di qualsiasi pagamento.', k_cta:'Apri il calcolatore di Mama', k_n:'Si apre su mamainsurance.it, il sito ufficiale di Mama. È un\'offerta separata: questa guida resta gratis anche se non lo apri. Prezzi di partenza indicati da Mama: quello finale dipende dalla tua casa e dalle tue scelte.', k_c:'<p class="calc-s">mamainsurance.it</p><ol><li><b>Chi sei</b><span>nome e cognome</span></li><li><b>La tua casa</b></li><li><b>Ultimi dettagli</b></li><li><b>Il tuo piano</b></li><li class="off"><b>Termini</b><span>solo se decidi di comprare</span></li><li class="off"><b>Pagamento</b></li></ol><div class="calc-pr"><div>Casa<b>da 9,90 €</b>al mese</div><div>Contenuto<b>da 4,90 €</b>al mese</div></div>',
  p_h:'Cosa è gratis<span>e cosa arriva con la polizza</span>',
- p_t:'<div class="tier"><h3>Gratis, per tutti</h3><p class="tp"><b>0 €</b> senza account e senza comprare niente</p><ul><li>Guida ai problemi di casa, passo per passo</li><li>Chi paga, con il messaggio già scritto</li><li>Rapporto con foto, data e ora</li><li>Punteggio della casa</li><li>Promemoria prima dell\'inverno, se ci dai il consenso</li></ul></div><div class="tier on"><h3>Con una polizza Mama</h3><p class="tp">Polizza a pagamento, Casa <b>da 9,90 €</b> al mese</p><p>Tutto quello gratis, più:</p><ul><li>Calendario di casa personale, con promemoria tutto l\'anno</li><li>Il rapporto diventa la denuncia di sinistro in un tocco</li><li>Il tecnico lo mandiamo noi: idraulico, elettricista, fabbro</li><li>La copertura dei danni, la prossima volta</li></ul><a class="btn ghost" data-cta="piano" href="https://www.mamainsurance.it/it/quote?utm_source=mama_tools&amp;utm_medium=aiuto_casa&amp;utm_campaign=albert_bdd&amp;utm_content=home_piano_noscript">Calcola il tuo prezzo in 1 minuto</a></div>',
+ p_t:'<div class="tier"><h3>Gratis, per tutti</h3><p class="tp"><b>Gratis</b> · Senza account</p><ul><li>Guida ai problemi di casa, passo per passo</li><li>Chi paga, con il messaggio già scritto</li><li>Rapporto con foto, data e ora</li><li>Promemoria prima dell\'inverno, se ci dai il consenso</li></ul></div><div class="tier on"><h3>Con una polizza Mama</h3><p class="tp">Polizza a pagamento, Casa <b>da 9,90 €</b> al mese</p><p>Tutto quello gratis, più:</p><ul><li>Calendario di casa personale, con promemoria tutto l\'anno</li><li>Il rapporto diventa la denuncia di sinistro in un tocco</li><li>Il tecnico lo mandiamo noi: idraulico, elettricista, fabbro</li><li>La copertura dei danni, la prossima volta</li></ul><a class="btn ghost" data-cta="piano" href="https://www.mamainsurance.it/it/quote?utm_source=mama_tools&amp;utm_medium=aiuto_casa&amp;utm_campaign=albert_bdd&amp;utm_content=home_piano_noscript">Calcola il tuo prezzo in 1 minuto</a></div>',
  p_n:'Le funzioni in più non si comprano a parte: sono incluse nella polizza. Sono una proposta di questo prototipo.',
  w_h:'Chi paga cosa<span>la regola generale</span>',
  wp_t:'<thead><tr><th>Intervento</th><th>Esempi</th><th>Di solito paga</th></tr></thead><tbody><tr><td data-l="Intervento"><b>Piccola manutenzione</b></td><td data-l="Esempi">Sifone intasato, guarnizione, filtro della lavatrice, muffa da condensa, controllo annuale della caldaia</td><td data-l="Paga">Chi abita la casa, anche in affitto</td></tr><tr><td data-l="Intervento"><b>Riparazioni straordinarie</b></td><td data-l="Esempi">Tubo rotto nel muro, caldaia da sostituire, muffa da muri difettosi</td><td data-l="Paga">Il proprietario</td></tr><tr><td data-l="Intervento"><b>Parti comuni</b></td><td data-l="Esempi">Tetto, facciata, colonne di scarico</td><td data-l="Paga">Il condominio</td></tr><tr><td data-l="Intervento"><b>Danni a un vicino</b></td><td data-l="Esempi">La tua perdita bagna il soffitto di sotto</td><td data-l="Paga">Chi causa il danno, o la sua assicurazione</td></tr></tbody>',
  wp_n:'Codice civile, articoli 1576 e 1609. Il contratto d\'affitto o il regolamento di condominio possono dire altro. Non è una consulenza legale.',
- g_h:'Perché è gratis?<span>Te lo diciamo chiaro</span>',g_p:'Mama vende assicurazioni per la casa. Questo strumento lo paghiamo noi, come altri pagano la pubblicità: è il nostro modo di farci conoscere. Se ti è utile, forse un giorno ci chiederai un preventivo. Tutto qui: non vendiamo i tuoi dati, non prendiamo commissioni dai tecnici e resta gratis anche se non compri niente. Una cosa onesta: nessuna polizza copre un danno già successo.',md:'Un problema in casa? Muffa, perdita d\'acqua, caldaia in blocco, lavandino intasato: ti diciamo cosa fare adesso, cosa sistemi da solo e chi deve pagare. Gratis, in 3 minuti, senza account.',
- f_p:'Mama Aiuto Casa è un prototipo realizzato per il caso BDD4 con Mama Insurance. Le indicazioni sono generali: per gas, elettricità e lavori strutturali chiama sempre un professionista. Emergenze: 112.',f_priv:'Informativa privacy',f_fun:'Dati del funnel',dash:{n:{arrive:'Arrivi',problem:'Problema scelto',safe:'Sicurezza superata',diag:'Diagnosi fatta',activated:'Attivati',end:'Riepilogo visto',quote_click:'Clic sul preventivo',who_pays:'Situazione indicata',verdict:'Verdetto visto',message:'Messaggio pronto',solved:'Risolto: nessuno paga',emergency:'Emergenza mostrata',diy_ok:'Risolto da solo',cause_found:'Causa trovata',pro:'Serve un professionista',msg_copied:'Messaggio copiato',msg_sent:'Messaggio inviato',photos:'Foto aggiunte',report_copied:'Rapporto copiato',score_start:'Punteggio iniziato',score_done:'Punteggio completato',share_score:'Punteggio condiviso',share_tool:'Guida condivisa',share_arrival:'Arrivi da condivisione',ad_arrival:'Arrivi da annuncio',tour_problem:'Problema dalla visita',tour_quote:'Preventivo dalla visita',consent_reminder:'Promemoria richiesti',consent_marketing:'Sì alle offerte',consent_confirmed:'Promemoria confermati',unsubscribed:'Cancellazioni',video:'Video aperti',map:'Mappa aperta',privacy_open:'Informativa aperta'},srv:d=>d?'Tutti i visitatori, contati sul server dal '+d+'. Ogni passaggio conta una volta per visita. Nessun cookie.':'Server collegato: ancora nessun dato.',dev:'Server non raggiungibile: questi sono i conteggi di questo solo dispositivo.',week:'Ultimi 7 giorni',all:'Dall\'inizio',ofA:'degli arrivi',ofB:'degli attivati',asked:'richiesti',shares:'Condivisioni',h1:'Percorso',h2:'Altri passaggi',h3:'Problemi scelti'},f_def:'Attivato: ha visto chi paga e, quando c\'è qualcuno a cui scrivere, il messaggio pronto. Chi risolve da solo conta: la risposta è «nessuno paga».',f_pn:'I link al preventivo portano utm_source=mama_tools, utm_medium=aiuto_casa e un utm_content diverso per ogni pulsante.',
+ g_h:'Perché è gratis?<span>Te lo diciamo chiaro</span>',g_p:'Mama vende assicurazioni per la casa. Questo strumento lo paghiamo noi, come altri pagano la pubblicità: è il nostro modo di farci conoscere. Se ti è utile, forse un giorno ci chiederai un preventivo. Tutto qui: non vendiamo i tuoi dati, non prendiamo commissioni dai tecnici e resta gratis anche se non compri niente. Una cosa onesta: nessuna polizza copre un danno già successo.',md:'Un problema in casa? Muffa, perdita d\'acqua, caldaia in blocco, lavandino intasato: ti diciamo cosa fare adesso, cosa sistemi da solo e chi deve pagare. Gratis, in circa 3 minuti, senza account.',
+ f_p:'Mama Aiuto Casa è un prototipo realizzato per il caso BDD4 con Mama Insurance. Le indicazioni sono generali: per gas, elettricità e lavori strutturali chiama sempre un professionista. Emergenze: 112.',f_priv:'Informativa privacy',f_fun:'Dati del funnel',dash:{n:{arrive:'Arrivi',problem:'Problema scelto',safe:'Sicurezza superata',diag:'Diagnosi fatta',activated:'Attivati',end:'Riepilogo visto',quote_click:'Clic sul preventivo',who_pays:'Situazione indicata',verdict:'Verdetto visto',message:'Messaggio pronto',solved:'Risolto: nessuno paga',emergency:'Emergenza mostrata',diy_ok:'Risolto da solo',cause_found:'Causa trovata',pro:'Serve un professionista',msg_copied:'Messaggio copiato',msg_sent:'Messaggio inviato',photos:'Foto aggiunte',report_copied:'Rapporto copiato',share_tool:'Guida condivisa',share_arrival:'Arrivi da condivisione',ad_arrival:'Arrivi da annuncio',tour_problem:'Problema dalla visita',tour_quote:'Preventivo dalla visita',consent_reminder:'Promemoria richiesti',consent_marketing:'Sì alle offerte',consent_confirmed:'Promemoria confermati',unsubscribed:'Cancellazioni',video:'Video aperti',map:'Mappa aperta',privacy_open:'Informativa aperta'},srv:d=>d?'Tutti i visitatori, contati sul server dal '+d+'. Ogni passaggio conta una volta per visita. Nessun cookie.':'Server collegato: ancora nessun dato.',dev:'Server non raggiungibile: questi sono i conteggi di questo solo dispositivo.',week:'Ultimi 7 giorni',all:'Dall\'inizio',ofA:'degli arrivi',ofB:'degli attivati',asked:'richiesti',shares:'Condivisioni',h1:'Percorso',h2:'Altri passaggi',h3:'Problemi scelti'},f_def:'Attivato: ha visto chi paga e, quando c\'è qualcuno a cui scrivere, il messaggio pronto. Chi risolve da solo conta: la risposta è «nessuno paga».',f_pn:'I link al preventivo portano utm_source=mama_tools, utm_medium=aiuto_casa e un utm_content diverso per ogni pulsante.',
  tap:'Tocca per andare avanti',close:'Chiudi',searched:'Hai cercato',safety:'Sicurezza',now_t:'Da fare subito',s_t:'Poi una domanda veloce',s_q:'Succede una di queste cose?',yes1:'Sì, almeno una',no1:'No, nessuna',
  d_t:'Prima mettiti al sicuro',d_p:'Quando la situazione è sotto controllo, continua: ti aiutiamo con il resto.',d_b:'Sono al sicuro, continua',
  diag:'Cosa succede',pics:'Illustrazioni indicative.',step:(i,n)=>'Fai da te · passo '+i+' di '+n,video:'Guarda un video su YouTube',vnote:'Video di altri autori.',done:'Fatto',
  w_big:'Fatto?',w_t:'Ha funzionato?',w_y:'Sì, risolto',w_n:'No, serve un professionista',diyn:'Indicazioni generali. Se non te la senti, chiama un professionista.',
+ care:'Indicazioni generali, non una consulenza. Se hai dubbi o la situazione peggiora, fermati e chiama un professionista qualificato.',care_b:'Preferisco chiamare un professionista',
+ d_pro:'Non provare a risolvere da solo: serve un professionista qualificato.',g_l:'Prima di iniziare',g_h:'Hai segnalato un pericolo',g_p:'Non fare questi passi da solo finché un professionista qualificato non ha controllato.',g_pro:'Chiama un professionista',g_go:'Mostrami comunque i passi',
  inq:'In questo caso paga',nobody:'Nessuno: 0 €',saved:c=>'Hai risolto da solo. Ti sei risparmiato un professionista: di solito costa '+c+'.',
  nb_k:'Questa volta è andata bene',nb_h:'Vuoi stare tranquillo<span>la prossima volta?</span>',nb_p:'Non sempre basta un cacciavite. Con una polizza Mama:',nb_s:'Casa da 9,90 € al mese. Facoltativo: lo strumento resta gratis.',summary:'Vedi il riepilogo',
  pro:'Serve un professionista',call:'Chi chiamare',est:'Stima indicativa, cambia da città a città.',tip:'Chiedi il prezzo dell\'uscita prima che arrivi e fatti fare una ricevuta.',near:'Trova vicino a te',near_q:' vicino a me',whopays:'Chi paga?',
@@ -694,32 +689,32 @@ const T={it:{
  e_t:'Ecco il tuo riepilogo<span>la casa è in ordine</span>',e_pb:'Problema',e_sol:'Soluzione',e_self:'Risolto da te',e_pro:'Professionista',e_who:'Chi paga',e_ph:'Prove salvate',photos:'foto',e_next:'E la prossima volta?',
  cv_h:'La prossima volta<span>ci pensa Mama?</span>',cv_p:'Se ti va, ecco cosa coprirebbe una polizza. Se no, va benissimo così.',cv_y:'Con una polizza Mama sei coperto per',cv_n:'Non sei coperto per',cv_pr:'Casa <b>da 9,90 €</b> al mese. Contenuto <b>da 4,90 €</b> al mese.',
  rm_h:'Ti ricordiamo noi prima dell\'inverno',rm_p:'Un\'email a ottobre con tre controlli: caldaia, finestre, scarichi.',rm_e:'La tua email',rm_b:'Ricordamelo',rm_c1:'Voglio ricevere il promemoria d\'inverno via email.',rm_c2:'Facoltativo: mi va di ricevere anche consigli e offerte di Mama.',rm_pv:'Come usiamo la tua email: leggi l\'informativa',rm_ok:'Quasi fatto: ti abbiamo mandato un\'email. Apri il link per confermare, altrimenti non ti scriviamo.',rm_saved:'Richiesta salvata. In questo prototipo l\'email di conferma non è ancora attiva: per ora non riceverai niente.',rm_wait:'Un attimo…',rm_err:'Non siamo riusciti a salvare. Riprova tra poco.',rm_note:'Due scelte separate: il promemoria e, solo se vuoi, le offerte. Ti cancelli quando vuoi.',
- sc_inv:'Quanto è al sicuro la tua casa?',sc_ip:'Cinque domande e un punteggio su 100.',sc_b:'Fai il controllo',another:'Un altro problema',home:'Torna alla home',
- sc_l:(i)=>'Controllo casa · '+i+' di 5',sc_y:'Il tuo punteggio',lab:p=>p>=80?'Ottimo':p>=50?'Da sistemare':'A rischio',pri:'Le cose da fare<span>in ordine di urgenza</span>',okh:'Casa in ordine<span>continua così</span>',calbtn:'Il tuo calendario',
- cal_h:'Il tuo calendario di casa',cal:[['Ottobre','Controllo della caldaia'],['Novembre','Sfiata i termosifoni'],['Ogni mese','Prova il salvavita'],['Primavera','Controlla il silicone di doccia e lavandini']],cal_n:'Con una polizza Mama il calendario diventa personale, con i promemoria tutto l\'anno.',
- gap_h:'Il punto più scoperto',gap_p:'Se una perdita bagna il vicino, o un incendio rovina le tue cose, oggi paghi tu. Una polizza Casa con Responsabilità Civile parte da 9,90 € al mese.',share:'Condividi il punteggio',share_t:p=>'La mia casa ha fatto '+p+'/100 al controllo di Mama. Prova anche tu, è gratis.',shared:'Copiato: incollalo in chat a chi vuoi.',sh_tool:'Conosci qualcuno con lo stesso problema? Mandagli questa guida',sh_txt:n=>n+'? Questa guida gratuita di Mama dice cosa fare e chi paga.',
- tr_go:'Oppure entra nella casa e trovalo lì ↓',tr_h:'Entra in casa.<br><span>Trova il tuo problema.</span>',tr_skip:'Salta la visita',tr_hint:'Scorri per entrare ↓',tr_k:'Visita virtuale',tr_spec:['Bilocale','66 m²','4 stanze','6 guasti da scoprire'],tr_p:'Ti facciamo fare il giro come in agenzia. Solo che qui ti mostriamo anche quello che di solito non si vede: sei guasti tipici, cosa fare, chi paga e come essere coperto.',tr_ai:'Immagini illustrative create con l\'AI, non foto di sinistri reali.',tr_room:'Stanza {a} di {b}',tr_prob:'Guasto {a} di {b}',tr_cost:'Se serve un professionista:',tr_cov:'Come essere coperto',tr_exit:'Esci dalla visita ✕',tr_cta:'Risolvilo ora, gratis',tr_q:'Calcola il tuo prezzo',tr_disc:'Indicazioni generali, non una consulenza: coperture e limiti dipendono dalle condizioni di polizza.',tr_rooms:['Soggiorno','Cucina','Bagno','Camera da letto'],
+ another:'Un altro problema',
+ shared:'Copiato: incollalo in chat a chi vuoi.',sh_tool:'Conosci qualcuno con lo stesso problema? Mandagli questa guida',sh_txt:n=>n+'? Questa guida gratuita di Mama dice cosa fare e chi paga.',
+ tr_go:'Esplora la casa virtuale ↓',tr_h:'Entra in casa.<br><span>Trova il tuo problema.</span>',tr_skip:'Salta la visita',tr_hint:'Scorri verso il basso per continuare ↓',tr_k:'Visita virtuale',tr_spec:['Bilocale','66 m²','4 stanze','6 guasti da scoprire'],tr_p:'Ti facciamo fare il giro come in agenzia. Solo che qui ti mostriamo anche quello che di solito non si vede: sei guasti tipici, cosa fare, chi paga e come essere coperto.',tr_ai:'Immagini illustrative create con l\'AI, non foto di sinistri reali.',tr_room:'Stanza {a} di {b}',tr_prob:'Guasto {a} di {b}',tr_cost:'Se serve un professionista:',tr_cov:'Come essere coperto',tr_exit:'Esci dalla visita ✕',tr_cta:'Vedi cosa fare ora',tr_q:'Calcola il tuo prezzo',tr_disc:'Indicazioni generali, non una consulenza: coperture e limiti dipendono dalle condizioni di polizza.',tr_rooms:['Soggiorno','Cucina','Bagno','Camera da letto'],
  priv:'<h2>Informativa privacy</h2><p class="note" style="margin:0 0 10px">Versione del 10 dicembre 2026. Bozza per il prototipo: va approvata da un legale prima di un lancio pubblico.</p><h3>Chi tratta i dati</h3><p>Questo è un prototipo fatto da un gruppo di studenti di Albert School per il caso BDD4 con Mama Insurance. Oggi lo gestisce il gruppo di studenti, non Mama. Al lancio il titolare sarà Tomorrow Labs S.r.l., la società del marchio Mama Insurance.</p><h3>Per usare lo strumento</h3><p>Non ti chiediamo niente: niente account, niente nome. Le foto delle prove, le note e i messaggi restano sul tuo dispositivo e non li riceviamo.</p><h3>Cosa resta sul tuo dispositivo</h3><p>La lingua scelta, il conteggio dei passaggi fatti da questo dispositivo e il fatto che hai chiesto il promemoria. Niente cookie.</p><h3>Statistiche</h3><p>A ogni passaggio (arrivo, problema scelto, risposta su chi paga, clic sul preventivo) aggiungiamo uno a un totale del giorno sul nostro server. Non salviamo indirizzo IP, identificativi o cookie: vediamo totali, non persone.</p><h3>Se chiedi il promemoria</h3><p>Salviamo la tua email, la lingua, la data e il testo esatto di ogni casella che hai spuntato. Ti mandiamo un’email di conferma: senza il tuo clic non entri nella lista e l’indirizzo viene cancellato dopo 30 giorni. Il promemoria e le offerte di Mama sono due scelte separate: puoi dire sì alla prima e no alla seconda. Base: il tuo consenso.</p><h3>Chi altro vede i dati</h3><p>Cloudflare ospita il sito e la banca dati e, come per ogni sito, vede il tuo indirizzo IP per mostrarti la pagina. Le email partono tramite Brevo. I caratteri arrivano da Google Fonts: il tuo browser li chiede a Google. Video, mappe, WhatsApp e mamainsurance.it si aprono solo se li tocchi, e lì valgono le loro informative. Non vendiamo dati a nessuno.</p><h3>Per quanto tempo</h3><p>Email confermata: fino a quando ti cancelli. Email non confermata: 30 giorni. Totali statistici: senza scadenza, perché non riguardano nessuna persona.</p><h3>I tuoi diritti</h3><p>Puoi vedere, correggere o cancellare i tuoi dati, ritirare il consenso e fare reclamo al Garante per la protezione dei dati personali. Per cancellare tutto subito usa il link «cancella la mia email» in fondo a ogni nostra email.</p>'+(PRIV_MAIL?'<p>Per ogni altra richiesta scrivi a '+PRIV_MAIL+'.</p>':'')+'<h3>Il preventivo</h3><p>Quando vai su mamainsurance.it vale l’informativa del sito di Mama.</p><button class="btn" data-a="pvclose" style="margin-top:14px;width:100%">Ho capito</button>'
 },en:{
  sk_c:'Skip to content',n1:'What you get',n2:'Free and with a policy',n3:'Who pays for what',n4:'Get your price',cta:'Get your price in 1 minute',
- h1:'A problem at home?<br><span>Sorted in 3 minutes</span>',lead:'We tell you what to do now, what you can fix yourself and who should pay. Then we write the message to your landlord, neighbour or building manager.',
- facts:'<div><b>€0</b>always, no account</div><div><b>3 minutes</b>from problem to fix</div><div><b>1 verdict</b>on who pays</div>',
- eh:'What\'s going on at home?',sb:'<b>How safe is your home?</b><small>Five questions, a score and the three things to do before winter</small>',
+ h1:'A problem at home?<br><span>Find your next step in about 3 minutes</span>',lead:'We tell you what to do now, what you can fix yourself and who should pay. Then we write the message to your landlord, neighbour or building manager.',
+ facts:'<div><b>Free to use</b>no account needed</div><div><b>About 3 minutes</b>to find your next step</div><div><b>Who to contact</b>find out for your case</div>',
+ eh:'What\'s going on at home?',
  c_h:'More than a guide<span>what nobody tells you</span>',
- c_f:'<div><b>Who pays, said plainly</b><p>Tenant, landlord, building or neighbour. Tell us your situation and you get one answer, with the reason.</p></div><div><b>The message is written for you</b><p>To your landlord, the neighbour upstairs or the building manager. Copy it, send it on WhatsApp or by email.</p></div><div><b>Evidence, with date and time</b><p>Photos and notes in a tidy report. You need it if someone else should pay for the damage.</p></div><div><b>Your home\'s score</b><p>Five questions to find the risks you can\'t see, before they become a problem.</p></div>',
+ c_f:'<div><b>Who pays, said plainly</b><p>Tenant, landlord, building or neighbour. Tell us your situation and you get one answer, with the reason.</p></div><div><b>The message is written for you</b><p>To your landlord, the neighbour upstairs or the building manager. Copy it, send it on WhatsApp or by email.</p></div><div><b>Evidence, with date and time</b><p>Photos and notes in a tidy report. You need it if someone else should pay for the damage.</p></div>',
  k_k:'Mama offer · optional', k_h:'What does protecting it cost?<span>Mama\'s calculator</span>', k_p:'You have seen what can go wrong at home. Mama\'s official calculator tells you in a minute what a policy for yours costs: a few questions, and the price comes before any payment.', k_cta:'Open Mama\'s calculator', k_n:'It opens on mamainsurance.it, Mama\'s official site, in Italian. It is a separate offer: this guide stays free even if you never open it. Starting prices as published by Mama: the final one depends on your home and your choices.', k_c:'<p class="calc-s">mamainsurance.it</p><ol><li><b>Who you are</b><span>first and last name</span></li><li><b>Your home</b></li><li><b>Last details</b></li><li><b>Your plan</b></li><li class="off"><b>Terms</b><span>only if you decide to buy</span></li><li class="off"><b>Payment</b></li></ol><div class="calc-pr"><div>Home<b>from €9.90</b>a month</div><div>Contents<b>from €4.90</b>a month</div></div>',
  p_h:'What\'s free<span>and what comes with a policy</span>',
- p_t:'<div class="tier"><h3>Free, for everyone</h3><p class="tp"><b>€0</b> no account and nothing to buy</p><ul><li>Step by step guide to home problems</li><li>Who pays, with the message written for you</li><li>Report with photos, date and time</li><li>Home score</li><li>A reminder before winter, if you agree</li></ul></div><div class="tier on"><h3>With a Mama policy</h3><p class="tp">Paid policy, Home <b>from €9.90</b> a month</p><p>Everything free, plus:</p><ul><li>Your own home calendar, with reminders all year</li><li>Your report becomes a claim in one tap</li><li>We send the technician: plumber, electrician, locksmith</li><li>Cover for the damage, next time</li></ul><a class="btn ghost" data-cta="piano" href="https://www.mamainsurance.it/it/quote?utm_source=mama_tools&amp;utm_medium=aiuto_casa&amp;utm_campaign=albert_bdd&amp;utm_content=home_piano_noscript">Get your price in 1 minute</a></div>',
+ p_t:'<div class="tier"><h3>Free, for everyone</h3><p class="tp"><b>Free to use</b> · No account needed</p><ul><li>Step by step guide to home problems</li><li>Who pays, with the message written for you</li><li>Report with photos, date and time</li><li>A reminder before winter, if you agree</li></ul></div><div class="tier on"><h3>With a Mama policy</h3><p class="tp">Paid policy, Home <b>from €9.90</b> a month</p><p>Everything free, plus:</p><ul><li>Your own home calendar, with reminders all year</li><li>Your report becomes a claim in one tap</li><li>We send the technician: plumber, electrician, locksmith</li><li>Cover for the damage, next time</li></ul><a class="btn ghost" data-cta="piano" href="https://www.mamainsurance.it/it/quote?utm_source=mama_tools&amp;utm_medium=aiuto_casa&amp;utm_campaign=albert_bdd&amp;utm_content=home_piano_noscript">Get your price in 1 minute</a></div>',
  p_n:'The extras can\'t be bought separately: they come with the policy. They are a proposal of this prototype.',
  w_h:'Who pays for what<span>the general rule in Italy</span>',
  wp_t:'<thead><tr><th>Job</th><th>Examples</th><th>Usually paid by</th></tr></thead><tbody><tr><td data-l="Job"><b>Minor upkeep</b></td><td data-l="Examples">Blocked trap, a washer, the washing machine filter, condensation mould, the yearly boiler check</td><td data-l="Pays">Whoever lives there, renters too</td></tr><tr><td data-l="Job"><b>Major repairs</b></td><td data-l="Examples">A broken pipe in the wall, replacing the boiler, mould from faulty walls</td><td data-l="Pays">The landlord</td></tr><tr><td data-l="Job"><b>Shared parts</b></td><td data-l="Examples">Roof, facade, drain stacks</td><td data-l="Pays">The building (condominio)</td></tr><tr><td data-l="Job"><b>Damage to a neighbour</b></td><td data-l="Examples">Your leak wets the ceiling below</td><td data-l="Pays">Whoever caused it, or their insurance</td></tr></tbody>',
  wp_n:'Italian Civil Code, articles 1576 and 1609. Your lease or the building rules may say otherwise. This is not legal advice.',
- g_h:'Why is it free?<span>We\'ll tell you straight</span>',g_p:'Mama sells home insurance. We pay for this tool the way others pay for adverts: it is how we get known. If it helps you, you may ask us for a quote one day. That is all: we don\'t sell your data, we take no commission from repairers, and it stays free even if you never buy anything. One honest thing: no policy covers damage that already happened.',md:'A problem at home? Mould, a water leak, a locked-out boiler, a blocked sink: we tell you what to do now, what you can fix yourself and who has to pay. Free, in 3 minutes, no account.',
- f_p:'Mama Aiuto Casa is a prototype made for the BDD4 case with Mama Insurance. Advice is general: for gas, electrics and structural work always call a professional. Emergencies: 112.',f_priv:'Privacy notice',f_fun:'Funnel data',dash:{n:{arrive:'Arrivals',problem:'Problem chosen',safe:'Safety check passed',diag:'Diagnosis done',activated:'Activated',end:'Summary seen',quote_click:'Quote clicks',who_pays:'Situation given',verdict:'Verdict seen',message:'Message ready',solved:'Solved: nobody pays',emergency:'Emergency shown',diy_ok:'Fixed it alone',cause_found:'Cause found',pro:'Needs a professional',msg_copied:'Message copied',msg_sent:'Message sent',photos:'Photos added',report_copied:'Report copied',score_start:'Score started',score_done:'Score completed',share_score:'Score shared',share_tool:'Guide shared',share_arrival:'Arrivals from a share',ad_arrival:'Arrivals from an ad',tour_problem:'Problem from the tour',tour_quote:'Quote from the tour',consent_reminder:'Reminders asked',consent_marketing:'Yes to offers',consent_confirmed:'Reminders confirmed',unsubscribed:'Unsubscribed',video:'Videos opened',map:'Map opened',privacy_open:'Privacy notice opened'},srv:d=>d?'All visitors, counted on the server since '+d+'. Each step counts once per visit. No cookies.':'Server connected: no data yet.',dev:'Server not reachable: these are the counts of this device only.',week:'Last 7 days',all:'Since the start',ofA:'of arrivals',ofB:'of activated',asked:'asked',shares:'Shares',h1:'Path',h2:'Other steps',h3:'Problems chosen'},f_def:'Activated: saw who pays and, when there is someone to write to, the ready message. Fixing it alone counts: the answer is “nobody pays”.',f_pn:'Quote links carry utm_source=mama_tools, utm_medium=aiuto_casa and a different utm_content for each button.',
+ g_h:'Why is it free?<span>We\'ll tell you straight</span>',g_p:'Mama sells home insurance. We pay for this tool the way others pay for adverts: it is how we get known. If it helps you, you may ask us for a quote one day. That is all: we don\'t sell your data, we take no commission from repairers, and it stays free even if you never buy anything. One honest thing: no policy covers damage that already happened.',md:'A problem at home? Mould, a water leak, a locked-out boiler, a blocked sink: we tell you what to do now, what you can fix yourself and who has to pay. Free, in about 3 minutes, no account.',
+ f_p:'Mama Aiuto Casa is a prototype made for the BDD4 case with Mama Insurance. Advice is general: for gas, electrics and structural work always call a professional. Emergencies: 112.',f_priv:'Privacy notice',f_fun:'Funnel data',dash:{n:{arrive:'Arrivals',problem:'Problem chosen',safe:'Safety check passed',diag:'Diagnosis done',activated:'Activated',end:'Summary seen',quote_click:'Quote clicks',who_pays:'Situation given',verdict:'Verdict seen',message:'Message ready',solved:'Solved: nobody pays',emergency:'Emergency shown',diy_ok:'Fixed it alone',cause_found:'Cause found',pro:'Needs a professional',msg_copied:'Message copied',msg_sent:'Message sent',photos:'Photos added',report_copied:'Report copied',share_tool:'Guide shared',share_arrival:'Arrivals from a share',ad_arrival:'Arrivals from an ad',tour_problem:'Problem from the tour',tour_quote:'Quote from the tour',consent_reminder:'Reminders asked',consent_marketing:'Yes to offers',consent_confirmed:'Reminders confirmed',unsubscribed:'Unsubscribed',video:'Videos opened',map:'Map opened',privacy_open:'Privacy notice opened'},srv:d=>d?'All visitors, counted on the server since '+d+'. Each step counts once per visit. No cookies.':'Server connected: no data yet.',dev:'Server not reachable: these are the counts of this device only.',week:'Last 7 days',all:'Since the start',ofA:'of arrivals',ofB:'of activated',asked:'asked',shares:'Shares',h1:'Path',h2:'Other steps',h3:'Problems chosen'},f_def:'Activated: saw who pays and, when there is someone to write to, the ready message. Fixing it alone counts: the answer is “nobody pays”.',f_pn:'Quote links carry utm_source=mama_tools, utm_medium=aiuto_casa and a different utm_content for each button.',
  tap:'Tap to continue',close:'Close',searched:'You searched',safety:'Safety',now_t:'Do this now',s_t:'Then a quick question',s_q:'Is any of this happening?',yes1:'Yes, at least one',no1:'No, none',
  d_t:'Get safe first',d_p:'Once things are under control, carry on: we\'ll help with the rest.',d_b:'I\'m safe, continue',
  diag:'What\'s happening',pics:'Illustrations are approximate.',step:(i,n)=>'Do it yourself · step '+i+' of '+n,video:'Watch a video on YouTube',vnote:'Videos by other creators.',done:'Done',
  w_big:'Done?',w_t:'Did it work?',w_y:'Yes, fixed',w_n:'No, I need a professional',diyn:'General guidance. If you\'re not comfortable, call a professional.',
+ care:'General guidance, not professional advice. If you\'re unsure or it gets worse, stop and call a qualified professional.',care_b:'I\'d rather call a professional',
+ d_pro:'Don\'t try to fix this yourself: it needs a qualified professional.',g_l:'Before you start',g_h:'You reported a warning sign',g_p:'Don\'t do these steps yourself until a qualified professional has checked it.',g_pro:'Call a professional',g_go:'Show me the steps anyway',
  inq:'In this case, who pays',nobody:'Nobody: €0',saved:c=>'You fixed it yourself. You just saved a call out: it usually costs '+c+'.',
  nb_k:'This time it went well',nb_h:'Want peace of mind<span>next time?</span>',nb_p:'A screwdriver isn\'t always enough. With a Mama policy:',nb_s:'Home from €9.90 a month. Optional: the tool stays free.',summary:'See the summary',
  pro:'You need a professional',call:'Who to call',est:'A rough estimate, it varies by city.',tip:'Ask the call out price before they come and get a receipt.',near:'Find one near you',near_q:' near me',whopays:'Who pays?',
@@ -730,11 +725,9 @@ const T={it:{
  e_t:'Here\'s your summary<span>your home is sorted</span>',e_pb:'Problem',e_sol:'Fix',e_self:'Fixed by you',e_pro:'Professional',e_who:'Who pays',e_ph:'Evidence saved',photos:'photos',e_next:'And next time?',
  cv_h:'Next time<span>let Mama handle it?</span>',cv_p:'If you like, here\'s what a policy would cover. If not, that\'s fine too.',cv_y:'With a Mama policy you\'re covered for',cv_n:'You\'re not covered for',cv_pr:'Home <b>from €9.90</b> a month. Contents <b>from €4.90</b> a month.',
  rm_h:'We\'ll remind you before winter',rm_p:'One email in October with three checks: boiler, windows, drains.',rm_e:'Your email',rm_b:'Remind me',rm_c1:'I want the winter reminder by email.',rm_c2:'Optional: I\'d also like tips and offers from Mama.',rm_pv:'How we use your email: read the privacy notice',rm_ok:'Almost there: we sent you an email. Open the link to confirm, or we won\'t write.',rm_saved:'Request saved. In this prototype the confirmation email isn\'t switched on yet: you won\'t receive anything for now.',rm_wait:'One moment…',rm_err:'We couldn\'t save that. Try again in a moment.',rm_note:'Two separate choices: the reminder and, only if you want, the offers. Unsubscribe any time.',
- sc_inv:'How safe is your home?',sc_ip:'Five questions and a score out of 100.',sc_b:'Take the check',another:'Another problem',home:'Back to home',
- sc_l:(i)=>'Home check · '+i+' of 5',sc_y:'Your score',lab:p=>p>=80?'Great':p>=50?'Needs work':'At risk',pri:'What to do<span>most urgent first</span>',okh:'Home in order<span>keep it up</span>',calbtn:'Your calendar',
- cal_h:'Your home calendar',cal:[['October','Boiler check'],['November','Bleed the radiators'],['Every month','Test the circuit breaker'],['Spring','Check the sealant around shower and sinks']],cal_n:'With a Mama policy the calendar becomes personal, with reminders all year.',
- gap_h:'Your biggest gap',gap_p:'If a leak wets your neighbour, or a fire ruins your things, today you pay. A Home policy with Liability cover starts at €9.90 a month.',share:'Share your score',share_t:p=>'My home scored '+p+'/100 on Mama\'s check. Try it too, it\'s free.',shared:'Copied: paste it in a chat.',sh_tool:'Know someone with the same problem? Send them this guide',sh_txt:n=>n+'? This free guide from Mama says what to do and who pays.',
- tr_go:'Or step into the home and find it there ↓',tr_h:'Step inside.<br><span>Find your problem.</span>',tr_skip:'Skip the tour',tr_hint:'Scroll to step inside ↓',tr_k:'Virtual tour',tr_spec:['One-bed flat','66 m²','4 rooms','6 faults to find'],tr_p:'We show you round like an estate agent would. Except here you also see what usually stays hidden: six typical faults, what to do, who pays and how to be covered.',tr_ai:'Illustrative images made with AI, not photos of real claims.',tr_room:'Room {a} of {b}',tr_prob:'Fault {a} of {b}',tr_cost:'If you need a professional:',tr_cov:'How to be covered',tr_exit:'Exit the tour ✕',tr_cta:'Fix it now, free',tr_q:'Get your price',tr_disc:'General guidance, not advice: cover and limits depend on the policy terms.',tr_rooms:['Living room','Kitchen','Bathroom','Bedroom'],
+ another:'Another problem',
+ shared:'Copied: paste it in a chat.',sh_tool:'Know someone with the same problem? Send them this guide',sh_txt:n=>n+'? This free guide from Mama says what to do and who pays.',
+ tr_go:'Explore the virtual home ↓',tr_h:'Step inside.<br><span>Find your problem.</span>',tr_skip:'Skip the tour',tr_hint:'Scroll down to continue ↓',tr_k:'Virtual tour',tr_spec:['One-bed flat','66 m²','4 rooms','6 faults to find'],tr_p:'We show you round like an estate agent would. Except here you also see what usually stays hidden: six typical faults, what to do, who pays and how to be covered.',tr_ai:'Illustrative images made with AI, not photos of real claims.',tr_room:'Room {a} of {b}',tr_prob:'Fault {a} of {b}',tr_cost:'If you need a professional:',tr_cov:'How to be covered',tr_exit:'Exit the tour ✕',tr_cta:'See what to do next',tr_q:'Get your price',tr_disc:'General guidance, not advice: cover and limits depend on the policy terms.',tr_rooms:['Living room','Kitchen','Bathroom','Bedroom'],
  priv:'<h2>Privacy notice</h2><p class="note" style="margin:0 0 10px">Version of 10 December 2026. Draft for the prototype: a lawyer must approve it before any public launch.</p><h3>Who handles the data</h3><p>This is a prototype made by a team of Albert School students for the BDD4 case with Mama Insurance. Today the student team runs it, not Mama. At launch the controller will be Tomorrow Labs S.r.l., the company behind the Mama Insurance brand.</p><h3>To use the tool</h3><p>We ask for nothing: no account, no name. Evidence photos, notes and messages stay on your device and never reach us.</p><h3>What stays on your device</h3><p>Your language, the count of steps done on this device and the fact that you asked for the reminder. No cookies.</p><h3>Statistics</h3><p>At each step (arrival, problem chosen, the answer on who pays, quote click) we add one to a daily total on our server. We store no IP address, identifier or cookie: we see totals, not people.</p><h3>If you ask for the reminder</h3><p>We store your email, your language, the date and the exact wording of each box you ticked. We send a confirmation email: without your click you are not added to the list and the address is deleted after 30 days. The reminder and Mama’s offers are two separate choices: you can say yes to the first and no to the second. Basis: your consent.</p><h3>Who else sees the data</h3><p>Cloudflare hosts the site and the database and, as with any website, sees your IP address to show you the page. Emails are sent through Brevo. Fonts come from Google Fonts: your browser asks Google for them. Videos, maps, WhatsApp and mamainsurance.it open only if you tap them, and their own notices apply there. We sell data to no one.</p><h3>For how long</h3><p>Confirmed email: until you unsubscribe. Unconfirmed email: 30 days. Statistical totals: no end date, since they are about no one in particular.</p><h3>Your rights</h3><p>You can see, correct or delete your data, withdraw consent and complain to the Italian data protection authority (Garante per la protezione dei dati personali). To delete everything at once, use the “delete my email” link at the bottom of any email from us.</p>'+(PRIV_MAIL?'<p>For anything else write to '+PRIV_MAIL+'.</p>':'')+'<h3>The quote</h3><p>Once you are on mamainsurance.it, Mama’s own notice applies.</p><button class="btn" data-a="pvclose" style="margin-top:14px;width:100%">Got it</button>'
 }};
 let L='it';try{L=localStorage.getItem('mamaLang')||'it'}catch(e){}
@@ -746,7 +739,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 let F={};try{F=JSON.parse(localStorage.getItem('mamaFunnel3')||'{}')}catch(e){}
 /* Each step is counted on this device and, once per visit, on the server (POST /e): a daily total, no visitor id, no cookie. */
-const EV={'1 Arrivo':'arrive','Arrivo da condivisione':'share_arrival','2 Problema scelto':'problem','Problema dalla visita':'tour_problem','Preventivo dalla visita':'tour_quote','3 Sicurezza ok':'safe','Emergenza mostrata':'emergency','4 Diagnosi':'diag','5 Risolto da solo':'diy_ok','5 Causa trovata':'cause_found','5 Professionista':'pro','6 Chi paga visto':'who_pays','Verdetto visto':'verdict','Messaggio pronto':'message','Risolto: nessuno paga':'solved','A Attivazione':'activated','Messaggio copiato':'msg_copied','Messaggio inviato':'msg_sent','Foto aggiunte':'photos','Rapporto copiato':'report_copied','7 Fine percorso':'end','Punteggio iniziato':'score_start','Punteggio completato':'score_done','Punteggio condiviso':'share_score','Strumento condiviso':'share_tool','8 Clic preventivo':'quote_click','Video aperto':'video','Mappa aperta':'map','Informativa aperta':'privacy_open','Consenso promemoria':'consent_reminder','Consenso marketing':'consent_marketing'};
+const EV={'1 Arrivo':'arrive','Arrivo da condivisione':'share_arrival','2 Problema scelto':'problem','Problema dalla visita':'tour_problem','Preventivo dalla visita':'tour_quote','3 Sicurezza ok':'safe','Emergenza mostrata':'emergency','4 Diagnosi':'diag','5 Risolto da solo':'diy_ok','5 Causa trovata':'cause_found','5 Professionista':'pro','6 Chi paga visto':'who_pays','Verdetto visto':'verdict','Messaggio pronto':'message','Risolto: nessuno paga':'solved','A Attivazione':'activated','Messaggio copiato':'msg_copied','Messaggio inviato':'msg_sent','Foto aggiunte':'photos','Rapporto copiato':'report_copied','7 Fine percorso':'end','Strumento condiviso':'share_tool','8 Clic preventivo':'quote_click','Video aperto':'video','Mappa aperta':'map','Informativa aperta':'privacy_open','Consenso promemoria':'consent_reminder','Consenso marketing':'consent_marketing'};
 const evId=k=>EV[k]||(k.startsWith('Arrivo da annuncio: ')?'ad_'+k.slice(20):k.startsWith('Problema: ')?'p_'+k.slice(10):'');
 const SERVED=/^https?:$/.test(location.protocol),NOTRACK=/[?&]notrack\b/.test(location.search),beamed=new Set(),SRV_SIDE=new Set(['consent_reminder','consent_marketing']);
 const beam=id=>{if(!SERVED||NOTRACK||beamed.has(id)||SRV_SIDE.has(id))return;beamed.add(id);try{const b=JSON.stringify({k:id});if(!(navigator.sendBeacon&&navigator.sendBeacon('/e',new Blob([b],{type:'application/json'}))))fetch('/e',{method:'POST',body:b,keepalive:true,headers:{'content-type':'application/json'}}).catch(()=>{})}catch(e){}};
@@ -758,19 +751,21 @@ const fmtDate=l=>new Date().toLocaleDateString(l==='en'?'en-GB':'it-IT',{day:'nu
 const ep=()=>S.worked===false?'pro':(S.path==='reset'?'diy':S.path);
 function verdictFor(){const v=D(S.p).v[ep()];return v&&v[S.role]}
 function seq(){
- if(S.mode==='score')return ['q0','q1','q2','q3','q4','sres','scal'];
  const p=P[S.p],d=D(S.p),a=['safety'];if(S.hint)a.push('danger');a.push('diag');
  if(!S.path)return a.concat(['?','?','?','?','?','?']);
  const after=fromPro=>{const r=fromPro?['pro','role','verdict']:['role','verdict'];const v=S.role&&verdictFor();if(!S.role||(v&&v[2]))r.push('msg');return r.concat(['proof','end','cov'])};
  if(S.path==='pro')return a.concat(after(true));
+ /* a warning sign was ticked, or the problem itself calls for it (the boiler): the way to a professional comes before any step.
+    The ceiling stain is left out: its steps are a talk with the neighbour, not a repair */
+ if(S.p!=='soffitto'&&(S.hint||d.gate))a.push('gate');
  const n=(S.path==='reset'?d.reset:d.diy).length;for(let k=0;k<n;k++)a.push('d'+k);a.push('worked');
  if(S.worked===true&&S.p!=='soffitto')return a.concat(['solved','end','cov']);
  if(S.worked===true)return a.concat(after(false));
  return a.concat(after(true));
 }
 function open(mode,p,ad){
- Object.assign(S,{mode,p,ad,i:0,dir:1,hint:false,path:null,oi:null,worked:undefined,role:null,photos:S.photos&&S.p===p?S.photos:[],ans:[],note:'',nm:'',adr:'',le:0,ls:0,o1:0,o2:0,o3:0,o4:0});
- if(!$('app').classList.contains('open')){const ae=document.activeElement;opener=ae&&ae!==document.body?ae:null}hush(true);document.body.classList.add('lock');$('app').classList.add('open');log(mode==='score'?'Punteggio iniziato':'2 Problema scelto');if(mode!=='score')log('Problema: '+p);draw()}
+ Object.assign(S,{mode,p,ad,i:0,dir:1,hint:false,path:null,oi:null,worked:undefined,role:null,photos:S.photos&&S.p===p?S.photos:[],note:'',nm:'',adr:'',le:0,o1:0,o2:0,o3:0,o4:0});
+ if(!$('app').classList.contains('open')){const ae=document.activeElement;opener=ae&&ae!==document.body?ae:null}hush(true);document.body.classList.add('lock');$('app').classList.add('open');log('2 Problema scelto');log('Problema: '+p);draw()}
 let opener=null;
 /* while a dialog is open the page behind it is out of reach of Tab and of screen readers; focus goes back to where it was */
 function hush(on){document.querySelectorAll('header,main,footer,.skip').forEach(e=>{e.inert=on})}
@@ -783,14 +778,15 @@ const bigt=(x,cls='')=>({v:'<div class="bigt">'+x+'</div>',vc:cls});
 function card(id){
  const L2=L,d=S.p?D(S.p):null,p=S.p?P[S.p]:null;
  if(id==='safety')return{v:ILL[p.img],vc:d.now?'sm':'',b:'<p class="lbl">'+(S.ad?t('searched')+' “'+esc(d.kw)+'”':esc(d.name))+' · '+t('safety')+'</p>'+(d.now?'<div class="rnow"><p>'+t('now_t')+'</p><ol>'+d.now.map(x=>'<li>'+x+'</li>').join('')+'</ol></div>':'')+'<h2 class="st">'+t('s_t')+'</h2>'+'<p>'+t('s_q')+'</p><ul>'+d.danger.map(x=>'<li>'+x+'</li>').join('')+'</ul>',a:'<button class="btn" data-a="danger">'+t('yes1')+'</button><button class="btn ghost" data-a="safe">'+t('no1')+'</button>'};
- if(id==='danger')return{...bigt('112'),vc:'o',b:'<h2>'+t('d_t')+'</h2><ol>'+d.act.map(x=>'<li>'+x+'</li>').join('')+'</ol><p>'+t('d_p')+'</p>',a:'<button class="btn" data-a="next">'+t('d_b')+'</button>'};
+ if(id==='danger')return{...bigt('112'),vc:'o',b:'<h2>'+t('d_t')+'</h2><ol>'+d.act.map(x=>'<li>'+x+'</li>').join('')+'</ol><p><b>'+t('d_pro')+'</b>'+(S.p!=='soffitto'?' '+t('call')+': <b>'+d.who+'</b>.':'')+'</p><p>'+t('d_p')+'</p>',a:'<button class="btn" data-a="next">'+t('d_b')+'</button>'};
+ if(id==='gate')return{...bigt('!'),vc:'o',b:'<p class="lbl gate">'+t('g_l')+'</p>'+(S.hint?'<h2 class="st">'+t('g_h')+'</h2><p>'+t('g_p')+'</p>':'')+(d.gate?(S.hint?'<p>'+d.gate[1]+'</p>':'<h2 class="st">'+d.gate[0]+'</h2><p>'+d.gate[1]+'</p>'):'')+'<p>'+t('call')+': <b>'+d.who+'</b></p>',a:'<button class="btn" data-a="topro">'+t('g_pro')+'</button><button class="btn ghost" data-a="next">'+t('g_go')+'</button>'};
  if(id==='diag'){if(p.pics)return{b:'<p class="lbl">'+t('diag')+'</p><h2>'+d.ask+'</h2><div class="mopts">'+d.opts.map((o,i)=>'<button class="pick mcard'+'" data-o="'+i+'">'+ILL[p.pics[i]]+'<b>'+o+'</b></button>').join('')+'</div><p class="note">'+t('pics')+'</p>',a:''};
   return{v:ILL[p.diagImg||p.img],b:'<p class="lbl">'+t('diag')+'</p><h2>'+d.ask+'</h2><div class="opts">'+d.opts.map((o,i)=>'<button class="pick'+'" data-o="'+i+'">'+'<b>'+o+'</b></button>').join('')+'</div>',a:''}}
  if(id[0]==='d'&&id!=='danger'&&id!=='diag'){const k=+id.slice(1),r=S.path==='reset',st=r?d.reset:d.diy,n=st.length;
   const v=p.vis&&!r?ILL[p.vis[k]]:(k===0&&p.diyImg&&!r?ILL[p.diyImg]:null);
   const head=k===0?'<p style="font-weight:700;color:var(--o);margin-bottom:6px">'+(r?d.resetT:d.diyT)+'</p>':'';
   const vid=d.vid&&!r?'<a class="vid" target="_blank" rel="noopener" data-a="vid" href="https://www.youtube.com/results?search_query='+encodeURIComponent(d.vid[k])+'">'+t('video')+'</a><p class="note" style="margin-top:0">'+t('vnote')+'</p>':'';
-  return{...(v?{v}:bigt((k+1)+'<span style="font-size:.4em;color:var(--ink)">/'+n+'</span>')),tap:1,b:'<p class="lbl">'+t('step')(k+1,n)+'</p>'+head+'<h2 class="st">'+st[k]+'</h2>'+vid,a:'<button class="btn" data-a="next">'+t('done')+'</button>'}}
+  return{...(v?{v}:bigt((k+1)+'<span style="font-size:.4em;color:var(--ink)">/'+n+'</span>')),tap:1,b:'<p class="lbl">'+t('step')(k+1,n)+'</p><div class="care" role="note"><p>'+t('care')+'</p><button class="linkc" data-a="topro">'+t('care_b')+'</button></div>'+head+'<h2 class="st">'+st[k]+'</h2>'+vid,a:'<button class="btn" data-a="next">'+t('done')+'</button>'}}
  if(id==='worked')return{...bigt(t('w_big')),b:'<h2>'+t('w_t')+'</h2><p class="note">'+t('diyn')+'</p>',a:'<button class="btn" data-a="w1">'+t('w_y')+'</button><button class="btn ghost" data-a="w0">'+t('w_n')+'</button>'};
  if(id==='solved'){once('o3','Risolto: nessuno paga');once('o4','A Attivazione')}
  if(id==='solved')return{v:'<div class="vv" style="color:var(--ink)"><small>'+t('inq')+'</small><strong style="color:var(--o)">'+t('nobody')+'</strong><p style="margin:8px 0 0;font-size:15px">'+t('saved')(d.cost)+'</p></div>',vc:'w',tap:1,bc:'or',b:banner(d,'risolto'),a:'<button class="btn ghost" data-a="next">'+t('summary')+'</button>'};
@@ -802,12 +798,7 @@ function card(id){
  if(id==='proof')return{v:S.photos.length?'<div class="ph">'+S.photos.slice(-6).map(f=>'<figure><img src="'+f.u+'" alt=""><figcaption>'+esc(f.t)+'</figcaption></figure>').join('')+'</div>':ILL.camera,b:'<h2>'+t('pr_t')+'</h2><p>'+t('pr_p')+'</p><label class="up">'+t('pr_up')+'<input type="file" id="fi" accept="image/*" multiple></label><textarea id="nt" style="min-height:90px" placeholder="'+t('pr_nt')+'">'+esc(S.note)+'</textarea><button class="linkc" data-a="copyrep">'+t('pr_cp')+'</button><p class="note" id="cp2">'+t('pr_m')+'</p>',a:'<div class="row"><button class="btn ghost" data-a="next">'+t('skip')+'</button><button class="btn" data-a="next">'+t('next')+'</button></div>'};
  if(id==='end'){if(!S.le){S.le=1;log('7 Fine percorso')}const v=S.worked===true&&S.p!=='soffitto'?t('nobody'):(verdictFor()||[''])[0];
   return{v:ILL.check,vc:'w',tap:1,b:'<h2>'+t('e_t')+'</h2><ul class="sum"><li>'+t('e_pb')+'<b>'+esc(d.name)+'</b></li><li>'+t('e_sol')+'<b>'+(S.worked===true&&S.p!=='soffitto'?t('e_self'):t('e_pro')+', '+d.cost)+'</b></li><li>'+t('e_who')+'<b>'+v+'</b></li>'+(S.photos.length?'<li>'+t('e_ph')+'<b>'+S.photos.length+' '+t('photos')+'</b></li>':'')+'</ul><button class="linkc" data-a="sharetool">'+t('sh_tool')+'</button><p class="note" id="cp4" role="status" style="margin-top:0"></p>',a:'<button class="btn" data-a="next">'+t('e_next')+'</button>'}}
- if(id==='cov')return{v:'<div class="vv"><strong style="font-size:clamp(28px,7.4vw,38px)">'+t('cv_h').replace('<span>','<span style="display:block;font-weight:500">')+'</strong></div>',vc:'o',b:'<p>'+t('cv_p')+'</p><div class="cov"><h3>'+t('cv_y')+'</h3><ul>'+d.yes.map(x=>'<li>'+x+'</li>').join('')+'</ul><h3>'+t('cv_n')+'</h3><ul>'+d.no.map(x=>'<li>'+x+'</li>').join('')+'</ul></div><p class="price">'+t('cv_pr')+'</p>'+remind()+'<div class="box"><h3>'+t('sc_inv')+'</h3><p>'+t('sc_ip')+'</p><button class="btn ghost" data-a="score" style="width:100%">'+t('sc_b')+'</button><button class="linkc" data-a="home">'+t('another')+'</button></div>',a:'<a class="btn" data-a="quote" target="_blank" rel="noopener" href="'+Q(L)+'&utm_content='+S.p+'_fine_'+L+'">'+t('cta')+'</a>'};
- if(id[0]==='q'){const n=+id.slice(1),q=SQ[L][n];return{...bigt((n+1)+'<span style="font-size:.4em;color:var(--ink)">/5</span>'),b:'<p class="lbl">'+t('sc_l')(n+1)+'</p><h2>'+q.q+'</h2><div class="opts">'+q.o.map((o,i)=>'<button class="pick" data-s="'+i+'"><b>'+o[0]+'</b></button>').join('')+'</div>',a:''}}
- const pts=S.ans.reduce((s,a,i)=>s+(SQ[L][i].o[a]||[0,0])[1],0);
- if(id==='sres'){if(!S.ls){S.ls=1;log('Punteggio completato')}const pri=S.ans.map((a,i)=>SQ[L][i].o[a][1]?null:SQ[L][i].tip).filter(Boolean);
-  return{v:'<div class="vv" style="text-align:center"><small>'+t('sc_y')+'</small><div class="bigt" style="padding:0">'+pts+'<span style="font-size:.35em;color:var(--ink)">/100</span></div><p style="margin:4px 0 0;font-weight:700">'+t('lab')(pts)+'</p></div>',tap:1,b:'<div class="meter"><i style="width:'+pts+'%"></i></div>'+(pri.length?'<h2>'+t('pri')+'</h2><ol>'+pri.slice(0,3).map(x=>'<li>'+x+'</li>').join('')+'</ol>':'<h2>'+t('okh')+'</h2>'),a:'<button class="btn" data-a="next">'+t('calbtn')+'</button>'}}
- if(id==='scal')return{b:'<h2>'+t('cal_h')+'</h2><ul class="cal">'+t('cal').map(c=>'<li><b>'+c[0]+'</b>'+c[1]+'</li>').join('')+'</ul><p class="note">'+t('cal_n')+'</p>'+(S.ans[4]!==0?'<div class="box"><h3>'+t('gap_h')+'</h3><p>'+t('gap_p')+'</p></div>':'')+'<button class="linkc" data-a="copyscore">'+t('share')+'</button><p class="note" id="cp3"></p>'+remind()+'<button class="linkc" data-a="home">'+t('home')+'</button>',a:'<a class="btn" data-a="quote" target="_blank" rel="noopener" href="'+Q(L)+'&utm_content=punteggio_'+pts+'_'+L+'">'+t('cta')+'</a>'};
+ if(id==='cov')return{v:'<div class="vv"><strong style="font-size:clamp(28px,7.4vw,38px)">'+t('cv_h').replace('<span>','<span style="display:block;font-weight:500">')+'</strong></div>',vc:'o',b:'<p>'+t('cv_p')+'</p><div class="cov"><h3>'+t('cv_y')+'</h3><ul>'+d.yes.map(x=>'<li>'+x+'</li>').join('')+'</ul><h3>'+t('cv_n')+'</h3><ul>'+d.no.map(x=>'<li>'+x+'</li>').join('')+'</ul></div><p class="price">'+t('cv_pr')+'</p>'+remind()+'<button class="linkc" data-a="home">'+t('another')+'</button>',a:'<a class="btn" data-a="quote" target="_blank" rel="noopener" href="'+Q(L)+'&utm_content='+S.p+'_fine_'+L+'">'+t('cta')+'</a>'};
  return{b:'',a:''};
 }
 function banner(d,src){return '<p class="lbl" style="color:#fff;opacity:.9">'+t('nb_k')+'</p><h2>'+t('nb_h').replace('<span>','<span style="color:#fff;font-weight:500">')+'</h2><p>'+t('nb_p')+'</p><ul>'+d.yes.map(x=>'<li>'+x+'</li>').join('')+'</ul><a class="btn" data-a="quote" target="_blank" rel="noopener" style="width:100%" href="'+Q(L)+'&utm_content='+S.p+'_'+src+'_'+L+'">'+t('cta')+'</a><p class="note">'+t('nb_s')+'</p>'}
@@ -841,24 +832,22 @@ const copy=(txt,el,ok)=>navigator.clipboard.writeText(txt).then(()=>{if($(el))$(
 function share(txt,url,el,ev){if(navigator.share){navigator.share({text:txt,url}).then(()=>log(ev),()=>{});return}copy(txt+' '+url,el,t('shared'));log(ev)}
 const acts={back,next,
  danger(){S.hint=true;log('Emergenza mostrata');next()},safe(){S.hint=false;log('3 Sicurezza ok');go(seq().indexOf('diag'),1)},
+ topro(){S.path='pro';S.worked=undefined;S.role=null;log('5 Professionista');go(seq().indexOf('pro'),1)},
  w1(){S.worked=true;log(S.p==='soffitto'?'5 Causa trovata':'5 Risolto da solo');next()},w0(){S.worked=false;log('5 Professionista');next()},
  map(){log('Mappa aperta')},vid(){log('Video aperto')},sent(){log('Messaggio inviato')},quote(){log('8 Clic preventivo')},
  copy(){copy($('tx').value,'cp',t('copied'));log('Messaggio copiato')},
  copyrep(){copy((L==='en'?'Damage report: ':'Rapporto danno: ')+D(S.p).name+'\n'+fmtDate(L)+'\n'+S.photos.map(f=>f.t).join(', ')+'\n'+S.note,'cp2',t('pr_ok'));log('Rapporto copiato')},
- copyscore(){const pts=S.ans.reduce((s,a,i)=>s+SQ[L][i].o[a][1],0);share(t('share_t')(pts),HOME+'?da=punteggio#punteggio','cp3','Punteggio condiviso')},
  sharetool(){share(t('sh_txt')(D(S.p).name),HOME+'?da=guida#'+S.p,'cp4','Strumento condiviso')},
- score(){open('score')},home(){close();scrollTo(0,0)},
+ home(){close();scrollTo(0,0)},
  priv(){pvFrom=document.activeElement;$('pvb').innerHTML=t('priv');$('pv').classList.add('open');hush(true);$('app').inert=true;const b=$('pvb').querySelector('button,a');if(b)b.focus();log('Informativa aperta')},pvclose(){$('pv').classList.remove('open');$('app').inert=false;if(!$('app').classList.contains('open'))hush(false);refocus(pvFrom);pvFrom=null}
 };
 document.addEventListener('click',e=>{
  const lb=e.target.closest('[data-l]');if(lb&&lb.tagName==='BUTTON'){setLang(lb.dataset.l);return}
  if(e.target.id==='pv'){acts.pvclose();return}
- const b=e.target.closest('[data-a],[data-o],[data-r],[data-s],[data-p],[data-score]');if(!b)return;
+ const b=e.target.closest('[data-a],[data-o],[data-r],[data-p]');if(!b)return;
  if(b.dataset.p){open('fix',b.dataset.p);return}
- if(b.dataset.score){open('score');return}
  if(b.dataset.o){S.oi=+b.dataset.o;S.path=P[S.p].paths[S.oi];S.px=(D(S.p).proX||[])[S.oi]||null;S.worked=undefined;S.role=null;log('4 Diagnosi');return next()}
  if(b.dataset.r){S.role=b.dataset.r;log('6 Chi paga visto');return next()}
- if(b.dataset.s){const n=+seq()[S.i].slice(1);S.ans[n]=+b.dataset.s;return next()}
  const f=acts[b.dataset.a];if(f){if(b.dataset.a==='back'||b.dataset.a==='next'){if(b.classList.contains('tz')&&b.dataset.a==='next'&&!S.tap)return}f()}
 });
 $('scr').addEventListener('input',e=>{if(e.target.id==='nm'||e.target.id==='adr'){S[e.target.id]=e.target.value;syncMsg()}if(e.target.id==='tx')links();if(e.target.id==='nt')S.note=e.target.value});
@@ -889,9 +878,9 @@ addEventListener('keydown',e=>{if($('pv').classList.contains('open')){if(e.key==
  /* floor plan (viewBox 208x124): rooms [x,y,w,h], door openings [x1,y1,x2,y2], one marker per problem, and the camera's route between two resting places */
  const ROOMS=[[4,4,92,116],[96,4,54,62],[150,4,54,62],[96,84,108,36]],HALL=[96,66,108,18],DOORS=[[96,30,96,44],[96,69,96,81],[122,66,136,66],[160,66,174,66],[150,84,164,84]],MARK=[[84,10],[118,10],[142,10],[160,10],[194,12],[198,90]],
   ROUTE=[[[40,92],[70,30]],[[70,30],[96,37],[118,24]],[[118,24],[138,24]],[[138,24],[129,66],[150,75],[167,66],[164,30]],[[164,30],[188,30]],[[188,30],[167,66],[157,84],[180,104]]];
- const sec=$('visita'),track=$('tourTrack'),stage=$('tourStage'),intro=$('tourIntro'),cv=$('tourCv'),card=$('tourCard'),dots=$('tourDots'),room=$('tourRoom'),bar=$('tourBar'),plan=$('tourPlan'),pin=$('tourPin'),hiEl=$('tourHi');
+ const sec=$('visita'),track=$('tourTrack'),stage=$('tourStage'),intro=$('tourIntro'),cv=$('tourCv'),card=$('tourCard'),dots=$('tourDots'),cue=$('tourCue'),room=$('tourRoom'),bar=$('tourBar'),plan=$('tourPlan'),pin=$('tourPin'),hiEl=$('tourHi');
  const still=matchMedia('(prefers-reduced-motion: reduce)').matches,tallMq=matchMedia('(max-aspect-ratio:4/5)');
- const im=new Array(N),hi={},queue=[];let cur=0,tgt=0,shown='',active,cardFor=-2,started=false,raf=0,W=0,H=0,K=1,pr=0,moved=0,last=0,box=null,pend=0,top0=0,len0=1,stale=true,hiFor=-1,hiTok=0,hiRdy=false,sp=0,rest=true,roomFor=-1,preFor,inFor,posEl,vel=0,dirL=1;
+ const im=new Array(N),hi={},queue=[];let cur=0,tgt=0,shown='',active,cardFor=-2,started=false,raf=0,W=0,H=0,K=1,pr=0,moved=0,last=0,box=null,pend=0,top0=0,len0=1,stale=true,hiFor=-1,hiTok=0,hiRdy=false,sp=0,rest=true,roomFor=-1,preFor,inFor,posEl,vel=0,dirL=1,cueOff=false,chFor='';
  const src=i=>DIR+'t_'+String(i).padStart(3,'0')+'.webp';
  /* small screens and data-saver load every other frame; the cross-fade in draw() hides the gap */
  const SMALL=matchMedia('(max-width:700px)').matches,MIN=SMALL||(navigator.connection&&navigator.connection.saveData)?2:1;
@@ -1019,8 +1008,11 @@ addEventListener('keydown',e=>{if($('pv').classList.contains('open')){if(e.key==
   if(!posEl)posEl=$('tourPos');if(posEl){const q=planXY(cur);posEl.setAttribute('cx',q[0].toFixed(1));posEl.setAttribute('cy',q[1].toFixed(1))}
   const there=at>=0&&rest&&tgt===STOPS[at][1]&&Math.abs(cur-tgt)<.6&&box;if(there){const f=FOC[STOPS[at][0]];pin.style.left=((box[0]+f[0]*box[2])/K)+'px';pin.style.top=((box[1]+f[1]*box[3])/K)+'px'}pin.classList.toggle('on',!!there);
   if(at!==active){active=at;dots.querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',+b.dataset.i===at));plan.querySelectorAll('.pm').forEach(e=>e.classList.toggle('on',+e.dataset.i===at))}
-  if(show!==cardFor){cardFor=show;if(show>=0){card.innerHTML=sheet(show,!tall);card.scrollTop=0}}
-  card.classList.toggle('on',show>=0&&!pre)}
+  if(show!==cardFor){cardFor=show;chFor='';if(show>=0){card.innerHTML=sheet(show,!tall);card.scrollTop=0}}
+  /* upright screens: the sheet's height changes with the problem and the language, so the dots and the cue are placed from its real height */
+  const chK=show+'/'+W+'/'+H+'/'+tall;if(chK!==chFor){chFor=chK;if(tall&&show>=0){const ch=card.offsetHeight;stage.style.setProperty('--ch',ch+'px');stage.style.setProperty('--dh',Math.floor((stage.clientHeight-ch-66)/6)+'px')}else{stage.style.removeProperty('--ch');stage.style.removeProperty('--dh')}}
+  card.classList.toggle('on',show>=0&&!pre);
+  if(cur>STOPS[0][1]+NEAR)cueOff=true;cue.classList.toggle('on',!pre&&!cueOff)}
  function prog(){if(stale)geo();return Math.min(1,Math.max(0,(scrollY-top0)/len0))}
  /* One gesture, one walk. A wheel turn or a swipe downwards, or an arrow key, sends the camera to the next problem (an arrow key also back to the one before);
     it gets there by itself, through the rooms, at its own pace, and stops nowhere else: the page always knows which sheet and which
@@ -1148,20 +1140,20 @@ function setLang(l){L=l;try{localStorage.setItem('mamaLang',l)}catch(e){}ILL=mkI
 }
 document.addEventListener('click',e=>{if(e.target.closest('a[data-cta]'))log('8 Clic preventivo')});
 /* team dashboard (#squadra): server totals for everyone, or this device's own counts when no server answers */
-const FUN=['arrive','problem','safe','diag','activated','end','quote_click'],OTH=['ad_arrival','share_arrival','tour_problem','tour_quote','emergency','who_pays','verdict','message','solved','diy_ok','cause_found','pro','msg_copied','msg_sent','photos','report_copied','score_start','score_done','share_score','share_tool','consent_reminder','consent_marketing','consent_confirmed','unsubscribed','video','map','privacy_open'];
+const FUN=['arrive','problem','safe','diag','activated','end','quote_click'],OTH=['ad_arrival','share_arrival','tour_problem','tour_quote','emergency','who_pays','verdict','message','solved','diy_ok','cause_found','pro','msg_copied','msg_sent','photos','report_copied','share_tool','consent_reminder','consent_marketing','consent_confirmed','unsubscribed','video','map','privacy_open'];
 let stat=null,win='all';
 function devStats(){const o={};for(const k in F){const id=evId(k);if(id)o[id]=(o[id]||0)+F[k]}return o}
 async function loadStats(){stat=null;bars();if(!SERVED)return;try{const key=location.hash.split(':')[1],r=await fetch('/stats'+(key?'?key='+encodeURIComponent(key):''),{cache:'no-store'});if(r.ok){const j=await r.json();if(j&&j.all)stat=j}}catch(e){}bars()}
 function bars(){const X=T[L].dash,srv=!!stat,d=srv?stat[win]:devStats(),g=k=>d[k]||0,pc=(a,b)=>b?Math.round(a/b*100)+'%':'–';
  $('psrc').textContent=srv?X.srv(stat.since):X.dev;
  document.querySelectorAll('.pseg button').forEach(b=>{b.textContent=X[b.dataset.w];b.setAttribute('aria-pressed',b.dataset.w===win)});document.querySelector('.pseg').hidden=!srv;$('reset').hidden=srv;
- const sh=g('share_score')+g('share_tool');
+ const sh=g('share_tool');
  $('ptiles').innerHTML=[['',X.n.arrive,g('arrive'),''],['k',X.n.activated,g('activated'),pc(g('activated'),g('arrive'))+' '+X.ofA],['',X.n.quote_click,g('quote_click'),pc(g('quote_click'),g('activated'))+' '+X.ofB],['',X.n.consent_confirmed,g('consent_confirmed'),g('consent_reminder')+' '+X.asked],['',X.shares,sh,pc(sh,g('activated'))+' '+X.ofB]].map(x=>'<div class="'+x[0]+'"><small>'+x[1]+'</small><b>'+x[2]+'</b><em>'+x[3]+'</em></div>').join('');
  const m=Math.max(1,...Object.values(d)),row=(k,lab)=>'<div><b>'+esc(lab||X.n[k]||k)+'</b><span><i style="width:'+(g(k)/m*100)+'%"></i></span><em>'+g(k)+'</em></div>';
  $('bars').innerHTML='<h4>'+X.h1+'</h4>'+FUN.map(k=>row(k)).join('')+'<h4>'+X.h3+'</h4>'+Object.keys(P).map(k=>row('p_'+k,P[k][L].name)).join('')+'<h4>'+X.h2+'</h4>'+OTH.map(k=>row(k)).join('')}
 document.querySelector('.pseg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){win=b.dataset.w;bars()}});
 $('reset').addEventListener('click',()=>{F={};try{localStorage.removeItem('mamaFunnel3')}catch(e){}bars()});
-function route(){const k=location.hash.slice(1);if(k.split(':')[0]==='squadra'){$('panel').classList.add('show');loadStats();$('panel').scrollIntoView()}else if(k==='punteggio')open('score');else if(k==='en'||k==='it')setLang(k);else if(P[k]){if(DA)open('fix',k);else{log('Arrivo da annuncio: '+k);open('fix',k,1)}}}
+function route(){const k=location.hash.slice(1);if(k.split(':')[0]==='squadra'){$('panel').classList.add('show');loadStats();$('panel').scrollIntoView()}else if(k==='en'||k==='it')setLang(k);else if(P[k]){if(DA)open('fix',k);else{log('Arrivo da annuncio: '+k);open('fix',k,1)}}}
 const DA=new URLSearchParams(location.search).get('da');
 addEventListener('hashchange',route);
 setLang(L);log('1 Arrivo');if(DA)log('Arrivo da condivisione');route();
